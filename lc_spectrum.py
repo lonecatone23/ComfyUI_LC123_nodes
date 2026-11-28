@@ -1,4 +1,5 @@
-"""Spectrum for image models, applied by LC Model Optimizer (feature forecasting, arXiv 2603.01623, written from the paper).
+"""Spectrum for image models, applied by LC Model Optimizer, written from the paper:
+"Adaptive Spectral Feature Forecasting for Diffusion Sampling Acceleration", Jiaqi Han, Juntong Shi, Puheng Li, Haotian Ye, Qiushan Guo, Stefano Ermon, arXiv 2603.01623.
 Real steps run the model and keep the image tokens going into its output layer; forecast steps predict those tokens with
 a Chebyshev ridge fit over the recent real steps and run only the output layer, skipping the text encoder blocks and
 every transformer block. The warm-up (where the layout forms) and the last steps always run for real.

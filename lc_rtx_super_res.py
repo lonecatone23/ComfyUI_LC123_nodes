@@ -4,7 +4,7 @@ LC RTX Super Resolution
 NVIDIA RTX Video Super Resolution on images and video frames: upscale, upscale a clean source, denoise or deblur.
 Runs through the shared lc_rtx helper (old and new nvidia-vfx). Strength blends the RTX result with a plain
 bicubic resize of the input (the installed SDK has no strength of its own). Sizes go to a multiple of 8 for the
-SDK, then snap to the exact size. Ideas from Comfy-Org's ComfyUI_Nvidia_VFX_Nodes (Apache-2.0); written for LC123.
+SDK, then snap to the exact size.
 """
 from __future__ import annotations
 

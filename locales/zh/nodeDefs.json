@@ -2880,7 +2880,7 @@
     "description": "带启用开关的队列断点。启用时会停下，直到你从队列/播放控件继续。Bypass/off 时数据直接通过，不会停。",
     "inputs": {
       "enable": {
-        "tooltip": "ON：在此停止（mxStop 行为）。OFF：直接通过，不停止。"
+        "tooltip": "ON：在此停止。OFF：直接通过，不停止。"
       }
     }
   },

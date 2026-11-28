@@ -344,7 +344,7 @@ app.registerExtension({
       const undo = makeButton("Undo", "Undo");
       const clear = makeButton("Clear Canvas", "Clear painted regions on the canvas");
       const resetBrush = makeButton("Reset 🖌️", "Reset brush settings");
-      const applyBtn = makeButton("Apply", "Save canvas and continue (mxStop-style Continue)");
+      const applyBtn = makeButton("Apply", "Save canvas and continue");
       applyBtn.style.background = "#1b5e20";
       applyBtn.style.color = "#e8f5e9";
       applyBtn.style.border = "2px solid #00e676";

@@ -2880,7 +2880,7 @@
     "description": "활성화 스위치가 있는 queue 중단점입니다. 켜면 queue/play 컨트롤에서 계속하기 전까지 멈춥니다. Bypass/off는 멈추지 않고 데이터를 통과시킵니다.",
     "inputs": {
       "enable": {
-        "tooltip": "ON: 여기서 멈춤(mxStop 동작). OFF: 멈추지 않고 통과."
+        "tooltip": "ON: 여기서 멈춤. OFF: 멈추지 않고 통과."
       }
     }
   },

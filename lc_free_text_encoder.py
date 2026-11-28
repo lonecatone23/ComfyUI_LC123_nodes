@@ -9,7 +9,7 @@ not deleted: a new prompt reloads it from RAM in a second or two.
 Only encoders of 1 GB or more are moved (small CLIP-L / CLIP-G encoders cost more to reload than they save).
 
 Setting: LC Settings > Optimization > Free text encoder before sampling (LC123.Optimization.FreeTextEncoder, default
-on). Idea from Deno2026's text encoder unload barrier (ideas only, written fresh for LC123).
+on).
 """
 from __future__ import annotations
 

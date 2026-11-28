@@ -7,8 +7,7 @@ lands within a fraction of a step. Works for every sampler (KSampler, USDU, cust
 when sampling starts, a tiny check is hooked onto each block of the model (once per model).
 
 Setting: LC Settings > Optimization > Fast cancel (LC123.Optimization.FastCancel, default on), read from the user's
-ComfyUI settings file. Idea from blepping's ComfyUI-bleh ModelPatchFastTerminate (Apache-2.0); written for LC123
-as a global hook instead of a node.
+ComfyUI settings file. A global hook, not a node.
 """
 from __future__ import annotations
 

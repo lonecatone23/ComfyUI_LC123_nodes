@@ -51,6 +51,14 @@ function continued(output) {
     if (!prev || prev.class_type !== n.class_type) continue;
     const node = app.graph?.getNodeById(Number(id)) ?? app.graph?.getNodeById(id);
     if (!node) continue;
+    // widgets the last run wrote into itself (LC Weighted Prompt's text / last_in): while every one still holds what
+    // the run wrote, send the stopped run's values, so the node and everything after it come from the cache
+    const written = node.__lcWritten;
+    if (written && Object.entries(written).every(([k, v]) => v === undefined || n.inputs?.[k] === v)) {
+      for (const k of Object.keys(written)) {
+        if (k in (n.inputs || {}) && k in (prev.inputs || {}) && !Array.isArray(n.inputs[k])) n.inputs[k] = prev.inputs[k];
+      }
+    }
     for (const [k, v] of Object.entries(n.inputs || {})) {
       if (Array.isArray(v) || !(k in (prev.inputs || {})) || prev.inputs[k] === v) continue;
       if (moved(node, k)) n.inputs[k] = prev.inputs[k];

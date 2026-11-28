@@ -1,9 +1,9 @@
 """
 LC Stop
 -------
-mxStop-style breakpoint with built-in enable/bypass.
+A breakpoint with a built-in enable / bypass.
 
-  enable ON  (STOP)   → pass data through, then interrupt (same as mxStop)
+  enable ON  (STOP)   → pass data through, then interrupt
   enable OFF (bypass) → pass data through, no interrupt
 
 Continue by clicking the play button on the node title bar, or Run: either one reuses the last run's seeds
@@ -33,7 +33,7 @@ class LCStop:
                     "default": True,
                     "label_on": "STOP",
                     "label_off": "bypass",
-                    "tooltip": "ON: stop here (mxStop behaviour). OFF: pass through without stopping.",
+                    "tooltip": "ON: stop here. OFF: pass through without stopping.",
                 }),
             },
         }

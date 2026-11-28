@@ -14,7 +14,7 @@ const MIN_RUN = 0.5; // seconds; anything quicker was all cache
 const nodes = new Set();
 let runStart = 0;
 let ticker = null;
-// remaining time while running (idea from KRuins Render ETA, MIT): the run's average from this node's history, and the
+// remaining time while running: the run's average from this node's history, and the
 // current sampler's seconds per step from ComfyUI's progress events
 let samp = { node: null, value: 0, max: 0, t0: 0, v0: 0 };
 

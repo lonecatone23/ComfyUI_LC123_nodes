@@ -762,6 +762,9 @@ app.registerExtension({
           t.value = String(message.lc_prompt?.[0] ?? "");
           this.__lcPW && (this.__lcPW.sel = "");
         }
+        // what this run wrote into the widgets: a Continue sends the stopped run's values while these are untouched
+        // (same words, so the cache holds); an edit made during the stop goes through (lc_continue.js)
+        this.__lcWritten = { last_in: last?.value, text: t?.value };
         this.__lcRunPrompt = undefined;
         render(this);
         try {

@@ -764,7 +764,8 @@ app.registerExtension({
         }
         // what this run wrote into the widgets: a Continue sends the stopped run's values while these are untouched
         // (same words, so the cache holds); an edit made during the stop goes through (lc_continue.js)
-        this.__lcWritten = { last_in: last?.value, text: t?.value };
+        // a hold's own run never counts: its output (no conditioning) must not come back from the cache
+        this.__lcWritten = message.lc_hold ? undefined : { last_in: last?.value, text: t?.value };
         this.__lcRunPrompt = undefined;
         render(this);
         try {

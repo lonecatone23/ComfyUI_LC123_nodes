@@ -1124,7 +1124,7 @@
         "tooltip": "可选。要保存的当前生成结果。即使此输入断开或为空，节点也会保留并显示已保存的图像。"
       },
       "seed": {
-        "tooltip": "用于 hold until seed change：接入与采样器相同的 seed。新 seed 会替换已保持的图像。"
+        "tooltip": "接入与采样器相同的 seed：节点上会显示所保持图像的 seed。在 hold until seed change 模式下，新 seed 会替换已保持的图像。"
       }
     }
   },

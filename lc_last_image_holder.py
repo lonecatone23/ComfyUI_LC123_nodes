@@ -170,8 +170,8 @@ class LCLastImageHolder(PreviewImage):
                     {
                         "forceInput": True,
                         "tooltip": (
-                            "For hold until seed change: wire the same seed your sampler uses. "
-                            "A new seed replaces the held image."
+                            "Wire the same seed your sampler uses: the held image's seed shows on the node. "
+                            "In hold until seed change, a new seed replaces the held image."
                         ),
                     },
                 ),
@@ -210,6 +210,8 @@ class LCLastImageHolder(PreviewImage):
 
         previous = _load_held(path)
         has_stored = previous is not None
+        held_seed = _read_seed(path) if has_stored else None  # the seed of the image on hold, before any overwrite
+        new_seed = "" if seed is None else str(seed)
 
         prompt_key = _current_prompt_id()
         if prompt_key is None:
@@ -222,6 +224,7 @@ class LCLastImageHolder(PreviewImage):
         if new_image is not None and not already_wrote_this_prompt:
             if mode == "hold previous generation":
                 _tensor_to_pil(new_image).save(path)
+                _write_seed(path, new_seed)
                 if prompt_key is not None:
                     _last_write_prompt[uid] = prompt_key
 
@@ -230,7 +233,7 @@ class LCLastImageHolder(PreviewImage):
                     print("[LC Last Image Holder] hold until seed change: no seed wired, holding until cleared")
                 if not has_stored or (seed is not None and _read_seed(path) != str(seed)):
                     _tensor_to_pil(new_image).save(path)
-                    _write_seed(path, "" if seed is None else seed)
+                    _write_seed(path, new_seed)
                     previous = None
                     if prompt_key is not None:
                         _last_write_prompt[uid] = prompt_key
@@ -238,13 +241,18 @@ class LCLastImageHolder(PreviewImage):
             elif mode == "hold until cleared":
                 if not has_stored:
                     _tensor_to_pil(new_image).save(path)
+                    _write_seed(path, new_seed)
                     previous = None
                     if prompt_key is not None:
                         _last_write_prompt[uid] = prompt_key
 
         out = previous if previous is not None else new_image
 
-        result = {"ui": {"images": []}, "result": (None,)}
+        result = {"ui": {"images": [], "lc_seed": [""]}, "result": (None,)}
+        if previous is not None:
+            result["ui"]["lc_seed"] = [held_seed or ""]
+        elif new_image is not None:
+            result["ui"]["lc_seed"] = [new_seed]
 
         if out is not None:
             saved = self.save_images(

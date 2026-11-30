@@ -449,7 +449,10 @@ app.registerExtension({
   setup() { guardQueue(); },
   nodeCreated(node) {
     if (TYPES[node.comfyClass]) setup(node);
-    else if (node.comfyClass === "LCModelOptimizerPassthrough") lcApplyLaunchColor?.(node, COLOR); // same green as the Optimizer
+    else if (node.comfyClass === "LCModelOptimizerPassthrough") {
+      lcApplyLaunchColor?.(node, COLOR); // same green as the Optimizer
+      node.setSize([DEFAULT_W, node.size?.[1] || 270]); // and its launch width; a saved size is restored after this
+    }
   },
   loadedGraphNode(node) {
     if (!TYPES[node.comfyClass]) return;

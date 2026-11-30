@@ -10,7 +10,35 @@ const NODE_TYPE = "LCLastImageHolder";
 const DEFAULT_W = 300;
 const DEFAULT_H = 420;
 
+/** Copy text: the clipboard API, or a hidden text box + copy where the browser blocks that API. */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (_) {}
+  const ta = Object.assign(document.createElement("textarea"), { value: text });
+  ta.style.cssText = "position: fixed; left: -9999px; top: 0; opacity: 0;";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (_) {}
+  ta.remove();
+  return ok;
+}
+
+/** The seed line: "seed 1234" for a held image, nothing when the image came without a seed or nothing is held. */
+function showSeed(node, seed) {
+  const el = node.__lcSeedEl;
+  if (!el) return;
+  node.__lcSeed = seed;
+  el.textContent = seed ? `seed ${seed}` : "";
+  el.title = seed ? "The seed of the held image. Click to copy." : "Wire the seed socket to see the held image's seed here.";
+}
+
 function clearNodePreview(node) {
+  showSeed(node, "");
   if (node.imgs) node.imgs = [];
   if (node.imageIndex !== undefined) node.imageIndex = null;
   if (node.overwroteProperties) delete node.overwroteProperties;
@@ -76,11 +104,35 @@ app.registerExtension({
         btn.tooltip =
           "Delete the stored image and clear the preview. Does not re-run the workflow.";
       }
+
+      // the seed of the held image (from the seed socket), shown above the picture
+      const seedEl = document.createElement("div");
+      seedEl.style.cssText =
+        "font: 12px sans-serif; color: var(--input-text, #ddd); opacity: 0.85; text-align: center; " +
+        "padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;";
+      node.__lcSeedEl = seedEl;
+      // click: copy the seed
+      seedEl.addEventListener("pointerdown", (e) => e.stopPropagation());
+      seedEl.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const seed = node.__lcSeed;
+        if (!seed) return;
+        seedEl.textContent = (await copyText(seed)) ? "copied" : "copy failed";
+        clearTimeout(node.__lcSeedT);
+        node.__lcSeedT = setTimeout(() => showSeed(node, node.__lcSeed), 900);
+      });
+      const dom = node.addDOMWidget?.("lc_held_seed", "LC_HELD_SEED", seedEl, { serialize: false, getMinHeight: () => 20 });
+      if (dom) {
+        dom.serialize = false; // the frontend only skips a widget in widgets_values on this flag, not options.serialize
+        Object.defineProperty(dom, "width", { get: () => undefined, set: () => {}, configurable: true });
+      }
+      showSeed(node, "");
     };
 
     const onExecuted = nodeType.prototype.onExecuted;
     nodeType.prototype.onExecuted = function (message) {
       if (onExecuted) onExecuted.apply(this, arguments);
+      if (Array.isArray(message?.lc_seed)) showSeed(this, String(message.lc_seed[0] ?? ""));
       if (message && Array.isArray(message.images) && message.images.length === 0) {
         clearNodePreview(this);
       }

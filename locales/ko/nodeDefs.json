@@ -1124,7 +1124,7 @@
         "tooltip": "선택 사항. 저장할 현재 생성물입니다. 이 입력이 연결 해제되거나 비어 있어도 노드는 보관한 이미지를 유지하고 표시합니다."
       },
       "seed": {
-        "tooltip": "hold until seed change용: 샘플러가 쓰는 것과 같은 seed를 연결하세요. 새 seed가 오면 보관된 이미지를 교체합니다."
+        "tooltip": "샘플러와 같은 seed를 연결하면 보관된 이미지의 seed가 노드에 표시됩니다. hold until seed change에서는 새 seed가 오면 보관된 이미지를 교체합니다."
       }
     }
   },

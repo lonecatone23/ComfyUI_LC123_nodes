@@ -10,7 +10,7 @@ import { lcApplyLaunchColor } from "./lc_color.js";
 
 const CLASS = "LCOptimizerDual";
 const COLOR = "#2E4A3B";
-const DEFAULT_W = 360;
+const DEFAULT_W = 330; // the Model Optimizer's launch width
 const REC = "★ Recommended", DL = "⬇ Download: ", CKPT = "From checkpoint", NONE = "None", AUTHOR = "★ Author: ";
 const isPick = (v) => typeof v === "string" && v.startsWith("★ ") && v !== REC;
 const SLOTS = [
@@ -444,7 +444,7 @@ function setup(node) {
     renderFace(this);
     if (swapped) this._lcDualRefresh();
   };
-  if (!node.size || node.size[0] < DEFAULT_W) node.setSize([DEFAULT_W, node.size?.[1] || 420]);
+  node.setSize([DEFAULT_W, node.size?.[1] || 420]); // launch width; a saved workflow's size is restored after this
   applyManual(node);
   renderFace(node);
   node._lcDualRefresh();

@@ -3,6 +3,7 @@
 // ⇄ flips portrait / landscape. Interaction ported from LC Outpaint's frame (LC MaskMaker). The pad is a DOM canvas
 // widget, so it works the same in the classic canvas and in Nodes 2.0.
 import { app } from "../../scripts/app.js";
+import { api } from "../../scripts/api.js";
 
 const TYPE = "LCSizePad";
 const PAD_H = 230;
@@ -336,6 +337,76 @@ function attach(node) {
   requestAnimationFrame(() => draw(node));
 }
 
+// The picture's shape before a run: the image socket's source is read straight from the graph (LC Load Video's file
+// through LC AV's /lc_av/video_size, or Load Image's picture), so the pad takes the shape as soon as it is wired.
+const shapeCache = new Map();
+function sourceOf(node) {
+  const inp = (node.inputs || []).find((i) => i.name === "image");
+  let link = inp?.link != null ? node.graph?.links?.[inp.link] ?? node.graph?.links?.get?.(inp.link) : null;
+  for (let hop = 0; link && hop < 8; hop++) {
+    const src = node.graph.getNodeById(link.origin_id);
+    if (!src) return null;
+    if (src.type !== "Reroute") return src;
+    const ri = src.inputs?.[0]?.link;
+    link = ri != null ? node.graph.links?.[ri] ?? node.graph.links?.get?.(ri) : null;
+  }
+  return null;
+}
+async function shapeOf(src) {
+  let key = null, get = null;
+  if (src.type === "LCLoadVideo") {
+    const path = String(W(src, "path")?.value || "").trim();
+    if (!path) return null;
+    key = "v:" + path;
+    get = async () => {
+      const r = await api.fetchApi("/lc_av/video_size?path=" + encodeURIComponent(path));
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j.width > 0 && j.height > 0 ? { iw: j.width, ih: j.height } : null;
+    };
+  } else if (src.type === "LoadImage") {
+    const name = String(W(src, "image")?.value || "");
+    if (!name) return null;
+    key = "i:" + name;
+    get = () => new Promise((ok) => {
+      const m = /^(.*?)\/?([^/]+?)(?: \[(\w+)\])?$/.exec(name.replaceAll("\\", "/"));
+      const img = new Image();
+      img.onload = () => ok({ iw: img.naturalWidth, ih: img.naturalHeight });
+      img.onerror = () => ok(null);
+      img.src = api.apiURL(`/view?filename=${encodeURIComponent(m[2])}&subfolder=${encodeURIComponent(m[1])}&type=${m[3] || "input"}`);
+    });
+  } else return null;
+  if (!shapeCache.has(key)) shapeCache.set(key, get().catch(() => null));
+  const s = await shapeCache.get(key);
+  if (!s) shapeCache.delete(key); // try again next time (the file may not be there yet)
+  return s;
+}
+async function readShape(node) {
+  const src = sourceOf(node);
+  if (!src) return;
+  if (src.type === "LCLoadVideo" && !src._lcSpWatch) {
+    // a new file on the Load Video node: the pad follows it
+    const pw = W(src, "path");
+    if (pw) {
+      const prev = pw.callback;
+      pw.callback = function () {
+        const out = prev?.apply(this, arguments);
+        for (const n of src.graph?._nodes || []) if (n.type === TYPE && sourceOf(n) === src) readShape(n);
+        return out;
+      };
+      src._lcSpWatch = true;
+    }
+  }
+  const s = await shapeOf(src);
+  if (!s) return;
+  node._lcSpImg = s;
+  if (W(node, "aspect")?.value !== "image") return draw(node);
+  const p = preset(node);
+  const mp = Number(W(node, "megapixels")?.value) || p.mp;
+  const z = sizeFor(mp, s.iw / s.ih, p);
+  setSize(node, z.w, z.h);
+}
+
 app.registerExtension({
   name: "LC123.SizePad",
   async beforeRegisterNodeDef(nodeType, nodeData) {
@@ -363,6 +434,7 @@ app.registerExtension({
       this._lcSpConfigured = true;
       const r = configure?.apply(this, arguments);
       requestAnimationFrame(() => draw(this));
+      setTimeout(() => readShape(this), 300); // a saved workflow: the wired picture's shape, once the graph is in
       return r;
     };
     // after a run: the picture's shape (aspect = image), so the pad shows and locks to the size that went out
@@ -383,6 +455,11 @@ app.registerExtension({
       if (!connected && this.inputs?.[slot]?.name === "image") {
         this._lcSpImg = null; // unplugged: back to the drawn frame
         draw(this);
+      } else if (connected && type === 1 && this.inputs?.[slot]?.name === "image" && !app.configuringGraph) {
+        // wired by hand: take the picture's shape right away
+        const a = W(this, "aspect");
+        if (a && a.value !== "image") a.value = "image";
+        setTimeout(() => readShape(this), 0);
       }
       return r;
     };

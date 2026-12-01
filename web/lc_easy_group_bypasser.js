@@ -1,0 +1,116 @@
+/**
+ * LC Easy Group Bypasser: one group, one toggle ("Enable <group>"). Pick the group from the right-click menu
+ * (Group ▸ ...) or type its title in the node's properties. No = the group and everything inside is bypassed.
+ * Stands down while it is bypassed or muted itself, so it can sit inside a group another switch turns off.
+ */
+import { app } from "../../scripts/app.js";
+import { nodesInGroup, collectGroups, resolveBoolean, groupGraph } from "./lc_groups_bypasser.js";
+
+const TYPE = "LC Easy Group Bypasser";
+const ALWAYS = 0, NEVER = 2, BYPASS = 4;
+const live = new Set();
+
+const groupTitles = () => [...new Set(collectGroups(app.graph).map((g) => g?.title).filter(Boolean))];
+
+app.registerExtension({
+  name: "LC123.EasyGroupBypasser",
+
+  registerCustomNodes() {
+    class LCEasyGroupBypasser extends LGraphNode {
+      constructor(title) {
+        super(typeof title === "string" && title.trim() && title !== "Unnamed" ? title : TYPE);
+        this.isVirtualNode = true;
+        this.serialize_widgets = true;
+        this.properties = this.properties || {};
+        if (this.properties.group === undefined) this.properties.group = "";
+        if (this.properties.offMode === undefined) this.properties.offMode = "bypass";
+        this.addInput("enable", "BOOLEAN", { shape: 7 }); // optional: a switch drives the toggle (🔒)
+        this.addWidget("toggle", "enabled", true, () => this.apply(true), { on: "yes", off: "no" });
+        this.color = "#28281E";
+        this.bgcolor = "#28281E";
+        this.size = [300, 58];
+        this._applied = null;
+      }
+
+      onAdded() { live.add(this); this.refreshLabel(); }
+      onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.apply(true); }, 400); }
+      onRemoved() { live.delete(this); }
+      onPropertyChanged(name) { if (name === "group" || name === "offMode") setTimeout(() => { this.refreshLabel(); this.apply(true); }, 0); }
+
+      toggle() { return this.widgets?.find((w) => w.name === "enabled"); }
+
+      refreshLabel() {
+        const w = this.toggle();
+        if (!w) return;
+        const g = String(this.properties.group || "");
+        const locked = this.inputs?.[0]?.link != null;
+        let text = !g ? "Enable (right-click: pick a group)" : groupTitles().includes(g) ? `Enable ${g}` : `⚠ Enable ${g} (not found)`;
+        if (locked) text = "🔒 " + text;
+        if (w.label !== text) { w.label = text; this.setDirtyCanvas?.(true, true); }
+        w.disabled = locked;
+      }
+
+      apply(force = false) {
+        if (this.mode === NEVER || this.mode === BYPASS) return; // off itself: hands off
+        const w = this.toggle();
+        const title = String(this.properties.group || "");
+        if (!w || !title) return;
+        const inp = this.inputs?.[0];
+        const driven = inp?.link != null;
+        if (driven) {
+          const bv = resolveBoolean(this.graph ?? app.graph, inp);
+          if (bv !== null && w.value !== bv) w.value = bv;
+        }
+        const mode = w.value ? ALWAYS : this.properties.offMode === "mute" ? NEVER : BYPASS;
+        const now = Date.now(), last = this._applied;
+        // a click applies at once; a wired switch on change, and re-checks membership about once a second
+        if (!force && !(driven && (!last || last.mode !== mode || last.group !== title || now - last.t >= 1000))) return;
+        for (const g of collectGroups(app.graph)) {
+          if (g?.title !== title) continue;
+          for (const n of nodesInGroup(g.graph ?? groupGraph.get(g) ?? app.graph, g, this)) {
+            if (n.mode !== mode) { n.mode = mode; n.setDirtyCanvas?.(true, true); }
+          }
+        }
+        this._applied = { mode, group: title, t: now };
+        app.graph?.setDirtyCanvas?.(true, true);
+      }
+
+      onConnectionsChange() { setTimeout(() => { this.refreshLabel(); this.apply(true); }, 20); }
+
+      getExtraMenuOptions(canvas, options) {
+        const pick = (t) => { this.properties.group = t; this.refreshLabel(); this.apply(true); };
+        options.unshift(
+          {
+            content: "Group",
+            has_submenu: true,
+            submenu: { options: groupTitles().map((t) => ({ content: t, callback: () => pick(t) })) },
+          },
+          { content: `When off: ${this.properties.offMode === "mute" ? "mute" : "bypass"}`,
+            callback: () => { this.properties.offMode = this.properties.offMode === "mute" ? "bypass" : "mute"; this.apply(true); } },
+          null,
+        );
+        return options;
+      }
+    }
+
+    LCEasyGroupBypasser.title = TYPE;
+    LCEasyGroupBypasser.type = TYPE;
+    LCEasyGroupBypasser.category = "LC123/utils";
+    LCEasyGroupBypasser.comfyClass = TYPE;
+    LCEasyGroupBypasser.collapsable = true;
+    LCEasyGroupBypasser["@offMode"] = { type: "combo", values: ["bypass", "mute"] };
+    LCEasyGroupBypasser.desc = "One group, one toggle.\n\n• Right-click > Group: pick the group (or type its title in the properties).\n• No = the group and everything in it is bypassed (right-click > When off: mute instead).\n• enable (BOOLEAN, optional): wire a switch to drive it (🔒).\n• Stands down while it is bypassed itself, so it can sit inside a group another switch turns off.";
+    LCEasyGroupBypasser.description = LCEasyGroupBypasser.desc;
+    LiteGraph.registerNodeType(TYPE, LCEasyGroupBypasser);
+  },
+
+  async setup() {
+    setInterval(() => {
+      if (!live.size) return;
+      for (const n of live) {
+        if (!n.graph) { live.delete(n); continue; }
+        try { n.refreshLabel(); n.apply(); } catch (_) {}
+      }
+    }, 300);
+  },
+});

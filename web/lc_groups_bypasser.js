@@ -205,7 +205,7 @@ function groupBounds(group) {
   return { x: pos[0], y: pos[1], w: size[0], h: size[1] };
 }
 
-function nodesInGroup(graph, group) {
+function nodesInGroup(graph, group, self = null) {
   if (!group || !graph) return [];
 
   try {
@@ -213,7 +213,7 @@ function nodesInGroup(graph, group) {
   } catch (_) {}
 
   const listed = (Array.isArray(group._nodes) && group._nodes.length ? group._nodes
-    : Array.isArray(group.nodes) ? group.nodes : []).filter((n) => n && n.type !== NODE_TYPE);
+    : Array.isArray(group.nodes) ? group.nodes : []).filter((n) => n && n !== self);
   // the frontend's member check uses each node's drawn box, which nodes that were never on screen do not have yet
   // (V27's prompt group came back empty right after load; nodes added off screen were left out even when the list
   // wasn't empty), so nodes whose centre sits in the group's area count too
@@ -221,7 +221,7 @@ function nodesInGroup(graph, group) {
   const result = new Set(listed);
   if (!listed.length) {
     for (const node of graph._nodes || []) {
-      if (!node || node.type === NODE_TYPE) continue;
+      if (!node || node === self) continue;
       const nx = node.pos?.[0] ?? 0;
       const ny = node.pos?.[1] ?? 0;
       const nw = node.size?.[0] ?? 0;
@@ -230,7 +230,7 @@ function nodesInGroup(graph, group) {
     }
   }
   for (const node of graph._nodes || []) {
-    if (!node || node.type === NODE_TYPE || result.has(node)) continue;
+    if (!node || node === self || result.has(node)) continue;
     const cx = (node.pos?.[0] ?? 0) + (node.flags?.collapsed ? 40 : (node.size?.[0] ?? 0) / 2);
     const cy = (node.pos?.[1] ?? 0) + (node.flags?.collapsed ? -10 : (node.size?.[1] ?? 0) / 2);
     if (cx > x && cx < x + w && cy > y && cy < y + h) result.add(node);
@@ -559,7 +559,7 @@ app.registerExtension({
       setGroupEnabled(index, enabled) {
         const group = this._lcGroups?.[index];
         if (!group) return;
-        const members = nodesInGroup(group.graph ?? groupGraph.get(group) ?? app.graph, group); // the group's own graph (subgraphs too)
+        const members = nodesInGroup(group.graph ?? groupGraph.get(group) ?? app.graph, group, this); // the group's own graph (subgraphs too)
         const mode = enabled ? MODE_ALWAYS : MODE_BYPASS;
         for (const n of members) changeMode(n, mode);
       }
@@ -719,6 +719,7 @@ app.registerExtension({
         if (!graph?._nodes) continue;
         for (const n of graph._nodes) {
           if (n.type !== NODE_TYPE) continue;
+          if (n.mode === 2 || n.mode === 4) continue; // bypassed / muted itself: hands off
           try {
             n.applyModes?.();
           } catch (_) {}
@@ -741,3 +742,6 @@ app.registerExtension({
     }, 5000);
   },
 });
+
+// shared with LC Easy Group Bypasser (lc_easy_group_bypasser.js)
+export { nodesInGroup, collectGroups, resolveBoolean, groupGraph };

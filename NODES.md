@@ -218,11 +218,12 @@ Registered class IDs: 166 (163 nodes, LCChangeStepCount as a second name for LC 
 - `LC123SaveText`: 📝 LC Save Text
 - `LCGate`: LC Gate 🚧
 
-## JS-only (no Python class, 5)
+## JS-only (no Python class, 6)
 
 - LC Bypasser
 - LC Mute
 - LC Groups Bypasser
+- LC Easy Group Bypasser
 - LC Bypasser Panel
 - LC Note 📝
 

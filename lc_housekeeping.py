@@ -136,13 +136,19 @@ def clean() -> dict:
     global _last
     with _LOCK:
         bases = {"output": folder_paths.get_output_directory(), "input": folder_paths.get_input_directory()}
+        # folders a pack registered as a model folder: ComfyUI's cached file lists stat them, so removing one breaks
+        # every node that lists that model type until a restart (Relay VSR: output/diffusion_models, 2026-11-30)
+        registered = set()
+        for paths, _exts in getattr(folder_paths, "folder_names_and_paths", {}).values():
+            registered.update(os.path.normcase(os.path.abspath(p)) for p in paths)
         empty = []
         for where, base in bases.items():
             if not os.path.isdir(base):
                 continue
             for name in os.listdir(base):
                 path = os.path.join(base, name)
-                if os.path.isdir(path) and not os.path.islink(path) and name not in CORE and not _is_lc(name) and not _has_files(path):
+                if os.path.isdir(path) and not os.path.islink(path) and name not in CORE and not _is_lc(name) and not _has_files(path) \
+                        and os.path.normcase(os.path.abspath(path)) not in registered:
                     empty.append((where, name, path))
         try:
             makers = _makers(sorted({n for _w, n, _p in empty if n not in KNOWN}))

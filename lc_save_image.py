@@ -27,6 +27,7 @@ from . import lc_civitai_lookup  # noqa: F401  (loaded here so LC Save Video can
 
 
 META_TYPE = "LC_SAVE_META"
+_CIVITAI_COMFY_LIMIT = 900_000  # bytes of prompt + workflow text; CivitAI refuses about 1 MiB and up
 
 
 def _tensor_to_pil(image) -> Image.Image:
@@ -658,13 +659,22 @@ class LCSaveImage:
             if fmt == "png":
                 info = PngInfo()
                 if embed_workflow:
+                    texts = []
                     if prompt is not None:
-                        info.add_text("prompt", json.dumps(prompt))
+                        texts.append(("prompt", json.dumps(prompt)))
                     if extra_pnginfo is not None:
                         for k, v in extra_pnginfo.items():
                             if v is None:
                                 continue
-                            info.add_text(k, json.dumps(v) if not isinstance(v, str) else v)
+                            texts.append((k, json.dumps(v) if not isinstance(v, str) else v))
+                    # CivitAI refuses a PNG whose Comfy metadata is over about 1 MB. Past that, the big chunks go in
+                    # "comf" chunks: ComfyUI reads them like tEXt (drag and drop still loads), CivitAI skips them.
+                    big = sum(len(t) for _, t in texts) > _CIVITAI_COMFY_LIMIT
+                    for k, t in texts:
+                        if big and k in ("workflow", "prompt") and (k == "workflow" or len(t) > _CIVITAI_COMFY_LIMIT):
+                            info.add(b"comf", k.encode("latin-1") + b"\0" + t.encode("utf-8"))
+                        else:
+                            info.add_text(k, t)
                 if params:
                     info.add_text("parameters", params)
                 used_loras = [{"name": r["name"], "file": r["filename"], "strength_model": r["strength_model"],

@@ -573,7 +573,7 @@ def kitchen_info():
 
     out = {"installed": True}
     try:
-        out["version"] = metadata.version("comfy-kitchen")
+        out["version"] = metadata.version("comfy-kitchen") or ""  # None on some installs (Comfy Desktop)
     except Exception:
         pass
     try:
@@ -1050,7 +1050,7 @@ def findings(p):
         be = ki.get("backends") or {}
         live = [n for n, b in be.items() if b["available"] and not b["disabled"]]
         off = [f"{n} ({b['reason'] or 'disabled'})" for n, b in be.items() if not b["available"] or b["disabled"]]
-        add("speed", 2 if ("cuda" in live or "hip" in live) else 1, ("Comfy Kitchen " + ki.get("version", "")).strip(),
+        add("speed", 2 if ("cuda" in live or "hip" in live) else 1, ("Comfy Kitchen " + (ki.get("version") or "")).strip(),
             "Backends working: " + (", ".join(live) or "none") + (". Not in use: " + "; ".join(off) if off else "") + ".")
     for key, name in (("sol_kitchen", "Sol-Attn (Comfy Kitchen)"), ("sol_pack", "Sol-Attn (ComfyUI-sol-attn pack)")):
         r = t.get(key) or {}

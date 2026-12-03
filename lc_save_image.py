@@ -669,10 +669,11 @@ class LCSaveImage:
                             texts.append((k, json.dumps(v) if not isinstance(v, str) else v))
                     # CivitAI refuses a PNG whose Comfy metadata is over about 1 MB. Past that, the big chunks go in
                     # "comf" chunks: ComfyUI reads them like tEXt (drag and drop still loads), CivitAI skips them.
+                    # They go after the last IDAT: before it, CivitAI can't make a thumbnail and serves the full PNG.
                     big = sum(len(t) for _, t in texts) > _CIVITAI_COMFY_LIMIT
                     for k, t in texts:
                         if big and k in ("workflow", "prompt") and (k == "workflow" or len(t) > _CIVITAI_COMFY_LIMIT):
-                            info.add(b"comf", k.encode("latin-1") + b"\0" + t.encode("utf-8"))
+                            info.add(b"comf", k.encode("latin-1") + b"\0" + t.encode("utf-8"), after_idat=True)
                         else:
                             info.add_text(k, t)
                 if params:

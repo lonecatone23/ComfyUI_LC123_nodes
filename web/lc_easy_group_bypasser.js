@@ -26,8 +26,8 @@ app.registerExtension({
         if (this.properties.offMode === undefined) this.properties.offMode = "bypass";
         this.addInput("enable", "BOOLEAN", { shape: 7 }); // optional: a switch drives the toggle (🔒)
         this.addWidget("toggle", "enabled", true, () => this.apply(true), { on: "yes", off: "no" });
-        this.color = "#28281E";
-        this.bgcolor = "#28281E";
+        this.color = "#AF6419";
+        this.bgcolor = "#AF6419";
         this.size = [300, 58];
         this._applied = null;
       }

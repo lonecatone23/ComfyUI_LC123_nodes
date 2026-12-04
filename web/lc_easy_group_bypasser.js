@@ -35,7 +35,21 @@ app.registerExtension({
       onAdded() { live.add(this); this.refreshLabel(); }
       onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.apply(true); }, 400); }
       onRemoved() { live.delete(this); }
-      onPropertyChanged(name) { if (name === "group" || name === "offMode") setTimeout(() => { this.refreshLabel(); this.apply(true); }, 0); }
+      onPropertyChanged(name, value) {
+        if (name === "group") this.autoTitle(value);
+        if (name === "group" || name === "offMode") setTimeout(() => { this.refreshLabel(); this.apply(true); }, 0);
+      }
+
+      // picking a group names the node "<group> Bypasser", unless the user gave it a title of their own
+      autoTitle(group) {
+        const g = String(group || "").trim();
+        if (!g) return;
+        const cur = String(this.title || "").trim();
+        if (cur && cur !== TYPE && cur !== this.properties.autoTitle) return;
+        this.title = `${g} Bypasser`;
+        this.properties.autoTitle = this.title;
+        this.setDirtyCanvas?.(true, true);
+      }
 
       toggle() { return this.widgets?.find((w) => w.name === "enabled"); }
 
@@ -78,7 +92,7 @@ app.registerExtension({
       onConnectionsChange() { setTimeout(() => { this.refreshLabel(); this.apply(true); }, 20); }
 
       getExtraMenuOptions(canvas, options) {
-        const pick = (t) => { this.properties.group = t; this.refreshLabel(); this.apply(true); };
+        const pick = (t) => { this.properties.group = t; this.autoTitle(t); this.refreshLabel(); this.apply(true); };
         options.unshift(
           {
             content: "Group",
@@ -99,7 +113,7 @@ app.registerExtension({
     LCEasyGroupBypasser.comfyClass = TYPE;
     LCEasyGroupBypasser.collapsable = true;
     LCEasyGroupBypasser["@offMode"] = { type: "combo", values: ["bypass", "mute"] };
-    LCEasyGroupBypasser.desc = "One group, one toggle.\n\n• Right-click > Group: pick the group (or type its title in the properties).\n• No = the group and everything in it is bypassed (right-click > When off: mute instead).\n• enable (BOOLEAN, optional): wire a switch to drive it (🔒).\n• Stands down while it is bypassed itself, so it can sit inside a group another switch turns off.";
+    LCEasyGroupBypasser.desc = "One group, one toggle.\n\n• Right-click > Group: pick the group (or type its title in the properties). The node renames itself \"<group> Bypasser\" unless you gave it your own title.\n• No = the group and everything in it is bypassed (right-click > When off: mute instead).\n• enable (BOOLEAN, optional): wire a switch to drive it (🔒).\n• Stands down while it is bypassed itself, so it can sit inside a group another switch turns off.";
     LCEasyGroupBypasser.description = LCEasyGroupBypasser.desc;
     LiteGraph.registerNodeType(TYPE, LCEasyGroupBypasser);
   },

@@ -633,7 +633,9 @@ class LCSaveImage:
                 scope, loras = None, {"loras": []}
         if hash_resources:
             try:
-                buckets = collect_hashes(prompt, extra_pnginfo, scope=scope, inactive_loras=inactive_lora_files(loras))
+                used = [r["filename"] for r in loras["loras"] if r["active"] and r["upstream"] is not False]
+                buckets = collect_hashes(prompt, extra_pnginfo, scope=scope,
+                                         inactive_loras=inactive_lora_files(loras), used_loras=used)
                 hash_bits = format_hash_fields(buckets)
             except Exception as e:
                 print(f"[LC123] resource hash skip: {e}")

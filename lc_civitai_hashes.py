@@ -317,10 +317,12 @@ def _collect_from_prompt(prompt, skip_ids=None) -> list[tuple[str, str | None]]:
     return found
 
 
-def collect_hashes(prompt=None, extra_pnginfo=None, scope=None, inactive_loras=()) -> dict:
+def collect_hashes(prompt=None, extra_pnginfo=None, scope=None, inactive_loras=(), used_loras=()) -> dict:
     """
     scope: node ids the saved image depends on (LC Save Image); None = the whole graph.
     inactive_loras: LoRA file names seen switched off, at strength 0 or off the image's branch: left out.
+    used_loras: LoRA file names the run actually used (collect_lora_metadata reads the execution cache), so names
+        that only arrive through a link (a LoRA Text Loader fed by another node) are hashed too.
 
     Return {
       'model': [(name, autov2), ...],
@@ -381,6 +383,8 @@ def collect_hashes(prompt=None, extra_pnginfo=None, scope=None, inactive_loras=(
                 "inputs": {},
             }
         candidates.extend(_collect_from_prompt(fake_prompt, skip_ids))
+    # LoRA names that only arrive through a link are not in the graph's literal values (issue #20)
+    candidates.extend((name, "loras") for name in used_loras or ())
 
     skip_lora = set()
     for name in inactive_loras or ():

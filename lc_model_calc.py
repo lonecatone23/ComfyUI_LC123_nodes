@@ -345,8 +345,12 @@ def recommend(model, sysp, goal="Optimal", megapixels=None):
             elif goal == "Fast":
                 within = [x for x in ok if x["_q"] <= GOALS["Fast"]] or ok
                 r = min(within, key=lambda r: r["gb"])
+            elif any(x.get("default") for x in rows):
+                # the default doesn't fit in RAM: the closest file to bf16 that does, official before community
+                # (H3 int8 default on 48 GB RAM fell to the Q2_K GGUF, 2026-12-03)
+                r = next((r for r in ok if r.get("default")), None) or min(ok, key=lambda r: (round(r["_q"], 3), bool(r.get("community")), r["gb"]))
             else:
-                r = next((r for r in ok if r.get("default")), min(ok, key=lambda r: (r["_q"] > 0.03, r["gb"])))
+                r = min(ok, key=lambda r: (r["_q"] > 0.03, r["gb"]))
         else:
             mp = megapixels
             for r in rows:

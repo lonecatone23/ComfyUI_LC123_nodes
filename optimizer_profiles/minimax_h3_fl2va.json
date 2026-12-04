@@ -190,7 +190,9 @@
           "gb": 25.28,
           "bits": 8,
           "repo": "Comfy-Org/MiniMax-H3",
-          "loader": "CLIPLoader"
+          "loader": "CLIPLoader",
+          "default": true,
+          "note": "Slight quality loss vs bf16 for half the RAM (user A/B 2026-12-03). Pick bf16 for best quality."
         },
         {
           "file": "qwen3vl_32b_minimax_h3_w4a8_mixed.safetensors",
@@ -208,7 +210,6 @@
           "bits": 4,
           "repo": "Comfy-Org/MiniMax-H3",
           "loader": "CLIPLoader",
-          "default": true,
           "note": "Comfy: does not need a Blackwell GPU"
         },
         {

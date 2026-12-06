@@ -1,6 +1,6 @@
 # LC123 node inventory
 
-**163 Python nodes** + **5 JS-only** · version 1.57.2
+**163 Python nodes** + **7 JS-only** · version 1.58.6
 
 Registered class IDs: 166 (163 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
 
@@ -218,12 +218,13 @@ Registered class IDs: 166 (163 nodes, LCChangeStepCount as a second name for LC 
 - `LC123SaveText`: 📝 LC Save Text
 - `LCGate`: LC Gate 🚧
 
-## JS-only (no Python class, 6)
+## JS-only (no Python class, 7)
 
 - LC Bypasser
 - LC Mute
 - LC Groups Bypasser
 - LC Easy Group Bypasser
+- LC Easy Bypasser
 - LC Bypasser Panel
 - LC Note 📝
 

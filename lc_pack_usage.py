@@ -15,7 +15,7 @@ import time
 JS_ONLY = {
     "SetNode": "ComfyUI-KJNodes", "GetNode": "ComfyUI-KJNodes",
     "LCNote": "ComfyUI_LC123_nodes", "LC Bypasser": "ComfyUI_LC123_nodes", "LC Bypasser Panel": "ComfyUI_LC123_nodes",
-    "LC Groups Bypasser": "ComfyUI_LC123_nodes", "LC Easy Group Bypasser": "ComfyUI_LC123_nodes", "LC Mute": "ComfyUI_LC123_nodes",
+    "LC Groups Bypasser": "ComfyUI_LC123_nodes", "LC Easy Group Bypasser": "ComfyUI_LC123_nodes", "LC Easy Bypasser": "ComfyUI_LC123_nodes", "LC Mute": "ComfyUI_LC123_nodes",
     "MarkdownNote": "(core)", "Note": "(core)", "Reroute": "(core)", "PrimitiveNode": "(core)",
     "Anything Everywhere": "cg-use-everywhere", "Anything Everywhere3": "cg-use-everywhere",
     "Anything Everywhere?": "cg-use-everywhere", "Prompts Everywhere": "cg-use-everywhere",

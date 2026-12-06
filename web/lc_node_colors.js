@@ -99,6 +99,7 @@ const COLORS = {
     "LC Mute": { color: "#28281E", bgcolor: "#28281E" },
     "LC Groups Bypasser": { color: "#28281E", bgcolor: "#28281E" },
     "LC Easy Group Bypasser": { color: "#AF6419", bgcolor: "#AF6419" },
+    "LC Easy Bypasser": { color: "#AF6419", bgcolor: "#AF6419" },
     "LC Bypasser Panel": { color: "#AF6419", bgcolor: "#AF6419" },
     LCBypassRelay: { color: "#28281E", bgcolor: "#28281E" },
     "LC Bypass Relay": { color: "#28281E", bgcolor: "#28281E" },

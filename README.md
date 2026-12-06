@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.0 · **163 Python nodes** · **6 JS-only** (LC Bypasser, LC Mute, Groups Bypasser, Easy Group Bypasser, Panel, LC Note)
+- **Version:** 1.58.6 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, Groups Bypasser, Easy Group Bypasser, Easy Bypasser, Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -773,6 +773,7 @@ Details: [`LC123_Save_Image_Note.md`](LC123_Save_Image_Note.md)
 | **LC Notify 🔊** | Plays a sound from `assets/sounds/` when the run reaches it. always / on empty queue / never |
 | **LC Bypasser** / **LC Mute** / **Groups Bypasser** / **Bypasser Panel** | Remote **bypass** (pass-through) or **mute** (never runs). Panel's `hub` accepts any of the three. A hub that is bypassed or muted itself (say its group was turned off) leaves its nodes alone until it comes back on |
 | **LC Easy Group Bypasser** | One group, one toggle: pick the group from the right-click menu (**Group**). No = the group and everything in it is bypassed (right-click **When off** for mute). An `enable` BOOLEAN can drive it |
+| **LC Easy Bypasser** | One node, one toggle: wire any output of the node to its socket. It renames itself "<node> Bypasser" and follows the node's title. No = the node is bypassed (right-click **When off** for mute) |
 | **LC Bypass Relay** | Autogrow `*` targets on the left. Its `OPT_CONNECTION` goes into a Bypasser or Mute, and every target follows the hub. The state survives a refresh |
 | **LC Stop 🛑** | Pauses the graph. The play button (or **Run**) carries on with the same seeds, so everything above the stop comes from the cache instead of starting over on a new random seed |
 | **LC Batch Gate 🚦** + **LC Preview Gate 🛑** | A look before the long run. The Batch Gate goes before the first pass of a batch (a prompt list, dataset rows, a picture batch) and lets only the first `preview` items through. The Preview Gate goes after it, shows those pictures and stops like LC Stop. Click a picture to drop it, then **▶ Continue** (or **Run**) renders the rest with the same seeds: the kept previews are not rendered again, and anything wired through `also` / `also_2` / `also_3` (captions, save metadata) waits for ▶ too, in the same order. Change a setting above the gate and **Run** makes a fresh preview; **✕ Clear** throws the preview away. `enable` off = no stop. **note** / **note_2** write a short note on each thumbnail (LC Face Match, LC Vision Reviewer): a note with ❌ puts a red ✕ in the corner as a likely drop, nothing drops until you click. A second Preview Gate at the end of a run works too: everything above it comes from the cache, and ▶ saves only what you kept. The panel grows with the node. 💡 A single picture batch renders whole again in the full run: its noise is drawn by position. |

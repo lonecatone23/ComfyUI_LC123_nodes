@@ -461,6 +461,9 @@ app.registerExtension({
     const bw = wByName(node, "base_model");
     if (bw && bw.value === "MiniMax H3") bw.value = "MiniMax H3 Ref2VA";
     if (bw && bw.value === "Flux.2 Klein base 9B") bw.value = "Flux.2 Klein 9B (Base)";
+    // spark came after the status panel's saved slot, so workflows saved before 1.58.7 load it blank: back to auto
+    const sw = wByName(node, "spark");
+    if (sw && !(sw.options?.values || []).includes(sw.value)) sw.value = "auto";
     setup(node);
     applyManual(node);
     node._lcOptRefresh?.();

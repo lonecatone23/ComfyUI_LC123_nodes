@@ -19,7 +19,7 @@ import re
 
 from . import lc_model_calc
 from . import lc_optimizer_engine as E
-from .lc_optimizer_node import MANUAL, QWEN_TIP, VEDA_TIP, CLIP_TIP
+from .lc_optimizer_node import MANUAL, QWEN_TIP, VEDA_TIP, SPARK_TIP, CLIP_TIP
 
 H3_PAIR = "MiniMax H3 (FL2VA + Ref2VA)"
 WAN = "wan22"
@@ -431,6 +431,7 @@ class LCOptimizerDual:
         req["veda"] = (["auto", "on", "off"], {"default": "auto", "tooltip": VEDA_TIP})
         req["clip_type"] = (E.clip_types("video"), {"default": E.CLIP_AUTO, "tooltip": CLIP_TIP})
         opt = {"free_after_pass": ("BOOLEAN", {"default": False, "tooltip": FREE_TIP})}
+        opt["spark"] = (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})
         return {"required": req, "optional": opt, "hidden": {"unique_id": "UNIQUE_ID"}}
 
     @classmethod
@@ -448,11 +449,13 @@ class LCOptimizerDual:
     def run(self, base_model, goal, speed_ups, unique_id=None, **kw):
         fam = family(base_model)
         on = [bool(kw.get("model_1_on", True)), bool(kw.get("model_2_on", True))]
-        manual = ({k: kw[k] for k in list(MANUAL) + ["qwen21_cache", "spectrum", "veda"] if kw.get(k) is not None}
+        manual = ({k: kw[k] for k in list(MANUAL) + ["qwen21_cache", "spectrum", "veda", "spark"] if kw.get(k) is not None}
                   if speed_ups == "Manual" else None)
         for k in ("spectrum", "veda"):  # their opt-outs work on Auto too
             if kw.get(k) in ("on", "off"):
                 manual = {**(manual or {}), k: kw[k]}
+        if kw.get("spark") not in (None, "auto"):
+            manual = {**(manual or {}), "spark": kw["spark"]}
         swap, loaded = {}, []
         models, clips, applied_all, slot_ckpt = [None, None], [None, None], [], [None, None]
         clip_cache = {}
@@ -694,6 +697,8 @@ try:
             val = (body.get("manual") or {}).get(k)
             if val in ("on", "off"):
                 manual = {**(manual or {}), k: val}
+        if (body.get("manual") or {}).get("spark") not in (None, "auto"):
+            manual = {**(manual or {}), "spark": body["manual"]["spark"]}
         on = body.get("on") or [True, True]
         try:
             pl = await asyncio.get_running_loop().run_in_executor(

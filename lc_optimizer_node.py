@@ -37,6 +37,10 @@ MOSS_SPECTRUM_TIP = ("MOSS Image and Krea 2: Spectrum forecasts some steps inste
 VEDA_TIP = ("MiniMax H3 only: Veda sparse attention (Veda-on-ComfyUI + its predictor in models/veda, install separately) "
             "for low resolution. auto = runs under 0.9 MP (about 1.4x on an 8 GB card, same look), full attention above it, "
             "where the face drifted in our tests. on = every resolution. off = opt out (works with speed_ups on Auto too).")
+SPARK_TIP = ("MiniMax H3 on RTX 50 cards: Spark sparse attention (ComfyUI-Spark-H3 by zechengtang, install it "
+             "separately). auto = speed: about 1.3x faster sampling on top of Sage, same face and speech in our tests. "
+             "fidelity = the first 2 steps full attention, a little slower. off = opt out (works with speed_ups on Auto too). "
+             "Short low-res clips stay full attention by Spark's own rule.")
 ROLES_IMAGE = ["model", "clip", "vae"]
 ROLES_VIDEO = ["model", "clip", "vae", "audio_vae", "upscaler", "lora"]
 CLIP_TIP = ("Custom only: how the text encoder is loaded (CLIPLoader's type). auto = from the encoder's shape when it "
@@ -111,6 +115,7 @@ class _LCOptimizerBase:
         if cls.KIND == "video":  # last, and optional, so saved workflows and API jobs made before them still run
             opt["spectrum"] = (["auto", "on", "off"], {"default": "auto", "tooltip": SPECTRUM_TIP})
             opt["veda"] = (["auto", "on", "off"], {"default": "auto", "tooltip": VEDA_TIP})
+            opt["spark"] = (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})
         return {"required": req, "optional": opt}
 
     @classmethod
@@ -134,11 +139,13 @@ class _LCOptimizerBase:
     def run(self, base_model, goal, speed_ups, **kw):
         pid = self._profile_id(base_model)
         prof = E.profiles()[pid]
-        manual = ({k: kw[k] for k in list(MANUAL) + ["qwen21_cache", "spectrum", "veda"] if kw.get(k) is not None}
+        manual = ({k: kw[k] for k in list(MANUAL) + ["qwen21_cache", "spectrum", "veda", "spark"] if kw.get(k) is not None}
                   if speed_ups == "Manual" else None)  # a missing one (older API job) falls back to auto
         for k in ("spectrum", "veda"):  # their opt-outs work on Auto too
             if kw.get(k) in ("on", "off"):
                 manual = {**(manual or {}), k: kw[k]}
+        if kw.get("spark") not in (None, "auto"):
+            manual = {**(manual or {}), "spark": kw["spark"]}
         picks = {role: kw.get(WIDGET_OF[role]) for role in self.ROLES}
         loaded, swap = [], {}
         got = {}
@@ -393,6 +400,8 @@ try:
             val = (body.get("manual") or {}).get(k)
             if val in ("on", "off"):
                 manual = {**(manual or {}), k: val}
+        if (body.get("manual") or {}).get("spark") not in (None, "auto"):
+            manual = {**(manual or {}), "spark": body["manual"]["spark"]}
         pl = await asyncio.get_running_loop().run_in_executor(None, lambda: E.plan(pid, body.get("goal", "Optimal"), body.get("picks") or {}, manual))
         return web.json_response(json.loads(json.dumps(pl, default=str)))
 

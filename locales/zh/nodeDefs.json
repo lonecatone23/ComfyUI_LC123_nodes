@@ -2830,6 +2830,9 @@
       },
       "veda": {
         "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 低于 0.9 MP 时运行（8 GB 显卡上约 1.4 倍，画面相同），高于此值用完整 attention，因为我们的测试中脸会漂移。on = 所有分辨率。off = 不使用（speed_ups 设为 Auto 时同样有效）。"
+      },
+      "spark": {
+        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },
@@ -2865,6 +2868,9 @@
       },
       "veda": {
         "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 低于 0.9 MP 时运行（8 GB 显卡上约 1.4 倍，画面相同），高于此值用完整 attention，因为我们的测试中脸会漂移。on = 所有分辨率。off = 不使用（speed_ups 设为 Auto 时同样有效）。"
+      },
+      "spark": {
+        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },
@@ -4054,6 +4060,9 @@
       "free_after_pass": {
         "name": "free_after_pass",
         "tooltip": "用于内存（RAM）较小的电脑（32 GB 跑 Wan 2.2 + 声音）。模型 2 在它的阶段开始前留在硬盘上，模型 1 开始时文本编码器离开内存，模型 2 开始时模型 1 离开，每个模型在自己的阶段后离开，LC Foley 生成声音后也会释放 MMAudio。8 GB 笔记本上跑 Wan + Foley：内存从约 47 GB 降到约 25 GB，速度相同。内存充足的电脑请保持关闭（每次运行都会重新载入两个模型，在 5090 上慢约 6%）。每个模型每次运行只能采样一次。"
+      },
+      "spark": {
+        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },

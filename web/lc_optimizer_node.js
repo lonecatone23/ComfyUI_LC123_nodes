@@ -25,7 +25,7 @@ const FILE_WIDGETS = [
   ["model_file", "model", "Model file"], ["text_encoder", "clip", "Text encoder"], ["vae", "vae", "VAE"],
   ["audio_vae", "audio_vae", "Audio VAE"], ["latent_upscaler", "upscaler", "Latent upscaler"], ["lora", "lora", "Distilled LoRA"],
 ];
-const MANUAL = ["attention", "fp16_accumulation", "step_cache", "torch_compile", "qwen21_cache", "spectrum", "veda"];
+const MANUAL = ["attention", "fp16_accumulation", "step_cache", "torch_compile", "qwen21_cache", "spectrum", "veda", "spark"];
 const LEGEND = {
   picker: "★ recommended for this machine · ⬇ downloads on the first run · 📦 from the checkpoint",
   file: "✅ on disk · ⬇️ downloads on the first run (you picked it) · ★⬇ not on disk: pick it to download · 📦 from the checkpoint · ⚠️ not found",
@@ -336,11 +336,12 @@ async function refreshPlan(node) {
 function applyManual(node) {
   const manual = wByName(node, "speed_ups")?.value === "Manual";
   for (const k of MANUAL) (manual ? showWidget : hideWidget)(wByName(node, k));
-  // Spectrum and Veda (H3 only) stay visible on Auto too, so they can be switched off without going Manual
+  // Spectrum, Veda and Spark (H3 only) stay visible on Auto too, so they can be switched off without going Manual
   const base = String(wByName(node, "base_model")?.value || "");
   if (base.startsWith("MiniMax H3")) {
     showWidget(wByName(node, "spectrum"));
     showWidget(wByName(node, "veda"));
+    showWidget(wByName(node, "spark"));
   }
   // the built-in Spectrum (MOSS Image, Krea 2): same opt-out on Auto
   if (base.startsWith("MOSS Image") || base.startsWith("Krea 2")) showWidget(wByName(node, "spectrum"));

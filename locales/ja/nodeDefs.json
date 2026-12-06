@@ -2829,10 +2829,10 @@
         "tooltip": "MiniMax H3 のみ：xmarre の Spectrum（ComfyUI-Spectrum-MiniMax-H3、別途インストール）が、一部のステップを実行する代わりに予測し、約1.3倍高速になります。ステップ数とサイズを考慮します：12ステップを超える実行や0.9 MP未満の実行では動作しません（テストでリップシンクが悪化したため）。auto = Optimal と Fast のゴールでの FL2VA（Ref2VA ではオフ。テストで参照動画がにじんだため）。off = オプトアウト（speed_ups が Auto でも有効）。オンの場合、ステップキャッシュの代わりになります。"
       },
       "veda": {
-        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = 0.9 MP 未満で動作 (8 GB カードで約1.4倍、見た目は同じ)、それ以上ではフルアテンション (テストで顔がずれたため)。on = すべての解像度で動作。off = 使用しない (speed_ups が Auto でも有効)。"
+        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = オフ (Auto は Sage を使用)。on = すべての解像度で動作: 0.9 MP 未満が最適 (8 GB カードで約1.4倍、見た目は同じ)。1 MP ではテストで顔がずれた。on の間は Spark はオフ。"
       },
       "spark": {
-        "tooltip": "RTX 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
+        "tooltip": "RTX 30 / 40 / 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
       }
     }
   },
@@ -2867,10 +2867,10 @@
         "tooltip": "MiniMax H3 のみ：xmarre の Spectrum（ComfyUI-Spectrum-MiniMax-H3、別途インストール）が、一部のステップを実行する代わりに予測し、約1.3倍高速になります。ステップ数とサイズを考慮します：12ステップを超える実行や0.9 MP未満の実行では動作しません（テストでリップシンクが悪化したため）。auto = Optimal と Fast のゴールでの FL2VA（Ref2VA ではオフ。テストで参照動画がにじんだため）。off = オプトアウト（speed_ups が Auto でも有効）。オンの場合、ステップキャッシュの代わりになります。"
       },
       "veda": {
-        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = 0.9 MP 未満で動作 (8 GB カードで約1.4倍、見た目は同じ)、それ以上ではフルアテンション (テストで顔がずれたため)。on = すべての解像度で動作。off = 使用しない (speed_ups が Auto でも有効)。"
+        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = オフ (Auto は Sage を使用)。on = すべての解像度で動作: 0.9 MP 未満が最適 (8 GB カードで約1.4倍、見た目は同じ)。1 MP ではテストで顔がずれた。on の間は Spark はオフ。"
       },
       "spark": {
-        "tooltip": "RTX 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
+        "tooltip": "RTX 30 / 40 / 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
       }
     }
   },
@@ -4052,7 +4052,7 @@
         "tooltip": "MiniMax H3、MOSS Image、Krea 2：Spectrum は一部のステップを実行せずに予測します。auto = このファミリーに対する LC Model Optimizer と同じ選択。on = 試す。off = 使わない（speed_ups が Auto でも有効）。オンのときはステップキャッシュの代わりになります。"
       },
       "veda": {
-        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = 0.9 MP 未満で動作 (8 GB カードで約1.4倍、見た目は同じ)、それ以上ではフルアテンション (テストで顔がずれたため)。on = すべての解像度で動作。off = 使用しない (speed_ups が Auto でも有効)。"
+        "tooltip": "MiniMax H3 専用: 低解像度向けの Veda スパースアテンション (Veda-on-ComfyUI と models/veda 内の predictor。別途インストール)。auto = オフ (Auto は Sage を使用)。on = すべての解像度で動作: 0.9 MP 未満が最適 (8 GB カードで約1.4倍、見た目は同じ)。1 MP ではテストで顔がずれた。on の間は Spark はオフ。"
       },
       "clip_type": {
         "tooltip": "Custom のみ: テキストエンコーダーの読み込み方です (CLIPLoader の type)。auto = エンコーダーの形状が既知のベースモデルの1つと一致する場合に、そこから判定します。他のベースモデルやチェックポイント内蔵のエンコーダーでは無視されます。"
@@ -4062,7 +4062,7 @@
         "tooltip": "RAM が少ないマシン向け（32 GB で Wan 2.2 + 音）。モデル 2 は自分のパスまでディスクで待ち、モデル 1 の開始時にテキストエンコーダーが RAM から外れ、モデル 2 の開始時にモデル 1 が外れ、各モデルは自分のパスの後に外れます。LC Foley も音を作った後に MMAudio を手放します。8 GB ノートで Wan + Foley：RAM 約 47 GB が約 25 GB に、速度は同じ。RAM に余裕があるマシンではオフのままに（毎回両モデルを読み直すので、5090 では約 6% 遅くなります）。各モデルは1回の実行で1度だけサンプリングしてください。"
       },
       "spark": {
-        "tooltip": "RTX 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
+        "tooltip": "RTX 30 / 40 / 50 シリーズの MiniMax H3 用: Spark スパースアテンション (zechengtang 作の ComfyUI-Spark-H3。別途インストール)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初の2ステップはフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
       }
     }
   },

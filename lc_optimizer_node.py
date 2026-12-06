@@ -35,9 +35,9 @@ MOSS_SPECTRUM_TIP = ("MOSS Image and Krea 2: Spectrum forecasts some steps inste
                      "auto = Optimal and Fast goals; the first 20% of the steps always run (the layout forms there) and it "
                      "sits out runs under 8 steps. off = opt out (works with speed_ups on Auto too). Replaces the step cache when on.")
 VEDA_TIP = ("MiniMax H3 only: Veda sparse attention (Veda-on-ComfyUI + its predictor in models/veda, install separately) "
-            "for low resolution. auto = runs under 0.9 MP (about 1.4x on an 8 GB card, same look), full attention above it, "
-            "where the face drifted in our tests. on = every resolution. off = opt out (works with speed_ups on Auto too).")
-SPARK_TIP = ("MiniMax H3 on RTX 50 cards: Spark sparse attention (ComfyUI-Spark-H3 by zechengtang, install it "
+            "for low resolution. auto = off (Auto keeps Sage). on = every resolution: best under 0.9 MP (about 1.4x on an "
+            "8 GB card, same look); at 1 MP the face drifted in our tests. When it is on, Spark stays off.")
+SPARK_TIP = ("MiniMax H3 on RTX 30 / 40 / 50 cards: Spark sparse attention (ComfyUI-Spark-H3 by zechengtang, install it "
              "separately). auto = speed: about 1.3x faster sampling on top of Sage, same face and speech in our tests. "
              "fidelity = the first 2 steps full attention, a little slower. off = opt out (works with speed_ups on Auto too). "
              "Short low-res clips stay full attention by Spark's own rule.")

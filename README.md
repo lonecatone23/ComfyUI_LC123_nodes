@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.6 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, Groups Bypasser, Easy Group Bypasser, Easy Bypasser, Panel, LC Note)
+- **Version:** 1.58.8 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -92,7 +92,7 @@ Tools for the canvas itself, not nodes. Nothing here touches your generations.
 - **When picking a model (includes custom models):** what file type to get on YOUR machine for Quality, Optimal and Fast, a size guide, and what to avoid. Works for finetunes and merges too.
 - **Model recommendations:** pick a model and a goal, get the exact files: download link, size, how close it is to bf16, time per step on your machine, and whether it fits. ✅ = you already have it.
     - **All base models at a glance** lists every model at once.
-    - Models covered: MiniMax H3 (FL2VA and Ref2VA), Krea 2 (Turbo and Raw), LTX 2.5, LTX 2.3, Anima, Z-Image Turbo, Qwen-Image 2.1, Flux.2 Klein 9B (Distilled and Base), Flux 3 Klein (Distilled and Base), MiniMax H3 Image, Ideogram 4, SDXL, Illustrious XL, Pony Diffusion V6 XL.
+    - Models covered: MiniMax H3 (FL2VA and Ref2VA), Krea 2 (Turbo and Raw), LTX 2.5, LTX 2.3, Anima, Z-Image Turbo, Qwen-Image 2.1, Flux.2 Klein 9B (Distilled and Base), Flux 3 Klein (Distilled and Base), MOSS Image (SFT and Base), FIBO 2.0 Edit Turbo, MiniMax H3 Image, SenseNova U1.6, Ideogram 4, Wan 2.2, SDXL, Illustrious XL, Pony Diffusion V6 XL.
     - Measured on an RTX 5090 and an 8 GB RTX 5060 Laptop. Image models land within about 15 %; video models are rougher and it says so.
 - **Show last run**, **Copy report** and **Download CSV** work like the Comfy Optimization Report. It will not run while ComfyUI is generating.
 - Nothing is changed. Open it from **Settings > LC Settings ⚙️ > Optimization**, or right-click the empty canvas.
@@ -231,7 +231,7 @@ A text label for annotating a workflow, with a rotate handle like Word or Paint.
 - **Never buried:** drawn as HTML above the canvas, so nodes and links can't cover it.
 - **Fonts:** 14 ship with the pack (Bebas Neue, Oswald, Permanent Marker, Pacifico, Lobster, Great Vibes, Abril Fatface, Cinzel Decorative, UnifrakturMaguntia, Monoton, Bangers, Creepster, Rubik Glitch, Press Start 2P), licenses included in `web/fonts`, plus your system fonts. Each one shows in its own typeface in the dropdown.
 
-**LC Image Label 🖼️⚙️**
+**LC Image Label**
 - A chromeless sticker: drag an image onto the canvas (or double-click > Load Image) and it floats there. No title bar, no sockets.
 - Rotate, grow (corners) or stretch (sides, Shift keeps the proportions). Double-click for width, height, angle, padding, border and background.
 - Baked into the workflow as a small webp, so it survives sharing even after the original upload is gone.
@@ -261,7 +261,7 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
 
 **LC Model Optimizer ⚡ / LC Model Optimizer (pipe) ⚡** (image models)
 - Outputs: `model`, `clip`, `vae`, `summary`. The pipe version adds an `LC_PIPE` in front (model 2 = Ideogram 4's second model).
-- Krea 2 (Turbo and Raw), Qwen-Image 2.1, Z-Image Turbo, Flux.2 Klein 9B (Distilled and Base), Flux 3 Klein (Distilled and Base), MOSS Image (SFT and Base, needs ComfyUI with native MOSS-Image), FIBO 2.0 Edit Turbo (needs ComfyUI with native FIBO 2.0), MiniMax H3 Image (needs ComfyUI 0.45 or newer), Ideogram 4, Anima, SDXL, Illustrious XL, Pony Diffusion V6 XL (the SDXL family loads as one checkpoint: text encoders and VAE come from it).
+- Krea 2 (Turbo and Raw), Qwen-Image 2.1, Z-Image Turbo, Flux.2 Klein 9B (Distilled and Base), Flux 3 Klein (Distilled and Base), MOSS Image (SFT and Base, needs ComfyUI with native MOSS-Image), FIBO 2.0 Edit Turbo (needs ComfyUI with native FIBO 2.0), MiniMax H3 Image (needs ComfyUI 0.45 or newer), SenseNova U1.6 (one checkpoint, no VAE file), Ideogram 4, Anima, SDXL, Illustrious XL, Pony Diffusion V6 XL (the SDXL family loads as one checkpoint: text encoders and VAE come from it).
 
 **LC Model Optimizer Video ⚡ / LC Model Optimizer Video (pipe) ⚡** (video models)
 - Outputs: `model`, `clip`, `vae`, `audio_vae`, `latent_upscaler`, `summary`. The pipe version adds an `LC_PIPE` in front (vae 2 = audio VAE).
@@ -284,6 +284,7 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
 
 **LC Model Optimizer (passthrough) ⚡** (speed-ups only)
 - Input: `model` from your own loader. Outputs: `model`, `summary`.
+- Image families only (no MiniMax H3 / LTX video speed-ups here).
 - For workflows that load models another way, e.g. a wildcard model switcher picking a different finetune each run. Set **base_model** to the family the models belong to: every finetune of it gets the same speed-ups the Optimizer would give it.
 - No files are loaded here, so there are no ★ picks, downloads or file checks. Run the report so the speed-ups suit your machine.
 - *note:* `torch_compile` on recompiles every time the model changes.
@@ -320,8 +321,8 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
   - **Krea 2 Raw:** about **1.6x** at 52 steps.
   - **Krea 2 Turbo:** about **1.2x** at 10 steps (up to 1.33x stacked with LC Speed Boost). Little to forecast in so few steps. Fast stays at the Optimal setting on Turbo: forecasting more left a ghost pattern.
   - The first 20% of the steps always run (the layout forms there; a fixed short warm-up re-laid-out Raw's scene) and it sits out runs under 8 steps. It replaces the step cache when on. To opt out, set `spectrum` to off (it shows on MOSS and Krea 2 even with speed_ups on Auto). Written from the Spectrum paper: "Adaptive Spectral Feature Forecasting for Diffusion Sampling Acceleration", Jiaqi Han, Juntong Shi, Puheng Li, Haotian Ye, Qiushan Guo, Stefano Ermon ([arXiv 2603.01623](https://arxiv.org/abs/2603.01623)).
-- **Veda (MiniMax H3, low resolution):** Optimal and Fast goals, when [Veda-on-ComfyUI](https://github.com/veda-sparse/Veda-on-ComfyUI) by **veda-sparse** and its predictor (`models/veda`) are installed. It runs under 0.9 MP, where Spectrum sits out: about **1.4x** faster on an 8 GB laptop at 0.4 MP, same lip sync, face and sharpness. Above that it goes back to full attention (the face drifted at 1 MP in my tests). To opt out, set `veda` to off.
-- **Spark (MiniMax H3, RTX 50 cards):** on by default (`spark` = auto = speed) when [ComfyUI-Spark-H3](https://github.com/zechengtang/Spark-H3) by **zechengtang** is installed. Sampling about **1.3x** faster on top of Sage at 736x928 (44 s to 34 s), face match and speech the same in my tests. **fidelity** keeps the first 2 steps on full attention. Short low-res clips (a 5 s voice take at 512x512) stay full attention by Spark's own rule. Older cards skip it. To opt out, set `spark` to off.
+- **Veda (MiniMax H3, low resolution):** off on Auto (Auto keeps Sage). Set `veda` to on to use it, with [Veda-on-ComfyUI](https://github.com/veda-sparse/Veda-on-ComfyUI) by **veda-sparse** and its predictor (`models/veda`) installed. It then runs at every resolution. Best under 0.9 MP: about **1.4x** faster on an 8 GB laptop at 0.4 MP, same lip sync, face and sharpness. At 1 MP the face drifted in my tests. When Veda is on, Spark stays off (one sparse attention at a time).
+- **Spark (MiniMax H3, RTX 30 / 40 / 50 cards):** on by default (`spark` = auto = speed) when [ComfyUI-Spark-H3](https://github.com/zechengtang/Spark-H3) by **zechengtang** is installed. Sampling about **1.3x** faster on top of Sage at 736x928 (44 s to 34 s), face match and speech the same in my tests. **fidelity** keeps the first 2 steps on full attention. Short low-res clips (a 5 s voice take at 512x512) stay full attention by Spark's own rule. Other cards skip it. To opt out, set `spark` to off.
 - **Manual:** set `speed_ups` to Manual and pick each one yourself, **torch.compile** included.
 
 **The status panel (on the node)**
@@ -346,7 +347,7 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
 
 **LC LoRA Loader 🎚️**
 
-A multi-row LoRA loader modeled on rgthree's Power Lora Loader, rebuilt to fix three things: it did not render in Nodes 2.0, it re-centred on a cross-page paste, and its Info never showed anything.
+A multi-row LoRA loader modeled on rgthree's Power Lora Loader, rebuilt to fix three things: it did not render in Nodes 2.0, it re-centered on a cross-page paste, and its Info never showed anything.
 
 - **Rows:** enable, pick the file, set a strength. Drag the ⋮⋮ handle to reorder.
 - **Strength:** ◀ number ▶. Click an arrow to step 0.05, drag the number to scrub, click it to type.
@@ -409,7 +410,7 @@ Relight an image after the fact. Feed it a **normal map** + **depth map** (and o
 - Two lights, each with its own aim and shadows. Light stage: white = light 1, red = light 2.
 - Outputs: **image** (relit) · **debug_mask** (ignore it).
 - Needs (not bundled): Depth Anything V2, a normal-map preprocessor, optional remBG.
-- 💡 Intensity ~1.0 to 1.3, ambient ~0.25 to 0.4, shadow strength ~0.4. Grey fringe? Turn the mask off.
+- 💡 Intensity ~1.0 to 1.3, ambient ~0.25 to 0.4, shadow strength ~0.4. Gray fringe? Turn the mask off.
 
 </details>
 
@@ -433,7 +434,7 @@ Mask-aware skin cooling and brightening, done in **CIELAB**. It grades the skin,
 - Feed it an **external MASK** (SAM person, say) and it intersects with the auto mask.
 - Presets load the sliders. From there, **what you see is what runs**.
 - On-node wipe preview. Outputs **image** + **skin_mask**.
-- **device:** **auto** (default) runs it on the GPU when there is plenty of free VRAM (about 250x faster), otherwise on the CPU. **cpu** never touches VRAM. Same result either way.
+- **device:** **auto** (default) runs it on the GPU when there is plenty of free VRAM (about 250x faster), otherwise on the CPU. **gpu** always uses it. **cpu** never touches VRAM. Same result either way.
 
 | Goal | Tip |
 |------|-----|
@@ -455,7 +456,7 @@ One **UPSCALE_MODEL** + an optional **MASK**. It crops to the matte, runs the mo
 - Optional **MASK** (PersonMaskUltra `face` + `body` is the good combo). `mask_source`: **input** / **chroma** / **input+chroma**.
 - **blend** 0 = original, 1 = full patch under the matte.
 - Optional **protect_mask**: areas left alone, e.g. the faces and hands the detailers already redrew (LC VOSR2 Upscale (pipe) **protected** output), so skin detail is not added twice.
-- **transfer**: **detail band** (default) takes only the model's pore and fold detail, brightness only and softly capped, so no colour shift and no 1-pixel grain. **full paste** is the old behaviour. **softness** smooths the detail band.
+- **transfer**: **detail band** (default) takes only the model's pore and fold detail, brightness only and softly capped, so no color shift and no 1-pixel grain. **full paste** is the old behavior. **softness** smooths the detail band.
 - ⚠️ Don't load a 4x model in `detail 1x`. You pay for 4x the time and throw the extra pixels in the trash.
 - 💡 Daily setup: `1xSkinContrast-High-SuperUltraCompact` · `detail 1x` · blend `0.75` · Ultra `face+body` · `mask_source: input` · tile `256` / overlap `16`.
 
@@ -472,7 +473,7 @@ Works on brightness only, so colors never shift, in three stages:
 - Flat areas are left alone based on the noise in each image, so anime fills and gradients stay clean.
 - **Presets:** Natural, Subtle, Portrait, Product, Landscape, Crisp, plus **Lineart**, **Anime sharp** and **Illustration**. Touch a slider and it flips to **Custom**.
 - 💡 Line art, anime and illustration: keep **skin_protect** at 0 (the art presets already do).
-- **skin_mask** (optional): wire LC Skin Master's **skin_mask** and **skin_protect** covers all the skin. Unwired, skin is found by colour, which misses part of it.
+- **skin_mask** (optional): wire LC Skin Master's **skin_mask** and **skin_protect** covers all the skin. Unwired, skin is found by color, which misses part of it.
 - Upscaled 4K no longer gets pores dug into craters: the sharpening follows the softness measured in the picture instead of guessing from its size, and **skin_protect** now covers sharpening too.
 
 **Updated settings:** Natural, Subtle and Portrait retuned for upscaled and detailed images (1.49.17). Old → new:
@@ -550,21 +551,21 @@ What a real camera does to a scene, in the order light travels. Wire a depth map
 | **LC Lens Profile** | Lens-style FX. (**LC Lens FX (deprecated)** is hidden from search but still runs in old workflows) |
 | **LC Lift Gamma Gain** | Color-wheel style lift / gamma / gain |
 | **LC Image RGB** | Per-channel RGB control |
-| **LC Film Grain** | Grain. A little goes a long way. **response**: **classic** (mostly midtones, the old look), **film** (strongest in the shadows and midtones, gone in the highlights, like a negative) or **sensor** (phone / digital camera noise: grows with the light, colour speckle, blue noisiest) |
+| **LC Film Grain** | Grain. A little goes a long way. **response**: **classic** (mostly midtones, the old look), **film** (strongest in the shadows and midtones, gone in the highlights, like a negative) or **sensor** (phone / digital camera noise: grows with the light, color speckle, blue noisiest) |
 | **LC Film Grain (Video) 🎞️** | The same grain for a whole clip: GPU, a few frames at a time, with a progress bar (about 1 s for 124 frames of 1080p). The grain is sized to the video, so it survives the h264 / h265 save (pixel-sized grain is smeared away and only bloats the file). **grain_motion** changing (new grain every frame, like film) or fixed. **frame_offset** carries the grain on across a video made in parts. 💡 0.25 is a light film texture |
-| **LC Film Stock (B&W)** / **(Color)** | Stock film looks, real blacks on B&W. Bright colours roll off and keep their hue instead of clipping |
-| **LC Vibrance** | Smart saturation that won't blow out skin. Works on colour strength only, so hues never shift |
-| **LC Natural Look 🍃** | Takes the AI look out without making it dull: only the loudest colours are pulled back, orange / plastic skin is calmed (**skin** sets how much), highlights roll off instead of clipping, the glossy large-scale glow is reduced and fine texture lifted (flat skin left out), then the original black point, contrast and brightness are given back with a whisper of grain. **strength** 0.4 - 0.75 for most renders. Before/after wipe on the node |
+| **LC Film Stock (B&W)** / **(Color)** | Stock film looks, real blacks on B&W. Bright colors roll off and keep their hue instead of clipping |
+| **LC Vibrance** | Smart saturation that won't blow out skin. Works on color strength only, so hues never shift |
+| **LC Natural Look 🍃** | Takes the AI look out without making it dull: only the loudest colors are pulled back, orange / plastic skin is calmed (**skin** sets how much), highlights roll off instead of clipping, the glossy large-scale glow is reduced and fine texture lifted (flat skin left out), then the original black point, contrast and brightness are given back with a whisper of grain. **strength** 0.4 - 0.75 for most renders. Before/after wipe on the node |
 | **LC Vignette** | Edge darkening: real lens falloff, or (cos4 off) an old-photo vignette up to black corners |
 | **LC Bloom** | Glow, Pro-Mist or Halation |
 | **LC Depth FX 🌫️** | Haze, light wrap and depth of field from a depth map |
 | **LC Chromatic Aberration** | RGB fringe |
-| **LC Image Denoise** | **smart** (default) measures the noise in each image, cleans brightness grain and colour speckle separately, and brings back pores and hair where they stand above the noise. **noise_report** says how noisy each image was. **legacy** is the old edge-gated blur. 💡 On heavy noise, add LC Film Grain after it so skin does not look plastic |
+| **LC Image Denoise** | **smart** (default) measures the noise in each image, cleans brightness grain and color speckle separately, and brings back pores and hair where they stand above the noise. **noise_report** says how noisy each image was. **legacy** is the old edge-gated blur. 💡 On heavy noise, add LC Film Grain after it so skin does not look plastic |
 | **LC Color Match 🎨** | Matches a reference with **skin_protect**. **oklab** (default) matches how all the colors relate, not each channel on its own; **oklab + distribution** also matches the shape of the colors (best for copying a grade, can over-match a different scene); **adain** / **mean_std** are the old methods. oklab methods use every reference frame and run on the GPU one frame at a time with a progress bar, so a long or upscaled video never fills VRAM. Optional **mask**: white = match, black = keep |
 | **LC Tone Match** | **image** supplies the detail, **reference** supplies lighting / color. Optional **mask** (white = lock). **split**: **guided** (default) follows the image's own edges, so no bright or dark rim on hard edges; **blur** is the old split. Wipes against the reference |
 | **LC Image Desaturate** | Desaturate, plain and simple |
 | **LC Skin Beauty ✨** / **LC Skin Upscale** / **LC Photo Style 📷** | See above |
-| **LC Skin Texture ✨ (BETA)** | Adds real pore texture to skin that came out too smooth (after a strong denoise, a beauty pass or a plastic-looking model). Takes only the fine relief of a real skin photo, never its colour, and adds less where skin already has detail or sits in shadow. **mask**: LC Person Mask (mediapipe, face + body, remove_features) is ideal; unwired, skin is found by colour. **reference**: your own skin close-up, or the bundled CC0 photo **protect_mask** (optional): areas left alone, e.g. the faces and hands the detailers already redrew (LC VOSR2 Upscale (pipe) **protected** output), so skin detail is not added twice. |
+| **LC Skin Texture ✨ (BETA)** | Adds real pore texture to skin that came out too smooth (after a strong denoise, a beauty pass or a plastic-looking model). Takes only the fine relief of a real skin photo, never its color, and adds less where skin already has detail or sits in shadow. **mask**: LC Person Mask (mediapipe, face + body, remove_features) is ideal; unwired, skin is found by color. **reference**: your own skin close-up, or the bundled CC0 photo **protect_mask** (optional): areas left alone, e.g. the faces and hands the detailers already redrew (LC VOSR2 Upscale (pipe) **protected** output), so skin detail is not added twice. |
 | **LC Skin Master ✨ (BETA)** | The whole skin chain in one node, each step done once on one face-aware skin map: **clean** (grit out), **pores** (crisp or ease the skin's own), **add_pores** (real pore relief on plastic skin), **even_skin**, **wrinkles** (below 0 softens, above 0 deepens the lines already there), **even_colour**, **pigmentation** (freckles where the sun lands, grown from her own), **eye_detail** (crisper lashes, the iris lifted around a dark pupil), then skin **warmth**, **brightness**, **rosy**, **saturation**, **shadow_lift**. **preset**: Natural, Clean Even Tone, Soft Beauty, Editorial Detail, **Real Skin Restore** (the default), Mature Skin, Weathered, Body Skin, Sun-Kissed; moving a slider switches to Custom. Keep **pores** at 1 or more with pigmentation. **mask** (optional): for body skin wire **LC Person Mask** (face + body). Unwired, faces are found for you and body skin only partly, clothes kept out (✋ first run downloads about 80 MB into `models/facexlib`). **skin_mask** out: wire it into LC Sharpen Pro so its skin_protect covers all the skin. The preview's before side outlines the skin it worked on. Retouch and skin finding adapted from [sd-living-skin](https://github.com/sca-285/sd-living-skin) by sca-285 (MIT). |
 | **LC Apply LUT** | Reads `.cube` files from **`ComfyUI/models/luts/`**. Launches with **LC_Crushed_Blacks** at 0.3. Sample LUTs copy over from `assets/luts/` and never overwrite yours. **interpolation**: **tetrahedral** (default, GPU, cleaner greys) or the old **trilinear** |
 | **LC Text Overlay** | Text on an image: align, drag or type the position. Shrinks to fit if the font would run off the edge. Includes the 14 bundled fonts |
@@ -586,8 +587,8 @@ What a real camera does to a scene, in the order light travels. Wire a depth map
 
 | Node | What it does |
 |------|----------------|
-| **📐 Aspect Ratio Simplifier** | **aspect_ratio_source** = image/mask: keeps the image's aspect ratio and scales it up or down so the longer side is **max_resolution** (0 = keep its size). Or a preset / custom size. Resizes image and mask together. Crop / stretch / pad / total pixels. Outputs an empty latent too. Default upscale is **lanczos** |
-| **📐 Aspect Ratio Simplifier (pipe)** | Same node plus a pipe out |
+| **📐 LC Aspect Ratio Simplifier** | **aspect_ratio_source** = image/mask: keeps the image's aspect ratio and scales it up or down so the longer side is **max_resolution** (0 = keep its size). Or a preset / custom size. Resizes image and mask together. Crop / stretch / pad / total pixels. Outputs an empty latent too. Default upscale is **lanczos**; **nvidia_rtx_vsr** needs `nvidia-vfx` |
+| **📐 LC Aspect Ratio Simplifier (pipe)** | Same node plus a pipe out |
 | **LC Aspect Ratio Pipe (In/Edit)** | Packs image, mask, width, height, latent, batch, resolution into a pipe, or edits one. Only the sockets you wire overwrite |
 | **LC Aspect Ratio Pipe Out** | Unpacks the aspect pipe. 💡 This used to be called Pipe (In/Edit), old workflows still load it |
 | **LC Get Image 📐** | Megapixels, width, height, batch, aspect, longer side |
@@ -595,7 +596,7 @@ What a real camera does to a scene, in the order light travels. Wire a depth map
 | **LC Image Crop 🖼️🔪** | Crop by dragging a box and its handles on the node. **aspect** locks the shape (free, original or a common ratio). Put it first in post, so everything after it lands on your final framing |
 | **LC Image-Mask Resize 📐** | Image + mask only. **match_aspect_ratio**, **upscale_by** none / multiplier / megapixels. The real **WxH** is drawn on the node after a run |
 | **LC RTX Super Resolution ⚡** | NVIDIA RTX Video Super Resolution on pictures or video frames. **mode**: upscale (up to 4x), upscale (clean source) for lossless or high-bitrate sources, denoise, deblur (same size). **quality** LOW to ULTRA, **scale** or **megapixels**, **strength** blends back toward a plain resize. Optional mask is resized along. About half a second per 2x. Video frames run one at a time with a progress bar, and Cancel stops it between frames. Needs an RTX card and `nvidia-vfx` |
-| **LC Image to Total Megapixels 📐** | Scales to a total megapixel count, plus **resolution** and **megapixels** outputs. 1 MP = 1,000,000 pixels, the same count LC Get Image uses (the native node counts 1024 x 1024) |
+| **LC Image to Total Megapixels 📐** | Scales to a total megapixel count, plus **resolution** and **megapixels** outputs. 1 MP = 1,000,000 pixels, the same count LC Get Image uses (the native node counts 1024 x 1024). **nvidia_rtx_vsr** upscale needs `nvidia-vfx` |
 | **LC Batch Image 🖼️** | Autogrow IMAGE slots into one batch. Muted or empty sockets are skipped. Mixed sizes follow the first live image |
 | **LC Image Stitch Multi 🖼️🪡** | Stitch images side by side or stacked from autogrow slots. **direction** right / down / left / up, **match_size** scales every image to the first one's height (side by side) or width (stacked) so the edges line up, **align** places smaller images when sizes differ, **gap** + **gap_color** add space between them. Muted or empty slots are skipped; batches stitch frame by frame. Outputs **image**, **width**, **height** |
 | **LC Image Batch From Folder 📂** | A whole folder as one batch (img2 before img10). Full path or a folder in `ComfyUI/input`, pasted however you like. **max_images** (0 = all) and **start_index** to load in chunks. Outputs the batch, counts and file names |
@@ -691,7 +692,7 @@ Full directions: [`LC_Prompt_Builder_Note.md`](LC_Prompt_Builder_Note.md)
 | **LC Pipe (in/edit)** / **Pipe Out** / **Detail Pipe Out** | Bundle or unpack models, clips, VAEs, prompts, seed, steps, the works. **protect_mask** (bottom of both Outs): the areas LC MaskMaker's pipe detailers redrew, at the size of the pipe's picture. Wire it into LC Skin Upscale / LC Skin Texture **protect_mask** |
 | **LC Pipe Combine** | Edits the top pipe with a second pipe: whatever the edit pipe carries overwrites the top one, everything else rides along. The LC detailers' protect masks and SAM 3 finds add up instead (combining a face branch and a hands branch keeps both) |
 | **LC MiniMax H3 Pipe** / **Pipe Out** | H3 refs on one pipe: fl2va / ref2va model + clip, VAEs, size, length, frame rate, ref images and videos |
-| **LC MiniMax H3 Pipe V2** | Everything above plus `prompt`, `total_steps`, `cfg`, `sampler_name`, `scheduler`. Feed a V1 pipe in to upgrade it |
+| **LC MiniMax H3 Pipe V2** / **Pipe Out V2** | Everything above plus `prompt`, `total_steps`, `cfg`, `sampler_name`, `scheduler`. Feed a V1 pipe in to upgrade it |
 | **LC Image Ref Pipe In** / **Out** | Up to 16 reference images on one wire. Sockets grow as you fill them, same as Text Encode Qwen Image 2.1 |
 | **Prompt to Conditioning** / **+ Zero** | A string into conditioning |
 | **LC Weighted Prompt ⚖️** | A prompt box with a weight per word. Click a word (shift-click a second one for a phrase) and move the slider: above 1 the word gets more say (bold green, **cat:1.5**), below 1 less (red), below 0 it is taken out. Type in the box, or wire a prompt into **prompt** and edit it right there. **block** decides which one is used: **on change** (the box takes the incoming prompt when it changes, your edit holds until then), **always** (your box holds, and a new incoming prompt stops the run there: edit, then **Run** carries on with the same seeds), **never** (the incoming prompt always comes through; ✎ switches it to **on change** so your edit holds). 📋 copies the prompt. **✍🏼** adds your own words in front of the prompt on every run, and an incoming prompt never overwrites them. The **weights** output carries the weights around **LC Vision Smart Prompt Batch** to **LC Add Weights ⚖️**; **weights_in** takes another Weighted Prompt's weights (this node's own win on the same phrase). Weights on words that leave the prompt are dropped, so they don't come back on a later prompt. **Krea 2:** run the model through it (the weights work inside the model) and wire its **prompt** output into your encoder. Works with the plain, Image Reference Edit and Identity Edit encoders and with ControlNet. **MOSS Image:** the same, model through it, its conditioning into the sampler (a real negative stays untouched). **Anima / SDXL / Pony / Illustrious:** clip only, the weights go in as (word:1.5). **strength** scales every weight. Drag the node taller and the box grows |
@@ -764,7 +765,7 @@ Details: [`LC123_Save_Image_Note.md`](LC123_Save_Image_Note.md)
 | **LC Seed Jump 🌱** | One seed + a jump = six stepped seeds |
 | **🌱LC Seed** | Type a number for a fixed seed, or **Randomize Each Time** / **New Fixed Random**. A **seed history** remembers the last 10 seeds this node actually ran with. On Randomize, saved images carry the seed actually used, not the randomize setting. Capped at 2^53-1, the browser's safe integer limit |
 | **LC Slider** | A plain slider that looks the same in classic and Nodes 2.0. Double-click the value to type. min / max / step / decimals behind the faint gear |
-| **LC Size Pad 📐** | A 2D slider for width × height: the frame is pinned to the bottom-left; drag its top-right corner (or click anywhere on the pad). **model** (MiniMax H3, Krea 2, SDXL, LTX, Klein 9B, Wan 2.2, Custom) snaps to that model's step (H3 and LTX 32, SDXL 64, the rest 16) and stops the drag at its megapixel limit (*Max megapixels reached*). **aspect** locks the shape (**image**: the shape of the picture in the optional **image** socket; with nothing plugged in, the frame you drew), **megapixels** resizes it, **⇄** flips portrait / landscape. Outputs width, height and an info line. 💡 Wan: 0.92 MP is 720p, 0.4 MP is 480p |
+| **LC Size Pad 📐** | A 2D slider for width × height: the frame is pinned to the bottom-left; drag its top-right corner (or click anywhere on the pad). **model** (MiniMax H3, Krea 2, SDXL, LTX, Klein 9B, Wan 2.2, Custom) snaps to that model's step (H3 and LTX 32, SDXL 64, Custom 8, the rest 16) and stops the drag at its megapixel limit (*Max megapixels reached*). **aspect** locks the shape (**image**: the shape of the picture in the optional **image** socket; with nothing plugged in, the frame you drew), **megapixels** resizes it, **⇄** flips portrait / landscape. Outputs width, height and an info line. 💡 Wan: 0.92 MP is 720p, 0.4 MP is 480p |
 | **LC 🚦** | A light for a boolean. One input, no widgets: lit in one color for true, another for false. The faint ⚙ sets each color, or none. Follows a boolean widget upstream live, otherwise shows the last run. Dark when it or its source is muted or bypassed |
 | **LC Timer ⏱️** | Times every run, shows the time left while it runs, and scores the newest one against the 5 before it: faster in green, slower in red, plus how it compares to their average. The last 10 runs are listed, newest first. Stopped and fully cached runs are left out of the score. The history saves with the workflow; right-click to clear it |
 | **LC Control Panel 🎛️** | Up to 16 LC Sliders on one node, each on its own output. The ⚙ at the end of a row sets its name, min, max, step and decimals (0 = INT, otherwise FLOAT), or deletes it. **+ Add slider** adds a row. Plug a new row into a number input and it copies that input's name, range and value. Double-click a value to type one |
@@ -773,7 +774,7 @@ Details: [`LC123_Save_Image_Note.md`](LC123_Save_Image_Note.md)
 | **LC Node Snapshot 📋** | Reads another node's widgets: value / dump / JSON. With **source** wired it shows the values the node actually ran with, so a seed or slider plugged into a widget shows its real value. |
 | **LC Notify 🔊** | Plays a sound from `assets/sounds/` when the run reaches it. always / on empty queue / never |
 | **LC Bypasser** / **LC Mute** / **Groups Bypasser** / **Bypasser Panel** | Remote **bypass** (pass-through) or **mute** (never runs). Panel's `hub` accepts any of the three. A hub that is bypassed or muted itself (say its group was turned off) leaves its nodes alone until it comes back on |
-| **LC Easy Group Bypasser** | One group, one toggle: pick the group from the right-click menu (**Group**). No = the group and everything in it is bypassed (right-click **When off** for mute). An `enable` BOOLEAN can drive it |
+| **LC Easy Group Bypasser** | One group, one toggle: pick the group from the right-click menu (**Group**). No = the group and everything in it is bypassed (right-click **When off** for mute). It renames itself "<group> Bypasser". An `enable` BOOLEAN can drive it |
 | **LC Easy Bypasser** | One node, one toggle: wire any output of the node to its socket. It renames itself "<node> Bypasser" and follows the node's title. No = the node is bypassed (right-click **When off** for mute) |
 | **LC Bypass Relay** | Autogrow `*` targets on the left. Its `OPT_CONNECTION` goes into a Bypasser or Mute, and every target follows the hub. The state survives a refresh |
 | **LC Stop 🛑** | Pauses the graph. The play button (or **Run**) carries on with the same seeds, so everything above the stop comes from the cache instead of starting over on a new random seed |
@@ -889,8 +890,8 @@ Workflow > Open, or just drag it onto the canvas.
    ```
    Or grab the zip from the repo page and unzip it there.
 2. **Check the folder.** `__init__.py` has to sit **directly** in `ComfyUI/custom_nodes/ComfyUI_LC123_nodes/`, not one level deeper. If the zip unpacked with an extra folder, move the inner files up.
-3. 💡 **No `requirements.txt`.** LC123 only needs what ComfyUI already ships with (`torch`, `numpy`), so there is no pip step.
-4. **Restart ComfyUI.** The console prints an `[LC123] +` line per module as it loads. Nothing? The folder structure is off, go back to step 2.
+3. **Requirements:** `requirements.txt` lists one package, `facexlib` (LC Skin Master's face and person finding). ComfyUI-Manager installs it. By hand: `python_embeded\python.exe -m pip install -r requirements.txt` (portable) or `pip install -r requirements.txt`. Optional: `nvidia-vfx` for LC RTX Super Resolution and the `nvidia_rtx_vsr` upscale method.
+4. **Restart ComfyUI.** The console shows the Lonecat banner (or one LC123 line under it) with the node count. Nothing there? The folder structure is off, go back to step 2.
 5. **Missing nodes in an example workflow?** ComfyUI Manager > Install Missing Custom Nodes (Depth Anything, SAM, remBG, etc. are separate installs).
 6. 💡 After any update, restart and press **Ctrl+F5** so the browser loads the new files.
 
@@ -903,7 +904,7 @@ Workflow > Open, or just drag it onto the canvas.
 
 MIT. See `LICENSE`.
 
-Methods, with thanks to the people who came up with them: the Oklab colour space and its gamut clipping by Björn Ottosson (public domain); colour distribution transfer and the linear Monge-Kantorovich colour mapping by François Pitié, Anil Kokaram and Rozenn Dahyot (2007); the guided filter by Kaiming He, Jian Sun and Xiaoou Tang (ECCV 2010). Also Fritsch & Carlson's monotone cubic curves (1980) and Google's Monk Skin Tone Scale (Ellis Monk, CC BY 4.0) for the skin hue range. The code is LC123's own (`lc_color_science.py`, `lc_guided.py`, `lc_apply_lut.py`). Borrowed code (MIT): band-pass detail transfer and skin texture synthesis adapted from ComfyUI-SkinDetailer; Photo Style local tone mapping re-written after ComfyUI-CameraForensicRealism; LC LoRA Loader's strength control ported from [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) by rgthree. Borrowed code (Apache-2.0): LC Image Label ported from [ComfyUI_RaykoStudio](https://github.com/Raykosan/ComfyUI_RaykoStudio) by Raykosan.
+Methods, with thanks to the people who came up with them: the Oklab color space and its gamut clipping by Björn Ottosson (public domain); color distribution transfer and the linear Monge-Kantorovich color mapping by François Pitié, Anil Kokaram and Rozenn Dahyot (2007); the guided filter by Kaiming He, Jian Sun and Xiaoou Tang (ECCV 2010). Also Fritsch & Carlson's monotone cubic curves (1980) and Google's Monk Skin Tone Scale (Ellis Monk, CC BY 4.0) for the skin hue range. The code is LC123's own (`lc_color_science.py`, `lc_guided.py`, `lc_apply_lut.py`). Borrowed code (MIT): band-pass detail transfer and skin texture synthesis adapted from ComfyUI-SkinDetailer; Photo Style local tone mapping re-written after ComfyUI-CameraForensicRealism; LC LoRA Loader's strength control ported from [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) by rgthree. Borrowed code (Apache-2.0): LC Image Label ported from [ComfyUI_RaykoStudio](https://github.com/Raykosan/ComfyUI_RaykoStudio) by Raykosan.
 
 This represents hundreds of hours of work. If you enjoy it, please 👍 like, 💬 comment, and feel free to ⚡ tip 😉
 

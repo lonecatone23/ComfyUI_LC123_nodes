@@ -5,7 +5,7 @@ setting on, the browser calls /lc123/nuisance_folders once the node list has loa
   - it sits right in output or input (never deeper, so project folders are out of reach),
   - it is empty (no files anywhere inside; empty subfolders don't count),
   - another pack's code names it (found by searching the installed packs' .py files, which also says which pack makes
-    it), or it is on the known list below.
+    it), or it is on the known list below. Plain words (Video, models) count only from the known list.
 LC folders and ComfyUI's own folders are never touched. The packs make their folder again the moment a node needs it.
 """
 import hashlib
@@ -27,10 +27,15 @@ KNOWN = {
     "VRGDG_LLM_Instruction_Presets": "comfyui-vrgamedevgirl",
     "VRGDG_VideoEnhancer": "comfyui-vrgamedevgirl",
     "VRGDG_AdjustPresets": "comfyui-vrgamedevgirl",
-    "vrgdg_long_video_uploads": "comfyui-vrgamedevgirl",
+    "pixaroma": "ComfyUI-Pixaroma",
 }
+# made only when ComfyUI starts, so removing one breaks its pack until the next restart (VRGDG Long Video Upload:
+# "No such file or directory ...vrgdg_long_video_uploads/<id>.part", 2026-11-30 test). Never removed.
+NEVER = {"vrgdg_long_video_uploads"}
 # ComfyUI's own folders: never removed, whatever a pack's code says
 CORE = {"3d", "clipspace", "pasted", "webcam", "temp", "audio", "video", "images", "_output_images_will_be_put_here"}
+_CATEGORY = re.compile(r"""(?im)^\s*CATEGORY\s*=.*$|["']category["']\s*:\s*["'][^"'\n]*["']""")
+_PLAIN = re.compile(r"[A-Z]?[a-z]+")
 _LOCK = threading.Lock()
 _CACHE_FILE = None
 _last = {"removed": [], "kept": []}
@@ -71,13 +76,15 @@ def _pack_files() -> list:
             if not os.path.isdir(root):
                 continue
             for r, dirs, files in os.walk(root):
-                dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules", ".venv", "venv", "tests", "test")]
+                # bundled Python runtimes and libraries name every folder under the sun ("Videos" in a vendored pip)
+                dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules", ".venv", "venv", "tests", "test",
+                                                        "runtimes", "site-packages", "Lib", "lib", "python_embeded")]
                 out.extend((pack, os.path.join(r, f)) for f in files if f.endswith(".py"))
     return out
 
 
 def _signature(files: list) -> str:
-    h = hashlib.sha1()
+    h = hashlib.sha1(b"match-v3")  # bump when the name match changes, so old cached hits are searched again
     for _pack, p in sorted(files, key=lambda x: x[1]):
         try:
             st = os.stat(p)
@@ -109,7 +116,10 @@ def _makers(names: list) -> dict:
     hits = cache["hits"]
     todo = [n for n in names if n not in hits]
     if todo:
-        pats = {n: re.compile(r"""["'/\\]""" + re.escape(n) + r"""["'/\\]""") for n in todo}
+        # the whole quoted name ("VRGDG_TEMP"), or the name as a path part ('presets/MiniMaxH3_Presets'): a tooltip
+        # like "Video's fps" no longer counts as making a "Video" folder
+        pats = {n: re.compile(r"""(["'])""" + re.escape(n) + r"""\1|[/\\]""" + re.escape(n) + r"""["'/\\]|["']"""
+                              + re.escape(n) + r"""[/\\]""") for n in todo}
         found = {n: "" for n in todo}
         for pack, p in files:
             if all(found.values()):
@@ -119,6 +129,8 @@ def _makers(names: list) -> dict:
                     text = f.read()
             except OSError:
                 continue
+            # node menu categories look like paths ("🆎 AusBoss/Video") but make no folder
+            text = _CATEGORY.sub("", text)
             for n, pat in pats.items():
                 if not found[n] and n in text and pat.search(text):
                     found[n] = pack
@@ -147,11 +159,13 @@ def clean() -> dict:
                 continue
             for name in os.listdir(base):
                 path = os.path.join(base, name)
-                if os.path.isdir(path) and not os.path.islink(path) and name not in CORE and not _is_lc(name) and not _has_files(path) \
+                if os.path.isdir(path) and not os.path.islink(path) and name not in CORE and name not in NEVER and not _is_lc(name) \
+                        and not _has_files(path) \
                         and os.path.normcase(os.path.abspath(path)) not in registered:
                     empty.append((where, name, path))
         try:
-            makers = _makers(sorted({n for _w, n, _p in empty if n not in KNOWN}))
+            # plain words (Video, models, Characters) turn up in every pack's strings: known list only
+            makers = _makers(sorted({n for _w, n, _p in empty if n not in KNOWN and not _PLAIN.fullmatch(n)}))
         except Exception as e:  # the search failed: only the known list counts this time
             print(f"[LC123] Nuisance folders: pack search skipped ({e})")
             makers = {}

@@ -2829,10 +2829,10 @@
         "tooltip": "仅限 MiniMax H3：xmarre 的 Spectrum（ComfyUI-Spectrum-MiniMax-H3，需另行安装）会预测部分步骤而不实际运行，速度约快 1.3 倍。会根据步数和尺寸判断：超过 12 步或低于 0.9 MP 时不启用，因为在我们的测试中它会影响口型同步。auto = 在 Optimal 和 Fast 目标下使用 FL2VA（Ref2VA 下关闭，因为在我们的测试中它会让参考视频变模糊）。off = 不使用（speed_ups 设为 Auto 时同样有效）。开启时会取代步骤缓存。"
       },
       "veda": {
-        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 低于 0.9 MP 时运行（8 GB 显卡上约 1.4 倍，画面相同），高于此值用完整 attention，因为我们的测试中脸会漂移。on = 所有分辨率。off = 不使用（speed_ups 设为 Auto 时同样有效）。"
+        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 关闭（Auto 使用 Sage）。on = 所有分辨率：低于 0.9 MP 时最佳（8 GB 显卡上约 1.4 倍，画面相同）；在 1 MP 时我们的测试中脸会漂移。开启时 Spark 保持关闭。"
       },
       "spark": {
-        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
+        "tooltip": "仅限 RTX 30 / 40 / 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },
@@ -2867,10 +2867,10 @@
         "tooltip": "仅限 MiniMax H3：xmarre 的 Spectrum（ComfyUI-Spectrum-MiniMax-H3，需另行安装）会预测部分步骤而不实际运行，速度约快 1.3 倍。会根据步数和尺寸判断：超过 12 步或低于 0.9 MP 时不启用，因为在我们的测试中它会影响口型同步。auto = 在 Optimal 和 Fast 目标下使用 FL2VA（Ref2VA 下关闭，因为在我们的测试中它会让参考视频变模糊）。off = 不使用（speed_ups 设为 Auto 时同样有效）。开启时会取代步骤缓存。"
       },
       "veda": {
-        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 低于 0.9 MP 时运行（8 GB 显卡上约 1.4 倍，画面相同），高于此值用完整 attention，因为我们的测试中脸会漂移。on = 所有分辨率。off = 不使用（speed_ups 设为 Auto 时同样有效）。"
+        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 关闭（Auto 使用 Sage）。on = 所有分辨率：低于 0.9 MP 时最佳（8 GB 显卡上约 1.4 倍，画面相同）；在 1 MP 时我们的测试中脸会漂移。开启时 Spark 保持关闭。"
       },
       "spark": {
-        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
+        "tooltip": "仅限 RTX 30 / 40 / 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },
@@ -4052,7 +4052,7 @@
         "tooltip": "MiniMax H3、MOSS Image 和 Krea 2：Spectrum 会预测部分步骤而不实际运行。auto = 与 LC Model Optimizer 对该家族的选择相同。on = 试用。off = 不使用（speed_ups 设为 Auto 时同样有效）。开启时会取代步骤缓存。"
       },
       "veda": {
-        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 低于 0.9 MP 时运行（8 GB 显卡上约 1.4 倍，画面相同），高于此值用完整 attention，因为我们的测试中脸会漂移。on = 所有分辨率。off = 不使用（speed_ups 设为 Auto 时同样有效）。"
+        "tooltip": "仅限 MiniMax H3：用于低分辨率的 Veda sparse attention（Veda-on-ComfyUI 及其位于 models/veda 的 predictor，需另行安装）。auto = 关闭（Auto 使用 Sage）。on = 所有分辨率：低于 0.9 MP 时最佳（8 GB 显卡上约 1.4 倍，画面相同）；在 1 MP 时我们的测试中脸会漂移。开启时 Spark 保持关闭。"
       },
       "clip_type": {
         "tooltip": "仅限 Custom:文本编码器的加载方式(CLIPLoader 的 type)。auto = 当编码器的结构与某个已知基础模型匹配时据此判断。对其他基础模型以及 checkpoint 自带的编码器无效。"
@@ -4062,7 +4062,7 @@
         "tooltip": "用于内存（RAM）较小的电脑（32 GB 跑 Wan 2.2 + 声音）。模型 2 在它的阶段开始前留在硬盘上，模型 1 开始时文本编码器离开内存，模型 2 开始时模型 1 离开，每个模型在自己的阶段后离开，LC Foley 生成声音后也会释放 MMAudio。8 GB 笔记本上跑 Wan + Foley：内存从约 47 GB 降到约 25 GB，速度相同。内存充足的电脑请保持关闭（每次运行都会重新载入两个模型，在 5090 上慢约 6%）。每个模型每次运行只能采样一次。"
       },
       "spark": {
-        "tooltip": "仅限 RTX 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
+        "tooltip": "仅限 RTX 30 / 40 / 50 系列上的 MiniMax H3：Spark sparse attention（zechengtang 的 ComfyUI-Spark-H3，需另行安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 前 2 步使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
   },

@@ -1366,13 +1366,13 @@ VEDA_SETTINGS = dict(predictor=VEDA_PREDICTOR, generated_sparsity="32", referenc
 VEDA_MAX_MP = SPECTRUM_MIN_MP
 VEDA_KEY = "veda_sparse_attention"  # Veda's own callback key
 
-# Spark-H3 (zechengtang/Spark-H3, Apache-2.0, installed separately): top-k sparse attention for MiniMax H3 on RTX 50
-# cards (SM120). 2026-12-06 bench, 736x928, 158 frames, 8-step turbo, 3 seeds, no Sage: 92 s -> 48 s (speed) / 59 s
+# Spark-H3 (zechengtang/Spark-H3, Apache-2.0, installed separately): top-k sparse attention for MiniMax H3 on RTX 30 / 40 /
+# 50 cards (its installer exposes the one node built for the card: SM86, SM89 or SM120). 2026-12-06 bench, 736x928, 158 frames, 8-step turbo, 3 seeds, no Sage: 92 s -> 48 s (speed) / 59 s
 # (fidelity), face match equal or better, speech the same. Through the Optimizer with Sage: sampling 44 s -> 34 s. Speed = sparse from the first step, fidelity = the first 2 steps full
 # attention. Clips under 12288 tokens (a 512x512 5 s voice take) stay full attention by Spark's own rule.
 # The node's mode widget only fills the warmup widgets in the browser, so the warmup is set here directly.
 SPARK_PROFILES = {"minimax_h3", "minimax_h3_fl2va"}
-SPARK_NODE = "MiniMaxH3SparkAttentionSM120"
+SPARK_NODES = {(12, 0): "MiniMaxH3SparkAttentionSM120", (8, 9): "MiniMaxH3SparkAttentionSM89", (8, 6): "MiniMaxH3SparkAttentionSM86"}
 SPARK_CHOICES = ["auto", "speed", "fidelity", "off"]
 SPARK_WARMUP = {"speed": 0, "fidelity": 2}
 SPARK_SETTINGS = dict(mode="custom", steps=200, warmup_mode="warmup_steps", warmup_ratio=0.0, topk_mode="topk_ratio",
@@ -1442,20 +1442,23 @@ def _veda_installed():
         return False
 
 
-def _spark_missing():
-    """None when Spark can run here, else why not."""
+def _spark_node():
+    """(node name, None) when Spark can run on this card, else (None, why not)."""
     try:
         import nodes
-
-        if SPARK_NODE not in nodes.NODE_CLASS_MAPPINGS:
-            return "not installed: ComfyUI-Spark-H3 by zechengtang (GitHub)"
         import torch
 
-        if not torch.cuda.is_available() or torch.cuda.get_device_capability() != (12, 0):
-            return "needs an RTX 50 card (SM120)"
-        return None
+        if not any(n in nodes.NODE_CLASS_MAPPINGS for n in SPARK_NODES.values()):
+            return None, "not installed: ComfyUI-Spark-H3 by zechengtang (GitHub)"
+        cap = tuple(torch.cuda.get_device_capability()) if torch.cuda.is_available() else None
+        name = SPARK_NODES.get(cap)
+        if not name:
+            return None, "needs an RTX 30, 40 or 50 card"
+        if name not in nodes.NODE_CLASS_MAPPINGS:
+            return None, "installed for a different card: reinstall ComfyUI-Spark-H3 on this machine"
+        return name, None
     except Exception as e:
-        return f"could not check: {e}"
+        return None, f"could not check: {e}"
 
 
 def _spectrum_installed():
@@ -1534,7 +1537,7 @@ def plan_speedups(profile_id, goal, manual=None):
     if profile_id in SPARK_PROFILES:
         want = (manual.get("spark") or "auto")
         how = "speed" if want == "auto" else want
-        missing = _spark_missing()
+        _, missing = _spark_node()
         veda_on = any(r["key"] == "veda" and r["state"] == "on" for r in rows)
         if how == "off":
             rows.append({"key": "spark", "label": "Spark (sparse attention)", "state": "off", "value": None, "why": "set by hand"})
@@ -1648,7 +1651,7 @@ def apply_speedups(model, rows):
             state["veda"], state["veda_force"] = _veda_patch(m), bool(r["value"])
             applied.append(r["label"])
         elif r["key"] == "spark":
-            m = _call(SPARK_NODE, model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
+            m = _call(_spark_node()[0], model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
             applied.append(r["label"])
         elif r["key"] == "spectrum" and isinstance(r["value"], tuple):  # image models: our own
             from . import lc_spectrum

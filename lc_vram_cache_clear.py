@@ -14,7 +14,10 @@ class LCVRAMCacheClear:
     @classmethod
     def INPUT_TYPES(cls):
         return {
-            "required": {
+            "required": {},
+            # optional: a bypassed upstream node (e.g. Moviemaker switched off) sends nothing, and this output node
+            # still runs on its branch; it then just clears the cache instead of failing validation
+            "optional": {
                 "any": ("*", {
                     "tooltip": "Any input — passed through unchanged after cache clear.",
                 }),
@@ -32,7 +35,7 @@ class LCVRAMCacheClear:
         "or on its own branch off a heavy stage."
     )
 
-    def clear(self, any):
+    def clear(self, any=None):
         # Soft cache clears used by common "clean GPU / clear cache" nodes
         try:
             import comfy.model_management as mm

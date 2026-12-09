@@ -7,6 +7,7 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import { lcApplyLaunchColor } from "./lc_color.js";
+import { FAV_SETTING, favList, isFav, toggleFav, releaseOn, toggleRelease, heart } from "./lc_optimizer_fav.js";
 
 const CLASS = "LCOptimizerDual";
 const COLOR = "#2E4A3B";
@@ -105,6 +106,9 @@ async function showPicker(node, widget, role, slot, anchor) {
     el.onmouseenter = () => (el.style.background = "#2b3542");
     el.onmouseleave = () => (el.style.background = opts.current ? "#26303b" : "");
     el.onclick = onClick;
+    if (opts.fav) el.appendChild(heart(isFav(base, role, opts.fav), async () => { await toggleFav(base, role, opts.fav); render(); }));
+    if (opts.rel) el.appendChild(heart(releaseOn(base, opts.rel), async () => { await toggleRelease(base, opts.rel); render(); },
+      releaseOn(base, opts.rel) ? "Turn off: takes this release out of the list" : "Turn on: puts this release back at the top"));
     listEl.appendChild(el);
   };
   const tree = buildTree(data.local || []);
@@ -120,7 +124,7 @@ async function showPicker(node, widget, role, slot, anchor) {
     if (term) {
       crumb.textContent = "Search";
       const all = [...(data.picks || []).map((p) => p.value), ...(data.downloads || []).map((d) => d.value), ...(data.local || [])].filter((v) => v.toLowerCase().includes(term));
-      for (const v of all.slice(0, 200)) row(`<span>${isPick(v) ? "★" : v.startsWith(DL) ? "⬇️" : "📄"}</span><span style="word-break:break-all">${esc(isPick(v) ? v.slice(2) : v.startsWith(DL) ? baseName(v.slice(DL.length)) : v)}</span>`, () => pick(v), { current: v === widget.value });
+      for (const v of all.slice(0, 200)) row(`<span>${isPick(v) ? "♥" : v.startsWith(DL) ? "⬇️" : "📄"}</span><span style="word-break:break-all">${esc(isPick(v) ? v.slice(2) : v.startsWith(DL) ? baseName(v.slice(DL.length)) : v)}</span>`, () => pick(v), { current: v === widget.value, fav: !isPick(v) && !v.startsWith(DL) ? v : null });
       if (!all.length) listEl.innerHTML = `<div style="padding:10px;color:#8a95a5">No match.</div>`;
       return;
     }
@@ -138,11 +142,14 @@ async function showPicker(node, widget, role, slot, anchor) {
       const byBase = (file) => local.find((n) => baseName(n).toLowerCase() === String(file).toLowerCase());
       const pins = [];
       if (data.recommended?.on_disk) pins.push(["Recommended", byBase(data.recommended.file)]);
-      for (const p of data.picks || []) if (p.on_disk) pins.push([p.label, byBase(p.file)]);
-      for (const [label, f] of pins) if (f) row(`<span>★</span><span style="flex:1;word-break:break-all">${esc(baseName(f))}</span><span style="color:#8a95a5;white-space:nowrap">${esc(label)}</span>`, () => pick(f), { current: f === widget.value });
+      for (const [label, f] of pins) if (f) row(`<span>★</span><span style="flex:1;word-break:break-all">${esc(baseName(f))}</span><span style="color:#8a95a5;white-space:nowrap">${esc(label)}</span>`, () => pick(f), { current: f === widget.value, fav: f });
+      for (const p of data.picks || []) {
+        const f = p.on_disk ? byBase(p.file) : null;
+        row(`<span style="color:#ff6b8a">${p.on_disk ? "♥" : "♥⬇"}</span><span style="flex:1;word-break:break-all">${esc(f ? baseName(f) : p.file)}<br><span style="color:#8a95a5">${esc(p.label)}${p.on_disk ? "" : ` · downloads ${p.gb ?? "?"} GB`}</span></span>`, () => pick(f || DL + p.file), { current: (f && f === widget.value) || widget.value === p.value, rel: p.label });
+      }
       const groups = data.groups || [];
       if (!groups.length && !pins.length) listEl.innerHTML = `<div style="padding:10px;color:#8a95a5">Nothing on disk for ${esc(base)} yet.</div>`;
-      const fileRow = (f, indent) => row(`<span style="margin-left:${indent}px">${f === widget.value ? "●" : "✅"}</span><span style="word-break:break-all">${esc(baseName(f))}</span>`, () => pick(f), { current: f === widget.value });
+      const fileRow = (f, indent) => row(`<span style="margin-left:${indent}px">${f === widget.value ? "●" : "✅"}</span><span style="word-break:break-all">${esc(baseName(f))}</span>`, () => pick(f), { current: f === widget.value, fav: f });
       const toggle = (key, label, count, indent) => {
         const isOpen = open.has(key);
         row(`<span style="margin-left:${indent}px;width:10px;color:#8a95a5">${isOpen ? "▾" : "▸"}</span><span style="flex:1">${esc(label)}</span><span style="color:#8a95a5">${count}</span>`, () => { isOpen ? open.delete(key) : open.add(key); render(); });
@@ -168,7 +175,12 @@ async function showPicker(node, widget, role, slot, anchor) {
       const rec = data.recommended;
       const ckptPart = role !== "model" && node._lcDualPlan?.checkpoint;
       row(`<span>${rec && !rec.on_disk ? "★⬇" : "★"}</span><span style="flex:1"><b>Recommended</b><br><span style="color:#8a95a5">${rec ? esc(rec.file) + (rec.on_disk ? " · on disk" : ` · downloads ${rec.gb ?? "?"} GB`) + (rec.source === "default" ? " · Comfy default" : "") : (ckptPart ? "blank: the checkpoint's own" : data.unsupported ? "unsupported for Custom: pick a file" : "nothing for this part")}</span></span>`, () => pick(rec && !rec.on_disk ? DL + rec.file : REC), { current: widget.value === REC });
-      for (const p of data.picks || []) row(`<span>${p.on_disk ? "★" : "★⬇"}</span><span style="flex:1"><b>${esc(p.label)}</b><br><span style="color:#8a95a5">${esc(p.file)}${p.on_disk ? " · on disk" : ` · downloads ${p.gb ?? "?"} GB`}</span></span>`, () => pick(p.on_disk ? p.value : DL + p.file), { current: widget.value === p.value });
+      for (const p of (data.picks || []).filter((p) => releaseOn(base, p.label))) row(`<span style="color:#ff6b8a">${p.on_disk ? "♥" : "♥⬇"}</span><span style="flex:1"><b>${esc(p.label)}</b><br><span style="color:#8a95a5">${esc(p.file)}${p.on_disk ? " · on disk" : ` · downloads ${p.gb ?? "?"} GB`}</span></span>`, () => pick(p.on_disk ? p.value : DL + p.file), { current: widget.value === p.value, rel: p.label });
+      const localSet = new Set(data.local || []);
+      for (const f of favList(base, role)) {
+        const there = localSet.has(f);
+        row(`<span style="color:#ff6b8a">♥</span><span style="flex:1;word-break:break-all${there ? "" : ";opacity:0.5"}">${esc(baseName(f))}${there ? "" : '<br><span style="color:#8a95a5">not found on disk</span>'}</span>`, () => there && pick(f), { current: f === widget.value, fav: f });
+      }
       for (const x of extras) row(`<span>${x === CKPT ? "📦" : "∅"}</span><span>${x}</span>`, () => pick(x), { current: widget.value === x });
       if ((data.downloads || []).length) row(`<span>📁</span><span style="flex:1">⬇ Download</span><span style="color:#8a95a5">${data.downloads.length}</span>`, () => { path = ["__dl"]; render(); });
       const onDisk = (data.groups || []).reduce((k, g) => k + g.versions.reduce((j, v) => j + v.files.length, 0), 0) || known.size;
@@ -179,7 +191,7 @@ async function showPicker(node, widget, role, slot, anchor) {
       row(`<span>📁</span><span style="flex:1">${esc(name)}</span><span style="color:#8a95a5">${count}</span>`, () => { path = [...path, name]; render(); });
     }
     for (const f of level.files.sort((a, b) => baseName(a).localeCompare(baseName(b))))
-      row(`<span>${known.has(f) ? "✅" : "📄"}</span><span style="word-break:break-all">${esc(baseName(f))}</span>`, () => pick(f), { current: f === widget.value });
+      row(`<span>${known.has(f) ? "✅" : "📄"}</span><span style="word-break:break-all">${esc(baseName(f))}</span>`, () => pick(f), { current: f === widget.value, fav: f });
   };
   back.onclick = () => { path = path.slice(0, -1); render(); };
   q.oninput = render;
@@ -194,6 +206,7 @@ function display(v, planFile) {
   if (v === REC && planFile?.state === "ckpt") return "";
   const star = planFile?.state === "pick" ? "★⬇" : "★";
   if (v === REC) return `${star} ${planFile?.label ? baseName(planFile.label) : "Recommended"}`;
+  if (isPick(v) && !v.startsWith(AUTHOR)) return `${planFile?.state === "pick" ? "♥⬇" : "♥"} ${planFile?.label ? baseName(planFile.label) : v.slice(2)}`;
   if (isPick(v)) return `${star} ${planFile?.label ? baseName(planFile.label) : v.startsWith(AUTHOR) ? v.slice(AUTHOR.length).split(" | ")[0] : v.slice(2)}`;
   if (typeof v === "string" && v.startsWith(DL)) return `⬇ ${baseName(planFile?.label || v.slice(DL.length))}`;
   if (v === CKPT) return "📦 From checkpoint";

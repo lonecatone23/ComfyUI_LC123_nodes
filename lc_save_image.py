@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import struct
+import zlib
 
 import numpy as np
 from PIL import Image
@@ -28,6 +30,26 @@ from . import lc_civitai_lookup  # noqa: F401  (loaded here so LC Save Video can
 
 META_TYPE = "LC_SAVE_META"
 _CIVITAI_COMFY_LIMIT = 900_000  # bytes of prompt + workflow text; CivitAI refuses about 1 MiB and up
+
+
+def _text_chunk(key: str, text: str) -> tuple[bytes, bytes]:
+    """A plain tEXt chunk, or an uncompressed iTXt one when the text is not Latin-1 (same rule as PngInfo.add_text)."""
+    try:
+        return b"tEXt", key.encode("latin-1") + b"\0" + text.encode("latin-1")
+    except UnicodeEncodeError:
+        return b"iTXt", key.encode("latin-1") + b"\0\0\0\0\0" + text.encode("utf-8")
+
+
+def _append_before_iend(path: str, chunks: list[tuple[bytes, bytes]]) -> None:
+    """Write chunks into a saved PNG right before IEND (after the last IDAT)."""
+    with open(path, "rb") as f:
+        b = f.read()
+    if b[-8:-4] != b"IEND":
+        raise ValueError(f"{path}: PNG does not end with IEND")
+    body = b"".join(struct.pack(">I", len(d)) + cid + d + struct.pack(">I", zlib.crc32(cid + d) & 0xFFFFFFFF)
+                    for cid, d in chunks)
+    with open(path, "wb") as f:
+        f.write(b[:-12] + body + b[-12:])
 
 
 def _tensor_to_pil(image) -> Image.Image:
@@ -658,6 +680,7 @@ class LCSaveImage:
             counter += 1
 
             save_kwargs = {}
+            tail = []
             if fmt == "png":
                 info = PngInfo()
                 if embed_workflow:
@@ -669,13 +692,15 @@ class LCSaveImage:
                             if v is None:
                                 continue
                             texts.append((k, json.dumps(v) if not isinstance(v, str) else v))
-                    # CivitAI refuses a PNG whose Comfy metadata is over about 1 MB. Past that, the big chunks go in
-                    # "comf" chunks: ComfyUI reads them like tEXt (drag and drop still loads), CivitAI skips them.
-                    # They go after the last IDAT: before it, CivitAI can't make a thumbnail and serves the full PNG.
+                    # Big prompt / workflow text (over about 1 MB) goes after the last IDAT: before it, CivitAI can't
+                    # make a thumbnail and serves the full PNG. Plain tEXt: the old "comf" chunk name breaks the PNG
+                    # naming rule (Photoshop / libpng 1.6.45+ refuse the file), and compressed iTXt over 1 MB makes
+                    # Pillow refuse to load the picture. CivitAI drops an oversized workflow since civitai#11266.
+                    # (Pillow only honors after_idat for private chunks, so these are appended after the save.)
                     big = sum(len(t) for _, t in texts) > _CIVITAI_COMFY_LIMIT
                     for k, t in texts:
                         if big and k in ("workflow", "prompt") and (k == "workflow" or len(t) > _CIVITAI_COMFY_LIMIT):
-                            info.add(b"comf", k.encode("latin-1") + b"\0" + t.encode("utf-8"), after_idat=True)
+                            tail.append(_text_chunk(k, t))
                         else:
                             info.add_text(k, t)
                 if params:
@@ -709,6 +734,8 @@ class LCSaveImage:
             except TypeError:
                 save_kwargs.pop("comment", None)
                 pil.save(dest, format="JPEG" if fmt == "jpeg" else fmt.upper(), **save_kwargs)
+            if tail:
+                _append_before_iend(dest, tail)
             last_path = dest
             results.append({
                 "filename": fname,

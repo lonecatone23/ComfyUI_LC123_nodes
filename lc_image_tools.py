@@ -1458,7 +1458,8 @@ class LCColorMatch(PreviewImage):
             },
             "optional": {
                 "reference": ("IMAGE", {
-                    "tooltip": "Color reference (style). If empty, node bypasses and passes image through. oklab methods: "
+                    "tooltip": "Color reference (style). If empty or one flat color (a blank image), the node passes the "
+                               "image through. oklab methods: "
                                "a reference batch the same size as the image batch matches frame to frame; any other batch "
                                "is pooled into one look (adain / mean_std use only the first reference).",
                 }),
@@ -1492,6 +1493,13 @@ class LCColorMatch(PreviewImage):
             return out
         if strength <= 0:
             return _preview(self, image, image)
+        # a blank or one-color reference (e.g. a workflow's empty Load Image placeholder) has no colors to match:
+        # matching to it paints the whole picture that color, so pass the image through instead
+        if float(reference[..., :3].float().std(dim=(1, 2)).max()) < 0.004:
+            print("[LC123] LC Color Match: the reference is one flat color (blank image?), so the image passes through unmatched.")
+            out = _preview(self, image, image)
+            out["ui"]["lc_bypass"] = ["1"]
+            return out
 
         if method.startswith("oklab"):
             from .lc_oklab import match as _oklab_match
@@ -1638,6 +1646,12 @@ class LCToneMatch(PreviewImage):
                 "mask": ("MASK", {
                     "tooltip": "White = apply lock. Black = keep image as-is (use for a new head / edited region).",
                 }),
+                "lock": (["light + color", "light only"], {
+                    "default": "light + color",
+                    "tooltip": "light only keeps the image's own colors and locks just the light. Use it after "
+                               "colorizing a black and white photo (wire LC Damage Mask's cleaned scan as the reference). "
+                               "skin_protect is skipped in this mode.",
+                }),
             },
         }
 
@@ -1653,7 +1667,7 @@ class LCToneMatch(PreviewImage):
     )
 
     def run(self, image, reference, tone_match, refinement_strength, detail_radius, skin_protect=0.5,
-            split="guided (no halos)", mask=None):
+            split="guided (no halos)", mask=None, lock="light + color"):
         source = reference[..., :3].movedim(-1, 1)
         refined = image[..., :3].movedim(-1, 1)
         if refined.shape[0] > source.shape[0]:
@@ -1682,6 +1696,11 @@ class LCToneMatch(PreviewImage):
         tone_locked = refined + float(tone_match) * (source_low - refined_low)
         mixed = source + float(refinement_strength) * (tone_locked - source)
 
+        if lock == "light only":
+            # move only the brightness: the image keeps its own color (a colorized photo stays colorized)
+            wts = torch.tensor([0.299, 0.587, 0.114], device=mixed.device, dtype=mixed.dtype).view(1, 3, 1, 1)
+            mixed = refined + ((mixed - refined) * wts).sum(1, keepdim=True)
+
         m = _mask_to_nchw(mask, source)
         if m is not None:
             mixed = mixed * m + refined * (1.0 - m)
@@ -1689,7 +1708,7 @@ class LCToneMatch(PreviewImage):
         out = mixed.clamp(0.0, 1.0).movedim(1, -1)
         src_hwc = source.clamp(0.0, 1.0).movedim(1, -1)
 
-        sk = float(skin_protect)
+        sk = float(skin_protect) if lock != "light only" else 0.0
         if sk > 1e-4:
             src_np = tensor_to_np(src_hwc)
             out_np = tensor_to_np(out)

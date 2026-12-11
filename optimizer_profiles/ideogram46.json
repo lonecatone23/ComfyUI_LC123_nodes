@@ -1,0 +1,117 @@
+{
+ "id": "ideogram46",
+ "name": "Ideogram 4.6",
+ "kind": "image",
+ "params_b": 9.3,
+ "notes": [
+  "Ideogram's design and typography model (text to image and edit), with the Flux.2 VAE and Qwen3-VL 8B as text encoder. One model file: no unconditional partner like Ideogram 4.",
+  "Settings (Ideogram): Ideogram 4 Scheduler 12 steps, mu 1.25, std 2.25, alpha 0.25, euler, BasicGuider (no cfg, no negative), about 2 MP in multiples of 32.",
+  "Put the exact words in quotes and say where they sit. Hex codes work for exact colors.",
+  "Needs ComfyUI 0.48 or newer (Ideogram 4.6 support landed 2026-12-09). Older ComfyUI loads the file as Ideogram 4 and the pictures come out wrong.",
+  "Gated: sign in on Hugging Face and accept the license on the repo page before the download works.",
+  "Non-commercial license (see the repo for the terms)."
+ ],
+ "components": {
+  "diffusion": {
+   "label": "Image model",
+   "role": "diffusion",
+   "variants": [
+    {
+     "file": "ideogram_4.6_bf16.safetensors",
+     "format": "bf16",
+     "gb": 18.56,
+     "bits": 16,
+     "repo": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "loader": "UNETLoader",
+     "gated": true,
+     "note": "gated"
+    },
+    {
+     "file": "ideogram_4.6_int8_convrot.safetensors",
+     "format": "int8_convrot",
+     "gb": 9.59,
+     "bits": 8,
+     "repo": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "loader": "UNETLoader",
+     "default": true,
+     "gated": true,
+     "note": "gated"
+    }
+   ]
+  },
+  "text_encoder": {
+   "label": "Text encoder (Qwen3-VL-8B)",
+   "role": "text_encoder",
+   "clip_type": "ideogram4",
+   "variants": [
+    {
+     "file": "qwen3vl_8b_bf16.safetensors",
+     "format": "bf16",
+     "gb": 17.53,
+     "bits": 16,
+     "repo": "Comfy-Org/Qwen3-VL",
+     "loader": "CLIPLoader"
+    },
+    {
+     "file": "qwen3vl_8b_int8_convrot.safetensors",
+     "format": "int8_convrot",
+     "gb": 9.35,
+     "bits": 8,
+     "repo": "Comfy-Org/Qwen3-VL",
+     "loader": "CLIPLoader",
+     "default": true
+    },
+    {
+     "file": "qwen3vl_8b_fp8_scaled.safetensors",
+     "format": "fp8_scaled",
+     "gb": 9.86,
+     "bits": 8,
+     "repo": "Comfy-Org/Ideogram-4",
+     "loader": "CLIPLoader"
+    }
+   ]
+  },
+  "vae": {
+   "label": "VAE",
+   "role": "fixed",
+   "variants": [
+    {
+     "file": "flux2-vae.safetensors",
+     "format": "bf16",
+     "gb": 0.34,
+     "bits": 16,
+     "repo": "Comfy-Org/flux2-dev",
+     "loader": "VAELoader",
+     "always": true
+    }
+   ]
+  }
+ },
+ "benchmarks": {
+  "workflow": "BasicGuider + Ideogram 4 Scheduler (mu 1.25, std 2.25, alpha 0.25), euler; time per step = (18 steps - 6 steps) / 12, warm, sage on, ComfyUI 0.48.0, 2026-12-11",
+  "references": [
+   {
+    "machine": {
+     "gpu": "NVIDIA GeForce RTX 5090",
+     "vram_gb": 31.8,
+     "attention_sdpa_ms": 2.42,
+     "fp8_tflops": 399.8,
+     "note": ""
+    },
+    "runs": [
+     {
+      "file": "ideogram_4.6_int8_convrot.safetensors",
+      "megapixels": 1.0,
+      "step_s": 0.19
+     },
+     {
+      "file": "ideogram_4.6_int8_convrot.safetensors",
+      "megapixels": 2.0,
+      "step_s": 0.46
+     }
+    ]
+   }
+  ]
+ },
+ "source": "Hugging Face tree API sizes (ideogram-ai/Ideogram-4.6-dev-Comfy) and Ideogram's / AusBoss's ComfyUI workflows, 2026-12-11. int8 timed on the 5090; bf16 not on disk, not timed."
+}

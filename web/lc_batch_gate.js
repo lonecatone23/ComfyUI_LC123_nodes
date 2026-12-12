@@ -21,36 +21,52 @@ let lastSent = null; // the last queued prompt (API format): the preview run, on
 let baseline = null;
 let forceContinue = false; // ▶ pressed: continue even when settings changed
 
+/** Follow KJNodes' virtual Set/Get wire too; its setter may live in a parent graph. */
+function inputSource(node, input, seen = new Set()) {
+  const graph = node?.graph ?? app.graph;
+  const link = input?.link != null ? graph?.links?.[input.link] ?? graph?.links?.get?.(input.link) : null;
+  const src = link ? graph.getNodeById(link.origin_id) : null;
+  if (!src || seen.has(src)) return null;
+  seen.add(src);
+  if (src.type === "GetNode") {
+    const name = src.widgets?.[0]?.value;
+    const setter = src.findSetter?.(graph) ?? (name ? graph?._nodes?.find((n) =>
+      n.type === "SetNode" && n.widgets?.[0]?.value === name) : null);
+    return setter ? inputSource(setter, setter.inputs?.[0], seen) : null;
+  }
+  if (src.type === "SetNode") return inputSource(src, src.inputs?.[0], seen);
+  return src;
+}
+
 /** The widget's own randomize / increment control (or a Primitive node's feeding it), not on fixed (as LC Continue). */
-function moved(node, name) {
+function moved(node, name, seen = new Set()) {
+  if (!node || seen.has(node)) return false;
+  seen.add(node);
   const ws = node?.widgets || [];
   const i = ws.findIndex((w) => w.name === name);
   const w = ws[i];
   const ctl = w ? (w.linkedWidgets || []).find((x) => CONTROLS.has(x.name)) || (CONTROLS.has(ws[i + 1]?.name) ? ws[i + 1] : null) : null;
   if (ctl) return ctl.value !== "fixed";
-  const link = node?.inputs?.find((x) => x.name === name)?.link;
-  const graph = node?.graph;
-  const l = link != null ? graph?.links?.[link] ?? graph?.links?.get?.(link) : null;
-  const src = l ? graph.getNodeById(l.origin_id) : null;
-  if (src?.type === "PrimitiveNode" && src !== node) return moved(src, src.widgets?.[0]?.name);
+  const src = inputSource(node, node.inputs?.find((x) => x.name === name));
+  if (src?.type === "PrimitiveNode") return moved(src, src.widgets?.[0]?.name, seen);
   return false;
 }
 
 /** Every node above this one (what feeds it), by id as the queued prompt names them. */
 function idsAbove(node) {
-  const graph = node.graph ?? app.graph;
   const seen = new Set();
+  const ids = new Set();
   const walk = (n) => {
     for (const inp of n?.inputs || []) {
-      const link = inp.link != null ? graph.links?.[inp.link] ?? graph.links?.get?.(inp.link) : null;
-      const src = link ? graph.getNodeById(link.origin_id) : null;
-      if (!src || seen.has(String(src.id))) continue;
-      seen.add(String(src.id));
+      const src = inputSource(n, inp);
+      if (!src || seen.has(src)) continue;
+      seen.add(src);
+      ids.add(String(src.id));
       walk(src);
     }
   };
   walk(node);
-  return seen;
+  return ids;
 }
 
 /** Did you change anything that feeds the previews since the preview run? A seed or counter that rolled by itself
@@ -96,15 +112,13 @@ const viewUrl = (im) =>
 /** Every LC Batch Gate above this node (any distance up the wires), up to the next Preview Gate: a Batch Gate above
  * that one belongs to it. */
 function batchGatesAbove(node) {
-  const graph = node.graph ?? app.graph;
   const seen = new Set();
   const found = [];
   const walk = (n) => {
     for (const inp of n?.inputs || []) {
-      const link = inp.link != null ? graph.links?.[inp.link] ?? graph.links?.get?.(inp.link) : null;
-      const src = link ? graph.getNodeById(link.origin_id) : null;
-      if (!src || seen.has(src.id)) continue;
-      seen.add(src.id);
+      const src = inputSource(n, inp);
+      if (!src || seen.has(src)) continue;
+      seen.add(src);
       if (src.type === GATE) continue;
       if (src.type === BATCH) found.push(src);
       walk(src);

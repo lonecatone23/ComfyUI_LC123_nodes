@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.14 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
+- **Version:** 1.58.15 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -323,6 +323,7 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
   - The first 20% of the steps always run (the layout forms there; a fixed short warm-up re-laid-out Raw's scene) and it sits out runs under 8 steps. It replaces the step cache when on. To opt out, set `spectrum` to off (it shows on MOSS and Krea 2 even with speed_ups on Auto). Written from the Spectrum paper: "Adaptive Spectral Feature Forecasting for Diffusion Sampling Acceleration", Jiaqi Han, Juntong Shi, Puheng Li, Haotian Ye, Qiushan Guo, Stefano Ermon ([arXiv 2603.01623](https://arxiv.org/abs/2603.01623)).
 - **Veda (MiniMax H3, low resolution):** off on Auto (Auto keeps Sage). Set `veda` to on to use it, with [Veda-on-ComfyUI](https://github.com/veda-sparse/Veda-on-ComfyUI) by **veda-sparse** and its predictor (`models/veda`) installed. It then runs at every resolution. Best under 0.9 MP: about **1.4x** faster on an 8 GB laptop at 0.4 MP, same lip sync, face and sharpness. At 1 MP the face drifted in my tests. When Veda is on, Spark stays off (one sparse attention at a time).
 - **Spark (MiniMax H3, RTX 30 / 40 / 50 cards):** on by default (`spark` = auto = speed) when [ComfyUI-Spark-H3](https://github.com/zechengtang/Spark-H3) by **zechengtang** is installed. Sampling about **1.3x** faster on top of Sage at 736x928 (44 s to 34 s), face match and speech the same in my tests. **fidelity** keeps the first 2 steps on full attention. Short low-res clips (a 5 s voice take at 512x512) stay full attention by Spark's own rule. Other cards skip it. To opt out, set `spark` to off.
+    - If your Spark-H3 is too old for your ComfyUI, the run goes on without it and says so: update ComfyUI-Spark-H3.
 - **Manual:** set `speed_ups` to Manual and pick each one yourself, **torch.compile** included.
 
 **The status panel (on the node)**

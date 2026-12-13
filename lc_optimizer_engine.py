@@ -1651,8 +1651,12 @@ def apply_speedups(model, rows):
             state["veda"], state["veda_force"] = _veda_patch(m), bool(r["value"])
             applied.append(r["label"])
         elif r["key"] == "spark":
-            m = _call(_spark_node()[0], model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
-            applied.append(r["label"])
+            try:  # an old Spark-H3 on a newer ComfyUI throws here (12-12: SparseAttnPatch gained spark_attn); run without it
+                m = _call(_spark_node()[0], model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
+                applied.append(r["label"])
+            except Exception as e:
+                r["state"], r["why"] = "na", "failed, running without it: update ComfyUI-Spark-H3"
+                print(f"[LC Model Optimizer] Spark skipped ({type(e).__name__}: {e}). Update ComfyUI-Spark-H3; this run uses full attention.")
         elif r["key"] == "spectrum" and isinstance(r["value"], tuple):  # image models: our own
             from . import lc_spectrum
 

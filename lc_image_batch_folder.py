@@ -30,7 +30,7 @@ _QUOTES = "\"'\u201c\u201d\u2018\u2019`"
 
 def _resolve(folder_path: str) -> str:
     """Accepts whatever gets pasted: quotes (straight or curly), / or \\ or a mix,
-    doubled \\\\, trailing slashes, ~ and %VARS%. A pasted image path uses its folder.
+    doubled \\\\, trailing slashes and ~. A pasted image path uses its folder.
     Relative paths are inside ComfyUI/input."""
     p = (folder_path or "").strip()
     while len(p) >= 2 and p[0] in _QUOTES and p[-1] in _QUOTES:
@@ -40,7 +40,7 @@ def _resolve(folder_path: str) -> str:
         p = p[8:]
     if not p:
         return ""
-    p = os.path.expandvars(os.path.expanduser(p))
+    p = os.path.expanduser(p)
     p = p.replace("\\", "/")
     while "//" in p[1:]:
         p = p[0] + p[1:].replace("//", "/")
@@ -134,11 +134,12 @@ class LCImageBatchFromFolder:
         files = _list(folder_path, include_subfolders)
         if not files:
             where = _resolve(folder_path)
+            typed = (folder_path or "").strip()
             if not where:
                 raise ValueError("LC Image Batch From Folder: folder_path is empty.")
             if not os.path.isdir(where):
-                raise ValueError(f"LC Image Batch From Folder: folder not found: '{where}'.")
-            raise ValueError(f"LC Image Batch From Folder: no images found in '{where}'.")
+                raise ValueError(f"LC Image Batch From Folder: folder not found: '{typed}'.")
+            raise ValueError(f"LC Image Batch From Folder: no images found in '{typed}'.")
         pick = files[start_index:]
         if max_images > 0:
             pick = pick[:max_images]

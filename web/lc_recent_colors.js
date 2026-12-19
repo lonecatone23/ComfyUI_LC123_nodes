@@ -5,6 +5,8 @@
  * Colors get recorded when you pick one through the Colors > Custom picker
  * (pysssss Custom Scripts adds that entry). If Custom Scripts isn't installed
  * this adds its own "🎨 Custom" entry, so it works standalone.
+ * ComfyUI's new right-click menu (frontend 1.62) never calls the old Colors hook,
+ * so there the entries go into the Color submenu itself; older versions keep the hook.
  * Standard palette colors are never recorded. Toggle: Settings > LC123 >
  * Performance > Recent colors.
  */
@@ -77,22 +79,31 @@ function addRecent(hex) {
   saveRecents(list);
 }
 
+function isGroup(item) {
+  const G = globalThis.LiteGraph?.LGraphGroup || globalThis.LGraphGroup;
+  return !!(G && item instanceof G);
+}
+
 function applyColor(node, hex) {
   const targets = [];
   const canvas = globalThis.LGraphCanvas?.active_canvas;
   const sel = canvas?.selected_nodes ? Object.values(canvas.selected_nodes) : [];
-  if (sel.length > 1) targets.push(...sel);
+  if (sel.length > 1 && !isGroup(node)) targets.push(...sel);
   else targets.push(node);
+  const graph = canvas?.graph;
+  graph?.beforeChange?.();
   for (const t of targets) {
     if (!t) continue;
-    if (t.constructor === globalThis.LiteGraph?.LGraphGroup) {
+    if (isGroup(t)) {
       t.color = hex;
     } else {
       t.color = shade(hex, 20);
       t.bgcolor = hex;
     }
   }
+  graph?.afterChange?.();
   (node || targets[0])?.setDirtyCanvas?.(true, true);
+  canvas?.setDirty?.(true, true);
 }
 
 let _menuOpenedAt = 0;
@@ -114,7 +125,7 @@ function openFallbackPicker(node) {
     });
   }
   _fallbackNode = node;
-  _fallbackPicker.value = normalize(node?.bgcolor) || DEFAULT_PICK;
+  _fallbackPicker.value = normalize(node?.bgcolor) || normalize(node?.color) || DEFAULT_PICK;
   _fallbackPicker.click();
 }
 
@@ -193,10 +204,82 @@ function decorateMenu(node) {
   menu.appendChild(row);
 }
 
+// ---- ComfyUI's new menu: a menu item carries its submenu as a list, so ours are added to that list.
+// Older versions have a callback there instead of a list: nothing matches and the hook below does the work.
+const COLOR_LABEL = /^(colou?rs?|couleurs?|cor(es)?|renk(ler)?|цвет(а)?|颜色|顏色|色|カラー|색상|색|لون|اللون|رنگ)$/i;
+
+function findColorItem(items) {
+  const subs = (items || []).filter((i) => Array.isArray(i?.submenu?.options));
+  const byLabel = subs.find((i) => COLOR_LABEL.test(String(i.content || "").trim()));
+  if (byLabel) return byLabel;
+  const count = Object.keys(globalThis.LGraphCanvas?.node_colors || {}).length + 1; // + "No color"
+  return subs.find((i) => i.submenu.options.length === count && i.submenu.options.every((o) => o && !o.submenu));
+}
+
+let _swatchCss = null;
+function swatchClass(hex) {
+  // the new menu shows plain text only, so the swatch comes from a class
+  if (!_swatchCss) {
+    _swatchCss = document.createElement("style");
+    document.head.appendChild(_swatchCss);
+  }
+  const cls = "lc-recent-" + hex.slice(1);
+  if (!_swatchCss.textContent.includes(cls)) {
+    _swatchCss.textContent += `.${cls}{border-left:10px solid ${hex} !important;padding-left:8px !important}\n`;
+  }
+  return cls;
+}
+
+function addToColorSubmenu(items, target) {
+  const item = findColorItem(items);
+  if (!item || item.submenu.lcRecent) return;
+  const { options, callback } = item.submenu;
+  const mine = [];
+  if (!options.some((o) => String(o?.content || "").includes("Custom"))) {
+    mine.push({ content: "🎨 Custom", callback: () => openFallbackPicker(target) });
+  }
+  for (const hex of loadRecents()) {
+    mine.push({
+      content: hex,
+      className: swatchClass(hex),
+      callback: () => {
+        applyColor(target, hex);
+        addRecent(hex);
+      },
+    });
+  }
+  if (!mine.length) return;
+  const submenu = { ...item.submenu, lcRecent: true, options: [...options, null, ...mine] };
+  if (callback) {
+    // a group's submenu has one callback for every entry: it would clear the color on ours
+    submenu.callback = function (choice) {
+      if (mine.includes(choice)) return;
+      return callback.apply(this, arguments);
+    };
+  }
+  item.submenu = submenu;
+}
+
+function wrapMenu(proto, name, targetOf) {
+  const original = proto?.[name];
+  if (typeof original !== "function") return;
+  proto[name] = function () {
+    const items = original.apply(this, arguments);
+    try {
+      if (enabled() && Array.isArray(items)) addToColorSubmenu(items, targetOf(this, arguments));
+    } catch (e) {
+      console.warn("[LC123] Recent colors:", e);
+    }
+    return items;
+  };
+}
+
 app.registerExtension({
   name: "LC123.RecentColors",
   setup() {
     const LGC = globalThis.LGraphCanvas;
+    wrapMenu(app.canvas?.constructor?.prototype || LGC?.prototype, "getNodeMenuOptions", (_, args) => args[0]);
+    wrapMenu((globalThis.LiteGraph?.LGraphGroup || globalThis.LGraphGroup)?.prototype, "getMenuOptions", (group) => group);
     if (!LGC?.onMenuNodeColors) return;
 
     const onMenuNodeColors = LGC.onMenuNodeColors;

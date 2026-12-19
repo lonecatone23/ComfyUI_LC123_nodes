@@ -37,9 +37,9 @@ MOSS_SPECTRUM_TIP = ("MOSS Image and Krea 2: Spectrum forecasts some steps inste
 VEDA_TIP = ("MiniMax H3 only: Veda sparse attention (Veda-on-ComfyUI + its predictor in models/veda, install separately) "
             "for low resolution. auto = off (Auto keeps Sage). on = every resolution: best under 0.9 MP (about 1.4x on an "
             "8 GB card, same look); at 1 MP the face drifted in our tests. When it is on, Spark stays off.")
-SPARK_TIP = ("MiniMax H3 on RTX 30 / 40 / 50 cards: Spark sparse attention (ComfyUI-Spark-H3 by zechengtang, install it "
-             "separately). auto = speed: about 1.3x faster sampling on top of Sage, same face and speech in our tests. "
-             "fidelity = the first 2 steps full attention, a little slower. off = opt out (works with speed_ups on Auto too). "
+SPARK_TIP = ("MiniMax H3 on RTX 30 / 40 / 50 cards: Spark sparse attention, built into ComfyUI 0.48 and newer (nothing "
+             "to install). auto = speed: about 1.3x faster sampling on top of Sage, same face and speech in our tests. "
+             "fidelity = the first steps (2 of 8) full attention, a little slower. off = opt out (works with speed_ups on Auto too). "
              "Short low-res clips stay full attention by Spark's own rule.")
 ROLES_IMAGE = ["model", "clip", "vae"]
 ROLES_VIDEO = ["model", "clip", "vae", "audio_vae", "upscaler", "lora"]
@@ -294,6 +294,13 @@ DESC_PASS = (
 )
 
 
+def _pass_bases():
+    """[(id, name)] for the passthrough: the image families plus the MiniMax H3 video ones (Spark), Custom last."""
+    names = E.base_names("image")
+    h3 = [(p, nm) for p, nm in E.base_names("video") if p in E.SPARK_PROFILES]
+    return [x for x in names if not E.is_custom(x[0])] + h3 + [x for x in names if E.is_custom(x[0])]
+
+
 class LCModelOptimizerPassthrough:
     """Speed-ups only: MODEL in, MODEL out. The class name stays off the LCOptimizer prefix on purpose: the
     LoRA check, CivitAI hashes and Vision checkup read a model file from LCOptimizer* nodes, and this one has none
@@ -307,7 +314,7 @@ class LCModelOptimizerPassthrough:
 
     @classmethod
     def INPUT_TYPES(cls):
-        names = [n for _, n in E.base_names(cls.KIND)] or ["(no profiles)"]  # Custom: attention / step speed-ups only
+        names = [n for _, n in _pass_bases()] or ["(no profiles)"]  # Custom: attention / step speed-ups only
         req = {
             "model": ("MODEL", {"tooltip": "The model from your own loader."}),
             "base_model": (names, {"default": "Krea 2 (Turbo)" if "Krea 2 (Turbo)" in names else names[0],
@@ -319,7 +326,8 @@ class LCModelOptimizerPassthrough:
             req[k] = (opts, {"default": d, "tooltip": tip})
         req["qwen21_cache"] = (["auto"] + list(E.QWEN_CACHE), {"default": "auto", "tooltip": QWEN_TIP})
         req["spectrum"] = (["auto", "on", "off"], {"default": "auto", "tooltip": MOSS_SPECTRUM_TIP})
-        return {"required": req}
+        # last, and optional, so saved workflows and API jobs made before it still run
+        return {"required": req, "optional": {"spark": (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})}}
 
     @classmethod
     def IS_CHANGED(cls, **kw):
@@ -330,13 +338,15 @@ class LCModelOptimizerPassthrough:
 
     def run(self, model, base_model, goal, speed_ups, **kw):
         base_model = E.LEGACY_BASE.get(base_model, base_model)
-        pid = next((p for p, n in E.base_names(self.KIND) if n == base_model), None)
+        pid = next((p for p, n in _pass_bases() if n == base_model), None)
         if not pid:
             raise ValueError(f"[LC Optimizer] Unknown base model {base_model}.")
         manual = ({k: kw[k] for k in list(MANUAL) + ["qwen21_cache", "spectrum"] if kw.get(k) is not None}
                   if speed_ups == "Manual" else None)
         if kw.get("spectrum") in ("on", "off"):  # its opt-out works on Auto too
             manual = {**(manual or {}), "spectrum": kw["spectrum"]}
+        if kw.get("spark") not in (None, "auto"):
+            manual = {**(manual or {}), "spark": kw["spark"]}
         rows = E.plan_speedups(pid, goal, manual)
         model, applied = E.apply_speedups(model, rows)
         pl = {"base": base_model, "speedups": rows, "applied": applied, "hints": []}

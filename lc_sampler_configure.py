@@ -55,7 +55,7 @@ def _full_widgets():
                     "default": 4,
                     "min": 0,
                     "max": 10000,
-                    "tooltip": "Steps reserved for a detailer / refiner stage (0 = unused).",
+                    "tooltip": "Steps for the detailers fed from this pipe. 0 switches them off (the picture passes through).",
                 },
             ),
             "denoise": (
@@ -127,7 +127,7 @@ def _simple_widgets():
                     "default": 4,
                     "min": 0,
                     "max": 10000,
-                    "tooltip": "Steps reserved for a detailer / refiner stage (0 = unused).",
+                    "tooltip": "Steps for the detailers fed from this pipe. 0 switches them off (the picture passes through).",
                 },
             ),
             "denoise": (

@@ -1366,6 +1366,13 @@ VEDA_SETTINGS = dict(predictor=VEDA_PREDICTOR, generated_sparsity="32", referenc
 VEDA_MAX_MP = SPECTRUM_MIN_MP
 VEDA_KEY = "veda_sparse_attention"  # Veda's own callback key
 
+# Spark: ComfyUI has it built in since 0.48 ("Model Sparse Attention", spark-attn), so nothing to install. That node starts
+# by percent of the run, not by step count: fidelity = 0.2, the first 2 of 8 steps on full attention.
+# On an older ComfyUI the separate pack below still works, if someone has it.
+SPARK_CORE = "BlockSparseAttention"
+SPARK_CORE_START = {"speed": 0.0, "fidelity": 0.2}
+SPARK_CORE_SETTINGS = dict(selection={"selection": "spark-attn", "keep_percent": 20.0}, end_percent=1.0, dense_blocks="",
+                           min_tokens=12288, extra_tokens=0, sink_conditioning="exact_kv_and_rows", verbose=False)
 # Spark-H3 (zechengtang/Spark-H3, Apache-2.0, installed separately): top-k sparse attention for MiniMax H3 on RTX 30 / 40 /
 # 50 cards (its installer exposes the one node built for the card: SM86, SM89 or SM120). 2026-12-06 bench, 736x928, 158 frames, 8-step turbo, 3 seeds, no Sage: 92 s -> 48 s (speed) / 59 s
 # (fidelity), face match equal or better, speech the same. Through the Optimizer with Sage: sampling 44 s -> 34 s. Speed = sparse from the first step, fidelity = the first 2 steps full
@@ -1442,8 +1449,42 @@ def _veda_installed():
         return False
 
 
+def _spark_core():
+    """None when ComfyUI's own Spark can run here, else why not."""
+    try:
+        import inspect
+
+        import comfy_kitchen as ck
+        import nodes
+        import torch
+        from comfy_extras import nodes_sparse_attention as sa
+
+        if SPARK_CORE not in nodes.NODE_CLASS_MAPPINGS:
+            return "update ComfyUI to 0.48 or newer"
+        if "spark_attn" not in inspect.signature(sa.apply_block_sparse_attention).parameters:
+            return "update ComfyUI to 0.48 or newer"
+        if "key_order_from" not in inspect.signature(ck.sol_attn_chunked).parameters:
+            return "update comfy-kitchen (ComfyUI's requirements.txt)"
+        if not torch.cuda.is_available() or not ck.sol_attn_is_available(torch.device("cuda", torch.cuda.current_device())):
+            return "needs an RTX 30, 40 or 50 card"
+        return None
+    except (ImportError, AttributeError):  # ComfyUI or comfy-kitchen from before sparse attention
+        return "update ComfyUI to 0.48 or newer"
+    except Exception as e:
+        return f"could not check: {e}"
+
+
 def _spark_node():
-    """(node name, None) when Spark can run on this card, else (None, why not)."""
+    """(node name, None) when Spark can run on this card, else (None, why not). ComfyUI's own first, then the pack."""
+    why = _spark_core()
+    if why is None:
+        return SPARK_CORE, None
+    name, _ = _spark_pack()
+    return (name, None) if name else (None, why)
+
+
+def _spark_pack():
+    """The separate ComfyUI-Spark-H3 pack: (node name, None) or (None, why not)."""
     try:
         import nodes
         import torch
@@ -1548,7 +1589,7 @@ def plan_speedups(profile_id, goal, manual=None):
                          "why": "Veda is on (one sparse attention at a time)"})
         else:
             why = ("about 1.3x faster sampling on top of Sage, same face and speech" if how == "speed"
-                   else "the first 2 steps full attention, a little slower than speed")
+                   else "the first steps (2 of 8) full attention, a little slower than speed")
             rows.append({"key": "spark", "label": f"Spark (sparse attention, {how})", "state": "on", "value": how,
                          "why": why if want == "auto" else f"set by hand: {why}"})
 
@@ -1651,12 +1692,17 @@ def apply_speedups(model, rows):
             state["veda"], state["veda_force"] = _veda_patch(m), bool(r["value"])
             applied.append(r["label"])
         elif r["key"] == "spark":
-            try:  # an old Spark-H3 on a newer ComfyUI throws here (12-12: SparseAttnPatch gained spark_attn); run without it
-                m = _call(_spark_node()[0], model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
+            name, fix = _spark_node()[0], "ComfyUI"
+            try:
+                if name == SPARK_CORE:
+                    m = _call(name, model=m, start_percent=SPARK_CORE_START[r["value"]], **SPARK_CORE_SETTINGS)[0]
+                else:  # an old Spark-H3 on a newer ComfyUI throws here (12-12: SparseAttnPatch gained spark_attn)
+                    fix = "ComfyUI-Spark-H3"
+                    m = _call(name, model=m, warmup_steps=SPARK_WARMUP[r["value"]], **SPARK_SETTINGS)[0]
                 applied.append(r["label"])
             except Exception as e:
-                r["state"], r["why"] = "na", "failed, running without it: update ComfyUI-Spark-H3"
-                print(f"[LC Model Optimizer] Spark skipped ({type(e).__name__}: {e}). Update ComfyUI-Spark-H3; this run uses full attention.")
+                r["state"], r["why"] = "na", f"failed, running without it: update {fix}"
+                print(f"[LC Model Optimizer] Spark skipped ({type(e).__name__}: {e}). Update {fix}; this run uses full attention.")
         elif r["key"] == "spectrum" and isinstance(r["value"], tuple):  # image models: our own
             from . import lc_spectrum
 

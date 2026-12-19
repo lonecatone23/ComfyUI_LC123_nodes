@@ -284,7 +284,7 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
 
 **LC Model Optimizer (passthrough) ⚡** (speed-ups only)
 - Input: `model` from your own loader. Outputs: `model`, `summary`.
-- Image families only (no MiniMax H3 / LTX video speed-ups here).
+- Image families, plus MiniMax H3 video (FL2VA and Ref2VA) with Spark on by default. No LTX here.
 - For workflows that load models another way, e.g. a wildcard model switcher picking a different finetune each run. Set **base_model** to the family the models belong to: every finetune of it gets the same speed-ups the Optimizer would give it.
 - No files are loaded here, so there are no ★ picks, downloads or file checks. Run the report so the speed-ups suit your machine.
 - *note:* `torch_compile` on recompiles every time the model changes.
@@ -322,8 +322,8 @@ The **System & Model Optimization Report** tells you what suits your machine. Th
   - **Krea 2 Turbo:** about **1.2x** at 10 steps (up to 1.33x stacked with LC Speed Boost). Little to forecast in so few steps. Fast stays at the Optimal setting on Turbo: forecasting more left a ghost pattern.
   - The first 20% of the steps always run (the layout forms there; a fixed short warm-up re-laid-out Raw's scene) and it sits out runs under 8 steps. It replaces the step cache when on. To opt out, set `spectrum` to off (it shows on MOSS and Krea 2 even with speed_ups on Auto). Written from the Spectrum paper: "Adaptive Spectral Feature Forecasting for Diffusion Sampling Acceleration", Jiaqi Han, Juntong Shi, Puheng Li, Haotian Ye, Qiushan Guo, Stefano Ermon ([arXiv 2603.01623](https://arxiv.org/abs/2603.01623)).
 - **Veda (MiniMax H3, low resolution):** off on Auto (Auto keeps Sage). Set `veda` to on to use it, with [Veda-on-ComfyUI](https://github.com/veda-sparse/Veda-on-ComfyUI) by **veda-sparse** and its predictor (`models/veda`) installed. It then runs at every resolution. Best under 0.9 MP: about **1.4x** faster on an 8 GB laptop at 0.4 MP, same lip sync, face and sharpness. At 1 MP the face drifted in my tests. When Veda is on, Spark stays off (one sparse attention at a time).
-- **Spark (MiniMax H3, RTX 30 / 40 / 50 cards):** on by default (`spark` = auto = speed) when [ComfyUI-Spark-H3](https://github.com/zechengtang/Spark-H3) by **zechengtang** is installed. Sampling about **1.3x** faster on top of Sage at 736x928 (44 s to 34 s), face match and speech the same in my tests. **fidelity** keeps the first 2 steps on full attention. Short low-res clips (a 5 s voice take at 512x512) stay full attention by Spark's own rule. Other cards skip it. To opt out, set `spark` to off.
-    - If your Spark-H3 is too old for your ComfyUI, the run goes on without it and says so: update ComfyUI-Spark-H3.
+- **Spark (MiniMax H3, RTX 30 / 40 / 50 cards):** on by default (`spark` = auto = speed). Built into ComfyUI 0.48 and newer, nothing to install. Sampling about **1.3x** faster on top of Sage at 736x928 (44 s to 34 s), face match and speech the same in my tests. **fidelity** keeps the first steps (2 of 8) on full attention. Short low-res clips (a 5 s voice take at 512x512) stay full attention by Spark's own rule. Other cards skip it. To opt out, set `spark` to off.
+    - On an older ComfyUI it uses [ComfyUI-Spark-H3](https://github.com/zechengtang/Spark-H3) by **zechengtang** if you have it. Otherwise the run goes on without Spark and says so: update ComfyUI.
 - **Manual:** set `speed_ups` to Manual and pick each one yourself, **torch.compile** included.
 
 **The status panel (on the node)**

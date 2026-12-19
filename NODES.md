@@ -1,8 +1,8 @@
 # LC123 node inventory
 
-**163 Python nodes** + **7 JS-only** · version 1.58.9
+**164 Python nodes** + **7 JS-only** · version 1.58.19
 
-Registered class IDs: 166 (163 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
+Registered class IDs: 167 (164 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
 
 ## LC123/Flux 3 (3)
 
@@ -99,12 +99,13 @@ Registered class IDs: 166 (163 nodes, LCChangeStepCount as a second name for LC 
 
 - `LCDenoise`: LC Denoise 💉
 
-## LC123/loaders (4)
+## LC123/loaders (5)
 
 - `LCApplyLoraStack`: LC Apply LoRA Stack 🎚️
 - `LCLoraLoaderStack`: LC LoRA Loader Stack 🎚️
 - `LCLoraLoader`: LC LoRA Loader 🎚️
 - `LCLoraLoaderSingle`: LC LoRA Loader (single) 🎚️
+- `LCMossfetVAELoader`: (Down)load MOSSFET VAE
 
 ## LC123/mask (1)
 

@@ -9,7 +9,8 @@
   "Shift 5 is built in. To change it use ModelSamplingAuraFlow or ModelSamplingFlux: ModelSamplingSD3 uses another scale and turns the picture to noise.",
   "Skip Layer Guidance DiT Simple on layer 22 (single_layers) keeps fine details from falling apart. Off looks a little more real but details can collapse; it can overblow anime.",
   "Put text you want written in quotes. Natural sentences, tags and JSON layouts all work. Negative that helps: nsfw, worst quality, bad anatomy, watermark, jpeg artifact.",
-  "Needs a ComfyUI with native MOSS-Image (the dev branch after 0.41.3, 2026-10-16). The MOSS-Image plugin reads OpenMOSS's own checkpoints, not these files."
+  "Needs a ComfyUI with native MOSS-Image (the dev branch after 0.41.3, 2026-10-16). The MOSS-Image plugin reads OpenMOSS's own checkpoints, not these files.",
+  "VAE: MOSSFET (wertz6969, Apache-2.0) decodes the same picture crisper, with better skin: picked in 15 of 16 blind pairs. Choose mossfet.safetensors in the VAE picker. It loads in full here; ComfyUI's Load VAE skips 38 of its blocks."
  ],
  "components": {
   "diffusion": {
@@ -124,6 +125,16 @@
      "bits": 16,
      "repo": "Comfy-Org/MOSS-Image",
      "loader": "VAELoader"
+    },
+    {
+     "file": "mossfet.safetensors",
+     "format": "fp32",
+     "gb": 0.93,
+     "bits": 32,
+     "repo": "wertz6969/MOSSFET",
+     "loader": "VAELoader",
+     "community": true,
+     "note": "crisper, better skin"
     }
    ]
   }

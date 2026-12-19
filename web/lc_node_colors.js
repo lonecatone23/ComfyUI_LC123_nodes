@@ -95,6 +95,7 @@ const COLORS = {
     LCSlider: { color: "#28281E", bgcolor: "#28281E" },
     LCLight: { color: "#000000", bgcolor: "#000000" },
     LCTimer: { color: "#000000", bgcolor: "#000000" },
+    LCMossfetVAELoader: { color: "#322", bgcolor: "#533" },
     "LC Bypasser": { color: "#28281E", bgcolor: "#28281E" },
     "LC Mute": { color: "#28281E", bgcolor: "#28281E" },
     "LC Groups Bypasser": { color: "#28281E", bgcolor: "#28281E" },

@@ -1,7 +1,7 @@
 {
   "id": "8fdee01d-e190-43c1-a388-7349ec1990b1",
   "revision": 0,
-  "last_node_id": 40,
+  "last_node_id": 41,
   "last_link_id": 0,
   "nodes": [
     {
@@ -13,7 +13,7 @@
       ],
       "size": [
         400,
-        430
+        580
       ],
       "flags": {},
       "order": 0,
@@ -26,21 +26,21 @@
           "source": "en",
           "texts": {
             "en": {
-              "text": "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n"
+              "text": "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n\n**(Down)load MOSSFET VAE**\n- The MOSSFET VAE for MOSS Image: the same picture, crisper, with better skin. Wire it to **VAE Decode**.\n- Downloads on the first run (0.93 GB).\n"
             },
             "zh": {
-              "text": "加载适合你显卡的模型、文本编码器和 VAE。💡 先运行 Optimization Report（Settings > LC Settings ⚙️ > Optimization）。\n\n**LC Model Optimizer ⚡**\n- 加载适合你显卡的模型、文本编码器和 VAE，并附带在该卡上有效的加速项。首次运行时下载推荐的文件。涵盖 Krea 2（Turbo 和 Raw）、SDXL、Illustrious、Pony 等，另有 Custom 用于任何其他模型。\n\n**LC Model Optimizer (pipe) ⚡**\n- 与 LC Model Optimizer 相同，另外多一个 LC_PIPE 输出（model 2 携带 Ideogram 4 的第二个模型）。\n\n**LC Model Optimizer Video ⚡**\n- 视频版：为 MiniMax H3 和 LTX 2.5 / 2.3 提供模型、文本编码器、视频和音频 VAE 以及 latent 放大器。\n\n**LC Model Optimizer Video (pipe) ⚡**\n- 与 LC Model Optimizer Video 相同，另外多一个 LC_PIPE 输出（vae 2 携带音频 VAE）。\n\n**LC Dual Model Optimizer ⚡⚡**\n- 一个节点加载同一家族的两个模型，各自带文本编码器，另有共用的 VAE、音频 VAE 和 latent 放大器。MiniMax H3：model 1 = FL2VA，model 2 = Ref2VA。Wan 2.2：high noise 和 low noise，并检查两者是否配对。每个模型旁的开关可将其关闭。\n\n**LC Model Optimizer (passthrough) ⚡**\n- 只有加速项，用于你自己加载器的模型（wildcard 模型切换器等）。选择它所属的家族，该家族的每个 finetune 都会得到同样的加速。没有推荐、下载或文件检查。\n",
-              "src": "f68989ec",
+              "text": "加载适合你显卡的模型、文本编码器和 VAE。💡 先运行 Optimization Report（Settings > LC Settings ⚙️ > Optimization）。\n\n**LC Model Optimizer ⚡**\n- 加载适合你显卡的模型、文本编码器和 VAE，并附带在该卡上有效的加速项。首次运行时下载推荐的文件。涵盖 Krea 2（Turbo 和 Raw）、SDXL、Illustrious、Pony 等，另有 Custom 用于任何其他模型。\n\n**LC Model Optimizer (pipe) ⚡**\n- 与 LC Model Optimizer 相同，另外多一个 LC_PIPE 输出（model 2 携带 Ideogram 4 的第二个模型）。\n\n**LC Model Optimizer Video ⚡**\n- 视频版：为 MiniMax H3 和 LTX 2.5 / 2.3 提供模型、文本编码器、视频和音频 VAE 以及 latent 放大器。\n\n**LC Model Optimizer Video (pipe) ⚡**\n- 与 LC Model Optimizer Video 相同，另外多一个 LC_PIPE 输出（vae 2 携带音频 VAE）。\n\n**LC Dual Model Optimizer ⚡⚡**\n- 一个节点加载同一家族的两个模型，各自带文本编码器，另有共用的 VAE、音频 VAE 和 latent 放大器。MiniMax H3：model 1 = FL2VA，model 2 = Ref2VA。Wan 2.2：high noise 和 low noise，并检查两者是否配对。每个模型旁的开关可将其关闭。\n\n**LC Model Optimizer (passthrough) ⚡**\n- 只有加速项，用于你自己加载器的模型（wildcard 模型切换器等）。选择它所属的家族，该家族的每个 finetune 都会得到同样的加速。没有推荐、下载或文件检查。\n\n**(Down)load MOSSFET VAE**\n- MOSS Image 用的 MOSSFET VAE：同一张图更清晰，皮肤更好。接到 **VAE Decode**。\n- 首次运行时下载（0.93 GB）。\n",
+              "src": "2df2cf59",
               "srcTitle": "⚡ Model Optimizer"
             },
             "ja": {
-              "text": "あなたのカードに合ったモデル、テキストエンコーダー、VAEを読み込みます。💡 まず Optimization Report を実行してください(Settings > LC Settings ⚙️ > Optimization)。\n\n**LC Model Optimizer ⚡**\n- あなたのカードに合ったモデル、テキストエンコーダー、VAEを、効果のある高速化付きで読み込みます。初回実行時に推奨ファイルをダウンロードします。Krea 2 (TurboとRaw)、SDXL、Illustrious、Ponyなどに対応。それ以外のモデルはCustomで使えます。\n\n**LC Model Optimizer (pipe) ⚡**\n- LC Model Optimizerと同じで、LC_PIPE出力が付きます(model 2 にIdeogram 4の2つ目のモデルが入ります)。\n\n**LC Model Optimizer Video ⚡**\n- 動画版: MiniMax H3 と LTX 2.5 / 2.3 用のモデル、テキストエンコーダー、動画・音声VAE、latent upscaler。\n\n**LC Model Optimizer Video (pipe) ⚡**\n- LC Model Optimizer Videoと同じで、LC_PIPE出力が付きます(vae 2 に音声VAEが入ります)。\n\n**LC Dual Model Optimizer ⚡⚡**\n- 同じファミリーの2つのモデルを1つのノードで読み込みます。それぞれにテキストエンコーダーがあり、VAE、オーディオ VAE、latent アップスケーラーは共通です。MiniMax H3：model 1 = FL2VA、model 2 = Ref2VA。Wan 2.2：high noise と low noise で、ペアが合っているかをチェックします。各モデルの横のスイッチでオフにできます。\n\n**LC Model Optimizer (passthrough) ⚡**\n- 高速化だけを、自分のローダーのモデル（wildcard のモデル切り替えなど）に適用します。ファミリーを選ぶと、そのどの finetune にも同じ高速化がかかります。おすすめ、ダウンロード、ファイルチェックはありません。\n",
-              "src": "f68989ec",
+              "text": "あなたのカードに合ったモデル、テキストエンコーダー、VAEを読み込みます。💡 まず Optimization Report を実行してください(Settings > LC Settings ⚙️ > Optimization)。\n\n**LC Model Optimizer ⚡**\n- あなたのカードに合ったモデル、テキストエンコーダー、VAEを、効果のある高速化付きで読み込みます。初回実行時に推奨ファイルをダウンロードします。Krea 2 (TurboとRaw)、SDXL、Illustrious、Ponyなどに対応。それ以外のモデルはCustomで使えます。\n\n**LC Model Optimizer (pipe) ⚡**\n- LC Model Optimizerと同じで、LC_PIPE出力が付きます(model 2 にIdeogram 4の2つ目のモデルが入ります)。\n\n**LC Model Optimizer Video ⚡**\n- 動画版: MiniMax H3 と LTX 2.5 / 2.3 用のモデル、テキストエンコーダー、動画・音声VAE、latent upscaler。\n\n**LC Model Optimizer Video (pipe) ⚡**\n- LC Model Optimizer Videoと同じで、LC_PIPE出力が付きます(vae 2 に音声VAEが入ります)。\n\n**LC Dual Model Optimizer ⚡⚡**\n- 同じファミリーの2つのモデルを1つのノードで読み込みます。それぞれにテキストエンコーダーがあり、VAE、オーディオ VAE、latent アップスケーラーは共通です。MiniMax H3：model 1 = FL2VA、model 2 = Ref2VA。Wan 2.2：high noise と low noise で、ペアが合っているかをチェックします。各モデルの横のスイッチでオフにできます。\n\n**LC Model Optimizer (passthrough) ⚡**\n- 高速化だけを、自分のローダーのモデル（wildcard のモデル切り替えなど）に適用します。ファミリーを選ぶと、そのどの finetune にも同じ高速化がかかります。おすすめ、ダウンロード、ファイルチェックはありません。\n\n**(Down)load MOSSFET VAE**\n- MOSS Image 用の MOSSFET VAE。同じ画像がよりくっきりし、肌もきれいになります。**VAE Decode** につなぎます。\n- 初回実行時にダウンロードします（0.93 GB）。\n",
+              "src": "2df2cf59",
               "srcTitle": "⚡ Model Optimizer"
             },
             "ko": {
-              "text": "내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러옵니다. 💡 먼저 Optimization Report를 실행하세요 (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- 내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러오고 그 카드에서 통하는 속도 향상을 적용합니다. 추천 파일은 첫 실행 때 다운로드합니다. Krea 2(Turbo와 Raw), SDXL, Illustrious, Pony 등을 지원하며, 그 외 모델은 Custom으로 쓸 수 있습니다.\n\n**LC Model Optimizer (pipe) ⚡**\n- LC Model Optimizer와 같고, LC_PIPE 출력이 추가됩니다(model 2는 Ideogram 4의 두 번째 모델을 담습니다).\n\n**LC Model Optimizer Video ⚡**\n- 비디오 버전: MiniMax H3와 LTX 2.5 / 2.3용 모델, 텍스트 인코더, 비디오 및 오디오 VAE, latent 업스케일러.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- LC Model Optimizer Video와 같고, LC_PIPE 출력이 추가됩니다(vae 2는 오디오 VAE를 담습니다).\n\n**LC Dual Model Optimizer ⚡⚡**\n- 같은 계열의 모델 두 개를 한 노드에서 불러옵니다. 각각 텍스트 인코더가 있고, VAE, 오디오 VAE, latent 업스케일러는 공유합니다. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high noise와 low noise이며, 짝이 맞는지 검사합니다. 각 모델 옆의 스위치로 끌 수 있습니다.\n\n**LC Model Optimizer (passthrough) ⚡**\n- 가속만, 직접 사용하는 로더의 모델(wildcard 모델 전환기 등)에 적용합니다. 계열을 고르면 그 계열의 모든 finetune이 같은 가속을 받습니다. 추천, 다운로드, 파일 검사는 없습니다.\n",
-              "src": "f68989ec",
+              "text": "내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러옵니다. 💡 먼저 Optimization Report를 실행하세요 (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- 내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러오고 그 카드에서 통하는 속도 향상을 적용합니다. 추천 파일은 첫 실행 때 다운로드합니다. Krea 2(Turbo와 Raw), SDXL, Illustrious, Pony 등을 지원하며, 그 외 모델은 Custom으로 쓸 수 있습니다.\n\n**LC Model Optimizer (pipe) ⚡**\n- LC Model Optimizer와 같고, LC_PIPE 출력이 추가됩니다(model 2는 Ideogram 4의 두 번째 모델을 담습니다).\n\n**LC Model Optimizer Video ⚡**\n- 비디오 버전: MiniMax H3와 LTX 2.5 / 2.3용 모델, 텍스트 인코더, 비디오 및 오디오 VAE, latent 업스케일러.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- LC Model Optimizer Video와 같고, LC_PIPE 출력이 추가됩니다(vae 2는 오디오 VAE를 담습니다).\n\n**LC Dual Model Optimizer ⚡⚡**\n- 같은 계열의 모델 두 개를 한 노드에서 불러옵니다. 각각 텍스트 인코더가 있고, VAE, 오디오 VAE, latent 업스케일러는 공유합니다. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high noise와 low noise이며, 짝이 맞는지 검사합니다. 각 모델 옆의 스위치로 끌 수 있습니다.\n\n**LC Model Optimizer (passthrough) ⚡**\n- 가속만, 직접 사용하는 로더의 모델(wildcard 모델 전환기 등)에 적용합니다. 계열을 고르면 그 계열의 모든 finetune이 같은 가속을 받습니다. 추천, 다운로드, 파일 검사는 없습니다.\n\n**(Down)load MOSSFET VAE**\n- MOSS Image용 MOSSFET VAE: 같은 이미지가 더 선명해지고 피부도 좋아집니다. **VAE Decode**에 연결하세요.\n- 첫 실행 때 다운로드합니다(0.93 GB).\n",
+              "src": "2df2cf59",
               "srcTitle": "⚡ Model Optimizer"
             }
           },
@@ -59,11 +59,11 @@
       },
       "widgets_values": [
         "English ✏️",
-        "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n"
+        "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n\n**(Down)load MOSSFET VAE**\n- The MOSSFET VAE for MOSS Image: the same picture, crisper, with better skin. Wire it to **VAE Decode**.\n- Downloads on the first run (0.93 GB).\n"
       ],
       "widgets_values_named": {
         "language": "English ✏️",
-        "text": "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n"
+        "text": "Loads the model, text encoder and VAE that suit your card. 💡 Run the Optimization Report first (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Loads the model, text encoder and VAE that suit your card, with the speed-ups that work on it. Downloads recommended files on the first run. Covers Krea 2 (Turbo and Raw), SDXL, Illustrious, Pony and more, plus Custom for any other model.\n\n**LC Model Optimizer (pipe) ⚡**\n- The same as LC Model Optimizer, plus an LC_PIPE out (model 2 carries Ideogram 4's second model).\n\n**LC Model Optimizer Video ⚡**\n- The video version: model, text encoder, video and audio VAE and latent upscaler for MiniMax H3 and LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- The same as LC Model Optimizer Video, plus an LC_PIPE out (vae 2 carries the audio VAE).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Two models of one family in one node, each with its own text encoder, plus the shared VAE, audio VAE and latent upscaler. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high and low noise, with a check that they are a matching pair. The switch next to each model turns it off.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Only the speed-ups, for a model from your own loader (a wildcard model switcher, etc.). Pick its family and every finetune of it gets the same speed-ups. No picks, downloads or file checks.\n\n**(Down)load MOSSFET VAE**\n- The MOSSFET VAE for MOSS Image: the same picture, crisper, with better skin. Wire it to **VAE Decode**.\n- Downloads on the first run (0.93 GB).\n"
       },
       "color": "#2E3A46",
       "bgcolor": "#2E3A46"
@@ -2551,7 +2551,7 @@
       "type": "LCNote",
       "pos": [
         -120,
-        970
+        1110
       ],
       "size": [
         390,
@@ -2795,6 +2795,38 @@
       },
       "color": "#2E4A3B",
       "bgcolor": "#2E4A3B"
+    },
+    {
+      "id": 41,
+      "type": "LCMossfetVAELoader",
+      "pos": [
+        1040,
+        1330
+      ],
+      "size": [
+        330,
+        60
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_LC123_nodes",
+        "Node name for S&R": "LCMossfetVAELoader"
+      },
+      "widgets_values": [
+        "mossfet.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
     }
   ],
   "links": [],

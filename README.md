@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.17 · **163 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
+- **Version:** 1.58.19 · **164 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -365,6 +365,12 @@ A multi-row LoRA loader modeled on rgthree's Power Lora Loader, rebuilt to fix t
 
 **LC LoRA Loader (single) 🎚️**
 - One LC LoRA Loader row (on / off, folder picker, strength, ℹ Info, wrong-model ⚠️) for a turbo or style LoRA on its own spot. Model only, no add or remove.
+
+**(Down)load MOSSFET VAE**
+- The MOSSFET VAE for MOSS Image: the same picture, crisper, with better skin.
+- Use this instead of **Load VAE**, which skips 38 of its decoder blocks.
+- Missing file: downloads on the first run (0.93 GB).
+- 💡 In the **LC Model Optimizer**, pick `mossfet.safetensors` as the VAE. It loads in full there too.
 
 **LC LoRA Loader Stack 🎚️ / LC Apply LoRA Stack 🎚️**
 - The loader split in two (like Comfyroll's CR LoRA Stack): build the rows once, apply them to more than one model/clip pair.
@@ -905,7 +911,7 @@ Workflow > Open, or just drag it onto the canvas.
 
 MIT. See `LICENSE`.
 
-Methods, with thanks to the people who came up with them: the Oklab color space and its gamut clipping by Björn Ottosson (public domain); color distribution transfer and the linear Monge-Kantorovich color mapping by François Pitié, Anil Kokaram and Rozenn Dahyot (2007); the guided filter by Kaiming He, Jian Sun and Xiaoou Tang (ECCV 2010). Also Fritsch & Carlson's monotone cubic curves (1980) and Google's Monk Skin Tone Scale (Ellis Monk, CC BY 4.0) for the skin hue range. The code is LC123's own (`lc_color_science.py`, `lc_guided.py`, `lc_apply_lut.py`). Borrowed code (MIT): band-pass detail transfer and skin texture synthesis adapted from ComfyUI-SkinDetailer; Photo Style local tone mapping re-written after ComfyUI-CameraForensicRealism; LC LoRA Loader's strength control ported from [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) by rgthree. Borrowed code (Apache-2.0): LC Image Label ported from [ComfyUI_RaykoStudio](https://github.com/Raykosan/ComfyUI_RaykoStudio) by Raykosan.
+Methods, with thanks to the people who came up with them: the Oklab color space and its gamut clipping by Björn Ottosson (public domain); color distribution transfer and the linear Monge-Kantorovich color mapping by François Pitié, Anil Kokaram and Rozenn Dahyot (2007); the guided filter by Kaiming He, Jian Sun and Xiaoou Tang (ECCV 2010). Also Fritsch & Carlson's monotone cubic curves (1980) and Google's Monk Skin Tone Scale (Ellis Monk, CC BY 4.0) for the skin hue range. The code is LC123's own (`lc_color_science.py`, `lc_guided.py`, `lc_apply_lut.py`). Borrowed code (MIT): band-pass detail transfer and skin texture synthesis adapted from ComfyUI-SkinDetailer; Photo Style local tone mapping re-written after ComfyUI-CameraForensicRealism; LC LoRA Loader's strength control ported from [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) by rgthree. Borrowed code (Apache-2.0): LC Image Label ported from [ComfyUI_RaykoStudio](https://github.com/Raykosan/ComfyUI_RaykoStudio) by Raykosan; the MOSSFET VAE loader adapted from [MOSSFET](https://huggingface.co/wertz6969/MOSSFET) by wertz6969.
 
 This represents hundreds of hours of work. If you enjoy it, please 👍 like, 💬 comment, and feel free to ⚡ tip 😉
 

@@ -217,6 +217,7 @@ class _LCOptimizerBase:
                 model_2, _ = E.apply_speedups(model_2, pl["speedups"])
                 loaded.append(("model_2", "Ideogram 4 unconditional"))
         text = E.summary_text(pl, applied, loaded)
+        E.tell_skipped(pl["speedups"])
         pl["applied"] = applied
         ui = {"lc_optimizer": [json.dumps(pl, default=str)], "lc_optimizer_swap": [json.dumps(swap)]}
         return {"ui": ui, "result": self._outputs(model, clip, vae, model_2, extra, text)}
@@ -353,6 +354,7 @@ class LCModelOptimizerPassthrough:
         if not E.report():
             pl["hints"].append(("💡⚠️", "No report yet: run the System & Model Optimization Report so the speed-ups suit this machine."))
         text = E.summary_text(pl, applied, [("model", "from the input")])
+        E.tell_skipped(rows)
         return (model, text)
 
 

@@ -1257,6 +1257,11 @@ def load_clip(folder, name, clip_type, ckpt_name=None):
 def load_vae(folder, name, audio=False):
     if audio and folder == "checkpoints":
         return _call("LTXVAudioVAELoader", ckpt_name=name)[0]
+    from . import lc_mossfet
+
+    path = full_path(folder, name)
+    if path and lc_mossfet.is_mossfet(path):  # ComfyUI's own loader skips most of this decoder
+        return lc_mossfet.load_mossfet(path)
     return _call("VAELoader", vae_name=name)[0]
 
 
@@ -1548,7 +1553,7 @@ def plan_speedups(profile_id, goal, manual=None):
                      "why": "ComfyUI uses it by itself for those model files (not an attention setting)" if cuda
                      else "GPU backend not available: slower path"})
     elif sysp:
-        rows.append({"key": "kitchen", "label": "Comfy Kitchen", "state": "na", "value": None, "why": "not installed: see Recommended to install in the report"})
+        rows.append({"key": "kitchen", "label": "Comfy Kitchen", "state": "na", "wanted": False, "value": None, "why": "not installed: see Recommended to install in the report"})
 
     want = (manual.get("fp16_accumulation") or "auto")
     fp16_ok = (t.get("matmul_fp16") or {}).get("ok")
@@ -1565,7 +1570,7 @@ def plan_speedups(profile_id, goal, manual=None):
     if profile_id in VEDA_PROFILES:
         want = (manual.get("veda") or "auto")
         if not _veda_installed():
-            rows.append({"key": "veda", "label": "Veda (sparse attention, low res)", "state": "na", "value": None,
+            rows.append({"key": "veda", "label": "Veda (sparse attention, low res)", "state": "na", "wanted": want == "on", "value": None,
                          "why": f"not installed: Veda-on-ComfyUI + {VEDA_PREDICTOR} in models/veda"})
         else:
             # Auto keeps Sage: on the 2026-10-22 bank Veda was 8% slower than Sage at 960x544 and drifted the framing
@@ -1597,6 +1602,7 @@ def plan_speedups(profile_id, goal, manual=None):
         want = (manual.get("spectrum") or "auto")
         if not _spectrum_installed():
             rows.append({"key": "spectrum", "label": "Spectrum (step forecast)", "state": "na", "value": None,
+                         "wanted": want == "on" or (want == "auto" and goal != "Quality" and profile_id in SPECTRUM_AUTO),
                          "why": "not installed: ComfyUI-Spectrum-MiniMax-H3 by xmarre (Manager or GitHub)"})
         else:
             auto_ok = profile_id in SPECTRUM_AUTO
@@ -1860,11 +1866,36 @@ def plan(profile_id, goal, picks, manual=None):
     return out
 
 
+def skipped(rows):
+    """Speed-ups this run should have had and doesn't: ["Spark (sparse attention): why"]. One that is off by choice, or
+    that Auto leaves off, is not listed."""
+    return [f"{r['label']}: {r['why']}" for r in rows or [] if r["state"] == "na" and r.get("wanted", True)]
+
+
+_told = set()
+
+
+def tell_skipped(rows, who="LC Model Optimizer"):
+    """Console line every run, browser toast once per reason and session. Never stops the run."""
+    for line in skipped(rows):
+        print(f"[{who}] Running without {line}")
+        if line in _told:
+            continue
+        _told.add(line)
+        try:
+            from server import PromptServer
+
+            PromptServer.instance.send_sync("lc.notice", {"detail": f"{who}: running without {line}"})
+        except Exception:
+            pass  # no browser connected: the console line and the node's text still say it
+
+
 def summary_text(pl, applied, loaded):
     lines = [f"LC Optimizer: {pl['base']}"]
     for role, name in loaded:
         lines.append(f"{role}: {name}")
     lines.append("speed-ups: " + (", ".join(applied) if applied else "none"))
+    lines += [f"⚠️ running without {s}" for s in skipped(pl.get("speedups"))]
     if pl.get("estimate") == UNSUPPORTED:
         lines.append(f"estimate: {UNSUPPORTED}")
     elif pl.get("estimate"):

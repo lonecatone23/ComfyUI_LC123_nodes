@@ -146,6 +146,9 @@
       },
       "2": {
         "tooltip": "例：1344 x 768 · 1.03 MP · Krea 2"
+      },
+      "3": {
+        "tooltip": "合わせたサイズ（メガピクセル、width x height / 1,000,000）。例: 1.03。"
       }
     }
   },
@@ -2211,6 +2214,9 @@
       },
       "mask": {
         "tooltip": "白 = ロックを適用。黒 = 画像をそのまま保持(新しい頭部や編集した領域に使います)。"
+      },
+      "lock": {
+        "tooltip": "light only は画像自身の色を残し、光だけを固定します。白黒写真に色を付けた後に使います（LC Damage Mask の cleaned スキャンを参照としてつなぐ）。このモードでは skin_protect は使われません。"
       }
     }
   },
@@ -2503,6 +2509,9 @@
       },
       "skin_match": {
         "tooltip": "高いほど多くの肌を検出します (肌色の布も増えます)。"
+      },
+      "skin_slider": {
+        "tooltip": "-1 = 軽いレタッチ: 毛穴を落ち着かせ、肌の質感は残します。+1 = 本物の毛穴を引き出します。そばかす、ほくろ、無精ひげ、タトゥーは残り、肌の色は変わりません。どのプリセットにも重ねられます。0 = オフ。そばかすのある顔は 0.5 まで。"
       }
     }
   },
@@ -2562,6 +2571,33 @@
       },
       "grain": {
         "tooltip": "0 = オフ。スマホカメラのノイズ (LC Film Grain の sensor response と同じ): シャドウで最も強く、主に明るさのノイズで、色のざらつきが少し混じります。"
+      },
+      "black_lift": {
+        "tooltip": "0 = オフ。黒を少し持ち上げます。スマホは黒をつぶさないので、最も暗い部分が柔らかいマットなグレーに見えます。スマホなら約 0.13、1 で 2012 年のフィルターのような色あせたマットブラック。"
+      },
+      "natural": {
+        "tooltip": "0 = オフ。まず AI っぽさを取ります（LC Natural Look の処理）。派手な色を抑え、オレンジ寄りの肌を落ち着かせ、てかりを弱め、細かい質感を上げます。ほとんどの画像で 0.3 ～ 0.5。"
+      },
+      "auto_wb": {
+        "tooltip": "0 = オフ。スマホの自動ホワイトバランス。スタイル自体の暖かさの前に、画像の色かぶりを見つけて中和します。1 = 完全補正。夕日やネオンの光は弱まるだけで、消えません。"
+      },
+      "phone_sharpen": {
+        "tooltip": "0 = オフ。スマホ特有のシャープ処理。くっきりした輪郭に、スマホが残すかすかな明るい縁取りが付き、肌には軽くかかります。Texture は縁取りのない細部、こちらはスマホらしさです。"
+      },
+      "noise_smear": {
+        "tooltip": "0 = オフ。暗い部分でのスマホのノイズ除去。影の細かい質感を消す、水彩のような軽いにじみです。暗いほど強くなります。"
+      },
+      "compression": {
+        "tooltip": "0 = オフ。最後に JPEG として保存します。0.3 は一般的なスマホのファイル、1 は SNS で何度も共有された画像（ブロックノイズ、にごった色）。"
+      },
+      "lens": {
+        "tooltip": "0 = オフ。スマホの広角レンズ。四隅が少し柔らかく、端にわずかな色にじみが出ます。スマホがほとんど補正するので控えめです。"
+      },
+      "resolution": {
+        "tooltip": "0 = オフ。古いカメラの小さなセンサー。画像をそのサイズで作り、柔らかく元に拡大します。0.35 は 2000 年代のデジカメ、1 は 2005 年のウェブカメラ（約 0.3 MP）。compression がオンだと JPEG ブロックも大きくなります。"
+      },
+      "clip": {
+        "tooltip": "0 = オフ。古いセンサーのような白飛び。明るい部分を持ち上げ、なだらかにせず白で切ります。highlights を低くして使います。"
       }
     }
   },
@@ -3909,6 +3945,14 @@
       "scene": {
         "tooltip": "メインプロンプトの conditioning:ボックスの周りのシーン。未接続ならサンプラー自身のプロンプトを使います。"
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "ボックスを組み込んだモデル（サンプラーへ）。ボックスがなければそのまま通ります。"
+      },
+      "1": {
+        "tooltip": "ボックスから作られたカラーマスク。確認用です。"
+      }
     }
   },
   "LCPromptList": {
@@ -3931,6 +3975,17 @@
       },
       "skip_blank_lines": {
         "tooltip": "オン：空行と // の行を除きます。オフ：すべての行がプロンプトになります（CR Prompt List と同じ）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "prepend と append のテキストを付けた各行。1 行につき 1 回生成します。"
+      },
+      "1": {
+        "tooltip": "同じ行から prepend と append のテキストを除いたもの。"
+      },
+      "2": {
+        "tooltip": "出力されるプロンプトの数。"
       }
     }
   },
@@ -4103,5 +4158,76 @@
         "tooltip": "RTX 30 / 40 / 50 シリーズの MiniMax H3 用: Spark スパースアテンション (ComfyUI 0.48 以降に内蔵。インストール不要)。auto = speed: テストでは Sage の上でサンプリングが約1.3倍速く、顔も音声も同じ。fidelity = 最初のステップ (8ステップ中2) はフルアテンション、少し遅い。off = 使用しない (speed_ups が Auto でも有効)。短い低解像度のクリップは Spark 自身のルールでフルアテンションのまま。"
       }
     }
+  },
+  "LCMossfetVAELoader": {
+    "display_name": "(Down)load MOSSFET VAE",
+    "description": "MOSS Image 用の MOSSFET VAE を、デコーダーを省かずすべて読み込みます。同じ画像がよりくっきりし、肌もよくなります。ComfyUI 標準の Load VAE は 38 ブロックを飛ばします。\nファイルがない場合は初回にダウンロードします(0.93 GB)。",
+    "inputs": {
+      "vae_name": {
+        "tooltip": "mossfet.safetensors はテスト済みのバージョン(v1)です。models/vae とそのサブフォルダーを探します。"
+      }
+    }
+  },
+  "LCWeightedPrompt": {
+    "display_name": "LC Weighted Prompt ⚖️",
+    "description": "単語ごとに重みを付けられるテキストエンコーダー。単語をクリックしてスライダーを動かします。緑 = 強く、赤 = 弱く、0 未満 = 取り除く。Krea 2 と MOSS Image（モデル内部）、Anima と CLIP 系モデル（SDXL、Illustrious、Pony）で使えます。",
+    "inputs": {
+      "clip": {
+        "tooltip": "テキストエンコーダー（Krea 2、MOSS Image、Anima、SDXL、Illustrious、Pony など）。"
+      },
+      "text": {
+        "tooltip": "プロンプト。単語が下に表示され、重みを付けられます。"
+      },
+      "strength": {
+        "tooltip": "すべての重みの効き具合。重みを付けた単語で画像が崩れ始めたら下げます。"
+      },
+      "weights": {
+        "tooltip": "単語の重み（ノード上で設定）。"
+      },
+      "model": {
+        "tooltip": "Krea 2 と MOSS Image では model が必要です。重みがモデル内部で働くためです。他のモデルでは不要です。"
+      },
+      "edit_conditioning": {
+        "tooltip": "つながなくても大丈夫です。重みはどの Krea 2 エンコードでも単語を見つけます（代わりにこのノードの prompt を編集用エンコーダーにつなぎます）。つなぐと、その conditioning がこのノードの出力になります。"
+      },
+      "block": {
+        "tooltip": "prompt ソケットをつないだときの動作。on change: 受け取るプロンプトが変わるとボックスに入り、それまで編集内容を保ちます。always: ボックスを保持し、新しいプロンプトが来るとここで実行を止めます。編集して Run を押すと同じ seed で続きます。never: 常に受け取ったプロンプトを使います（✎ で on change に切り替わり、編集が保たれます）。"
+      },
+      "last_in": {
+        "tooltip": "前回の実行で受け取ったプロンプト（ノードが設定）。"
+      },
+      "prompt": {
+        "tooltip": "任意: 別のノードからのプロンプト。ボックスに入り、編集や重み付けができます（block を参照）。"
+      },
+      "extra": {
+        "tooltip": "自分の言葉（ノードの ✍🏼）。毎回プロンプトの先頭に入り、受け取ったプロンプトで上書きされません。"
+      },
+      "weights_in": {
+        "tooltip": "別の LC Weighted Prompt の重み（weights 出力）をここでも使います。LC Vision Smart Prompt Batch の前で元のプロンプトに重みを付ければ、書き出されるすべてのプロンプトに反映されます。同じフレーズではこのノードの重みが優先されます。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "モデル。Krea 2 と MOSS Image では単語の重みが組み込まれています（サンプラーへ）。"
+      },
+      "1": {
+        "tooltip": "エンコード済みのプロンプトです。"
+      },
+      "2": {
+        "tooltip": "使われたプロンプト（編集したもの、または受け取ったもの）。重みなし。編集用エンコーダーやメタデータへ。"
+      },
+      "3": {
+        "tooltip": "(word:weight) を書き込んだプロンプト。メタデータや別のエンコーダー用。"
+      },
+      "4": {
+        "tooltip": "重み。プロンプトを書き換えるノード（LC Vision Smart Prompt Batch）を越えて渡すためのものです。その後の LC Weighted Prompt の weights_in につなぎます。"
+      }
+    }
+  },
+  "AnimaRegionalCanvasInline": {
+    "display_name": "LC Anima Regional Inline Canvas"
+  },
+  "Krea2RegionalCanvasInline": {
+    "display_name": "LC Krea2 Regional Inline Canvas"
   }
 }

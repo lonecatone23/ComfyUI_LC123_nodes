@@ -146,6 +146,9 @@
       },
       "2": {
         "tooltip": "예: 1344 x 768 · 1.03 MP · Krea 2"
+      },
+      "3": {
+        "tooltip": "맞춘 크기의 메가픽셀 값(width x height / 1,000,000), 예: 1.03."
       }
     }
   },
@@ -2211,6 +2214,9 @@
       },
       "mask": {
         "tooltip": "흰색 = lock 적용. 검은색 = 이미지 그대로 유지(새 머리나 편집된 영역에 사용)."
+      },
+      "lock": {
+        "tooltip": "light only는 이미지 자체의 색은 그대로 두고 빛만 고정합니다. 흑백 사진에 색을 입힌 뒤에 사용하세요(LC Damage Mask의 cleaned 스캔을 참조로 연결). 이 모드에서는 skin_protect를 건너뜁니다."
       }
     }
   },
@@ -2503,6 +2509,9 @@
       },
       "skin_match": {
         "tooltip": "높을수록 피부를 더 많이 찾습니다(피부색 옷도 더 많이)."
+      },
+      "skin_slider": {
+        "tooltip": "-1 = 가벼운 보정: 모공을 가라앉히고 피부 질감은 유지합니다. +1 = 실제 모공을 살립니다. 주근깨, 점, 수염 자국, 문신은 남고 피부 톤은 변하지 않습니다. 어떤 프리셋 위에도 쓸 수 있습니다. 0 = 끔. 주근깨가 있는 얼굴은 최대 0.5."
       }
     }
   },
@@ -2562,6 +2571,33 @@
       },
       "grain": {
         "tooltip": "0 = off. 휴대폰 카메라 노이즈(LC Film Grain의 sensor response와 동일): 그림자에서 가장 강하고, 대부분 밝기이며 색 얼룩이 약간 있습니다."
+      },
+      "black_lift": {
+        "tooltip": "0 = 끔. 블랙 포인트를 조금 올립니다. 휴대폰은 검정을 뭉개지 않아 가장 어두운 톤이 부드러운 무광 회색으로 보입니다. 휴대폰은 약 0.13, 최대 1은 2012년 필터의 빛바랜 무광 블랙."
+      },
+      "natural": {
+        "tooltip": "0 = 끔. 먼저 AI 느낌을 없앱니다(LC Natural Look의 처리): 튀는 색을 낮추고, 주황빛 피부를 가라앉히고, 번들거리는 광택을 줄이고, 미세한 질감을 살립니다. 대부분의 렌더에 0.3~0.5."
+      },
+      "auto_wb": {
+        "tooltip": "0 = 끔. 휴대폰 자동 화이트 밸런스: 스타일 자체의 따뜻함이 들어가기 전에 사진의 색 치우침을 찾아 중화합니다. 1 = 완전 보정. 노을이나 네온 빛은 약해질 뿐 사라지지 않습니다."
+      },
+      "phone_sharpen": {
+        "tooltip": "0 = 끔. 휴대폰 특유의 샤프닝: 또렷한 가장자리에 휴대폰이 남기는 옅은 밝은 테두리가 생기고, 피부에는 약하게 적용됩니다. Texture는 테두리 없는 미세 디테일이고, 이쪽은 휴대폰 티를 냅니다."
+      },
+      "noise_smear": {
+        "tooltip": "0 = 끔. 어두운 영역의 휴대폰 노이즈 제거: 그림자 속 미세한 질감을 지우는 옅은 수채화 같은 뭉개짐입니다. 어두울수록 강해집니다."
+      },
+      "compression": {
+        "tooltip": "0 = 끔. 마지막에 JPEG로 저장합니다. 0.3은 일반적인 휴대폰 파일, 1은 소셜 미디어에서 다시 공유된 사진(블록 노이즈, 뭉개진 색)."
+      },
+      "lens": {
+        "tooltip": "0 = 끔. 휴대폰 광각 렌즈: 모서리가 조금 부드럽고 가장자리로 갈수록 색 번짐이 살짝 생깁니다. 휴대폰이 대부분 보정하므로 약하게 유지됩니다."
+      },
+      "resolution": {
+        "tooltip": "0 = 끔. 오래된 카메라의 작은 센서: 그 크기로 사진을 만들고 부드럽게 다시 확대합니다. 0.35는 2000년대 디카, 1은 2005년 웹캠(약 0.3 MP). compression이 켜져 있으면 JPEG 블록도 함께 커집니다."
+      },
+      "clip": {
+        "tooltip": "0 = 끔. 옛 센서처럼 날아간 하이라이트: 밝은 영역을 끌어올려 부드러운 전환 없이 흰색에서 잘라냅니다. highlights를 낮게 두고 사용하세요."
       }
     }
   },
@@ -3909,6 +3945,14 @@
       "scene": {
         "tooltip": "메인 프롬프트의 conditioning: 박스 주변의 장면. 연결하지 않으면 샘플러 자체의 프롬프트를 씁니다."
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "박스가 내장된 모델(샘플러에 연결). 그린 박스가 없으면 그대로 통과합니다."
+      },
+      "1": {
+        "tooltip": "박스로 만든 색상 마스크. 확인용입니다."
+      }
     }
   },
   "LCPromptList": {
@@ -3931,6 +3975,17 @@
       },
       "skip_blank_lines": {
         "tooltip": "켜짐: 빈 줄과 // 줄을 뺍니다. 꺼짐: 모든 줄이 프롬프트가 됩니다(CR Prompt List와 같음)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "prepend와 append 텍스트를 붙인 모든 줄: 줄마다 한 번씩 생성합니다."
+      },
+      "1": {
+        "tooltip": "같은 줄에서 prepend와 append 텍스트를 뺀 것."
+      },
+      "2": {
+        "tooltip": "내보내는 프롬프트 수."
       }
     }
   },
@@ -4103,5 +4158,76 @@
         "tooltip": "RTX 30 / 40 / 50 시리즈의 MiniMax H3 전용: Spark sparse attention입니다(ComfyUI 0.48 이상에 내장, 설치 불필요). auto = speed: 테스트에서 Sage 위에서 샘플링이 약 1.3배 빠르고 얼굴과 음성은 같음. fidelity = 처음 스텝(8스텝 중 2)은 full attention, 조금 느림. off = 사용 안 함(speed_ups가 Auto여도 작동). 짧은 저해상도 클립은 Spark 자체 규칙으로 full attention을 유지."
       }
     }
+  },
+  "LCMossfetVAELoader": {
+    "display_name": "(Down)load MOSSFET VAE",
+    "description": "MOSS Image용 MOSSFET VAE를 디코더 전체로 불러옵니다. 같은 이미지가 더 선명해지고 피부도 좋아집니다. ComfyUI 기본 Load VAE는 38개 블록을 건너뜁니다.\n파일이 없으면 첫 실행 때 다운로드합니다(0.93 GB).",
+    "inputs": {
+      "vae_name": {
+        "tooltip": "mossfet.safetensors가 테스트한 버전(v1)입니다. models/vae와 하위 폴더에서 찾습니다."
+      }
+    }
+  },
+  "LCWeightedPrompt": {
+    "display_name": "LC Weighted Prompt ⚖️",
+    "description": "단어마다 가중치를 주는 텍스트 인코더: 단어를 클릭하고 슬라이더를 움직이세요. 초록 = 강하게, 빨강 = 약하게, 0 미만 = 제거. Krea 2와 MOSS Image(모델 내부), Anima와 CLIP 모델(SDXL, Illustrious, Pony)에서 작동합니다.",
+    "inputs": {
+      "clip": {
+        "tooltip": "텍스트 인코더(Krea 2, MOSS Image, Anima, SDXL, Illustrious, Pony 등)."
+      },
+      "text": {
+        "tooltip": "프롬프트. 단어들이 아래에 표시되어 바로 가중치를 줄 수 있습니다."
+      },
+      "strength": {
+        "tooltip": "모든 가중치가 작용하는 세기. 가중치를 준 단어가 그림을 망가뜨리기 시작하면 낮추세요."
+      },
+      "weights": {
+        "tooltip": "단어 가중치(노드에서 설정)."
+      },
+      "model": {
+        "tooltip": "Krea 2와 MOSS Image는 model이 필요합니다. 가중치가 모델 내부에서 작동하기 때문입니다. 다른 모델은 필요 없습니다."
+      },
+      "edit_conditioning": {
+        "tooltip": "필요하지 않습니다. 가중치는 어떤 Krea 2 인코딩에서도 단어를 찾습니다(대신 이 노드의 prompt를 편집 인코더에 연결하세요). 연결하면 그 conditioning이 이 노드의 출력으로 나옵니다."
+      },
+      "block": {
+        "tooltip": "prompt 소켓을 연결했을 때의 동작. on change: 들어오는 프롬프트가 바뀌면 상자에 반영되고, 그때까지 편집한 내용이 유지됩니다. always: 상자를 유지하고, 새 프롬프트가 들어오면 여기서 실행을 멈춥니다. 편집한 뒤 Run을 누르면 같은 seed로 이어집니다. never: 항상 들어오는 프롬프트를 씁니다(✎를 누르면 on change로 바뀌어 편집이 유지됩니다)."
+      },
+      "last_in": {
+        "tooltip": "지난 실행에서 들어온 프롬프트(노드가 설정)."
+      },
+      "prompt": {
+        "tooltip": "선택: 다른 노드의 프롬프트. 상자에 들어가며 거기서 편집하고 가중치를 줄 수 있습니다(block 참고)."
+      },
+      "extra": {
+        "tooltip": "직접 쓴 말(노드의 ✍🏼): 실행할 때마다 프롬프트 앞에 들어가고, 들어오는 프롬프트가 덮어쓰지 않습니다."
+      },
+      "weights_in": {
+        "tooltip": "다른 LC Weighted Prompt의 가중치(weights 출력)를 여기에도 적용합니다. LC Vision Smart Prompt Batch 앞에서 기본 프롬프트에 가중치를 주면, 작성되는 모든 프롬프트에 반영됩니다. 같은 구문은 이 노드의 가중치가 우선합니다."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "모델. Krea 2와 MOSS Image는 단어 가중치가 내장되어 있습니다(샘플러에 연결)."
+      },
+      "1": {
+        "tooltip": "인코딩된 프롬프트."
+      },
+      "2": {
+        "tooltip": "사용된 프롬프트(편집한 것 또는 연결된 것), 가중치 없음: 편집 인코더나 메타데이터에 연결하세요."
+      },
+      "3": {
+        "tooltip": "(word:weight)가 적힌 프롬프트. 메타데이터나 다른 인코더용."
+      },
+      "4": {
+        "tooltip": "가중치. 프롬프트를 다시 쓰는 노드(LC Vision Smart Prompt Batch)를 건너 전달할 때 씁니다. 그 뒤 LC Weighted Prompt의 weights_in에 연결하세요."
+      }
+    }
+  },
+  "AnimaRegionalCanvasInline": {
+    "display_name": "LC Anima Regional Inline Canvas"
+  },
+  "Krea2RegionalCanvasInline": {
+    "display_name": "LC Krea2 Regional Inline Canvas"
   }
 }

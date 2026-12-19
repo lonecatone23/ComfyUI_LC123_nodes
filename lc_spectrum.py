@@ -23,6 +23,12 @@ MIN_STEPS = 8
 WARMUP_SHARE, DEGREE, WINDOW, RIDGE = 0.2, 2, 4, 0.1
 
 
+def _who(topts):
+    """Whose call this is: positive or negative, and which prompt. Regional and combined prompts run one call each with
+    the same cond_or_uncond, so without ComfyUI's own id per prompt their histories would blend into one forecast."""
+    return tuple(topts.get("cond_or_uncond", ())), tuple(topts.get("uuids", ()))
+
+
 def _cheb(tau, degree):
     feats = [torch.ones_like(tau), tau]
     for _ in range(2, degree + 1):
@@ -104,7 +110,7 @@ def apply(model, interval=2):
             step, n, real = p
             tau = 2.0 * step / n - 1.0
             B, _, H, W = x.shape
-            hist = run.hist.setdefault((B, H, W, tuple(transformer_options.get("cond_or_uncond", ()))), [])
+            hist = run.hist.setdefault((B, H, W, _who(transformer_options)), [])
             if real or len(hist) < DEGREE + 1:
                 captured.clear()
                 out = executor(x, timestep, context, transformer_options, **kwargs)
@@ -131,7 +137,7 @@ def apply(model, interval=2):
             step, n, real = p
             tau = 2.0 * step / n - 1.0
             B, C, H, W = x.shape
-            hist = run.hist.setdefault((B, H, W, tuple(transformer_options.get("cond_or_uncond", ()))), [])
+            hist = run.hist.setdefault((B, H, W, _who(transformer_options)), [])
             dm = executor.class_obj
             if real or len(hist) < DEGREE + 1:
                 cap = {}
@@ -166,7 +172,7 @@ def apply(model, interval=2):
             B, _, H, W = x4.shape
             hp, wp = math.ceil(H / dm.patch), math.ceil(W / dm.patch)
             ntok = hp * wp
-            hist = run.hist.setdefault((B, H, W, tuple(topts.get("cond_or_uncond", ()))), [])
+            hist = run.hist.setdefault((B, H, W, _who(topts)), [])
             if real or len(hist) < DEGREE + 1:
                 cap = {}
                 hook = dm.last.register_forward_pre_hook(lambda mod, inp: cap.__setitem__("c", inp[0]))

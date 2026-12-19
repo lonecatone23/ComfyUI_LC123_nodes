@@ -457,7 +457,7 @@ class LCOptimizerDual:
         if kw.get("spark") not in (None, "auto"):
             manual = {**(manual or {}), "spark": kw["spark"]}
         swap, loaded = {}, []
-        models, clips, applied_all, slot_ckpt = [None, None], [None, None], [], [None, None]
+        models, clips, applied_all, slot_ckpt, missed = [None, None], [None, None], [], [None, None], []
         clip_cache = {}
         ckpt_vae = None
         a = _anchor(on)
@@ -520,7 +520,10 @@ class LCOptimizerDual:
             elif clip is not None:
                 loaded.append((f"clip {slot + 1}", "from the checkpoint"))
             # the same speed-ups as LC Model Optimizer, each model with its own family's plan
-            model, applied = E.apply_speedups(model, E.plan_speedups(pid, goal, manual))
+            rows = E.plan_speedups(pid, goal, manual)
+            model, applied = E.apply_speedups(model, rows)
+            missed += [s for s in E.skipped(rows) if s not in missed]
+            E.tell_skipped(rows, "LC Dual Model Optimizer")
             applied_all.append((slot, applied))
             models[slot], clips[slot] = model, clip
 
@@ -572,7 +575,7 @@ class LCOptimizerDual:
         dp = dual_plan(base_model, goal, picks, on, manual, check=True, allow_hash=True, allow_net=True)
         dp["applied"] = sorted({x for _, ap in applied_all for x in ap})
         dp["applied_slots"] = {str(s): ap for s, ap in applied_all}
-        text = self._info(base_model, dp, applied_all, loaded)
+        text = self._info(base_model, dp, applied_all, loaded, missed)
         if dp.get("pair"):
             self._tell(unique_id, dp["pair"]["text"], {"ok": "ok", "warn": "warn"}.get(dp["pair"]["level"], "info"))
             print(f"[LC Dual Optimizer] {dp['pair']['text']}")
@@ -580,7 +583,7 @@ class LCOptimizerDual:
         return {"ui": ui, "result": (models[0], models[1], clips[0], clips[1], vae, audio, upscaler, text)}
 
     @staticmethod
-    def _info(base, dp, applied_all, loaded):
+    def _info(base, dp, applied_all, loaded, missed=()):
         lines = [f"LC Dual Model Optimizer: {base}"]
         lines += [f"{role}: {name}" for role, name in loaded]
         sets = {tuple(ap) for _, ap in applied_all}
@@ -589,6 +592,7 @@ class LCOptimizerDual:
         else:
             for slot, ap in applied_all:
                 lines.append(f"speed-ups {slot + 1}: " + (", ".join(ap) or "none"))
+        lines += [f"⚠️ running without {s}" for s in missed]
         if dp.get("pair"):
             lines.append(dp["pair"]["text"])
         for icon, t in dp.get("hints", []):

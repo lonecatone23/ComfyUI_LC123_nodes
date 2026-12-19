@@ -146,6 +146,9 @@
       },
       "2": {
         "tooltip": "例如 1344 x 768 · 1.03 MP · Krea 2"
+      },
+      "3": {
+        "tooltip": "对齐后的尺寸，单位百万像素（width x height / 1,000,000），例如 1.03。"
       }
     }
   },
@@ -2211,6 +2214,9 @@
       },
       "mask": {
         "tooltip": "白色 = 应用锁定。黑色 = 保持图像原样（用于新头部/被编辑的区域）。"
+      },
+      "lock": {
+        "tooltip": "light only 保留图像自己的颜色，只锁定光线。给黑白照片上色后使用（把 LC Damage Mask 的 cleaned 扫描图接为参考）。此模式下跳过 skin_protect。"
       }
     }
   },
@@ -2503,6 +2509,9 @@
       },
       "skin_match": {
         "tooltip": "越高找到的皮肤越多(也包括肤色的布料)。"
+      },
+      "skin_slider": {
+        "tooltip": "-1 = 轻度修饰：毛孔柔和，皮肤保留纹理。+1 = 突出真实毛孔。雀斑、痣、胡茬和纹身都保留，肤色不变。可叠加在任何预设上。0 = 关闭。有雀斑的脸：最多 0.5。"
       }
     }
   },
@@ -2562,6 +2571,33 @@
       },
       "grain": {
         "tooltip": "0 = 关闭。手机相机噪点（与 LC Film Grain 的传感器响应相同）：暗部最强，主要是亮度噪点，带一点彩色斑点。"
+      },
+      "black_lift": {
+        "tooltip": "0 = 关闭。略微抬高黑位：手机从不压死黑色，最暗的色调呈柔和的哑光灰。手机约 0.13；最高 1 为 2012 年滤镜的褪色哑光黑。"
+      },
+      "natural": {
+        "tooltip": "0 = 关闭。先去除 AI 感（LC Natural Look 的处理）：收敛过艳的颜色，缓和偏橙的皮肤，减弱油亮的光泽，提升细节纹理。多数渲染用 0.3 到 0.5。"
+      },
+      "auto_wb": {
+        "tooltip": "0 = 关闭。手机自动白平衡：在风格自身的暖色之前，找出画面的偏色并中和。1 = 完全校正；日落或霓虹光只会减弱，不会被去掉。"
+      },
+      "phone_sharpen": {
+        "tooltip": "0 = 关闭。手机自带的锐化：边缘清晰，带手机特有的淡淡亮边，对皮肤较轻。Texture 是无亮边的细节；这个才是手机的痕迹。"
+      },
+      "noise_smear": {
+        "tooltip": "0 = 关闭。手机在暗部的降噪：轻微的水彩般涂抹，抹去阴影里的细节。越暗越强。"
+      },
+      "compression": {
+        "tooltip": "0 = 关闭。最后存为 JPEG：0.3 是典型的手机文件，1 是在社交媒体上反复转发的图片（方块、颜色糊）。"
+      },
+      "lens": {
+        "tooltip": "0 = 关闭。手机广角镜头：四角略软，边缘带一点色散。手机会校正大部分，所以效果温和。"
+      },
+      "resolution": {
+        "tooltip": "0 = 关闭。老相机的小传感器：画面按该尺寸生成，再柔和地放大回来。0.35 是 2000 年代的数码相机，1 是 2005 年的网络摄像头（约 0.3 MP）。开启 compression 时，JPEG 方块也随之变大。"
+      },
+      "clip": {
+        "tooltip": "0 = 关闭。老传感器那样的高光溢出：亮部被推高并在白色处硬切，没有柔和过渡。与较低的 highlights 搭配使用。"
       }
     }
   },
@@ -3909,6 +3945,14 @@
       "scene": {
         "tooltip": "主提示词的 conditioning:框周围的场景。不接时使用采样器自己的提示词。"
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "已内置方框的模型（接到采样器）。没有画方框时原样通过。"
+      },
+      "1": {
+        "tooltip": "方框生成的颜色蒙版，用来检查。"
+      }
     }
   },
   "LCPromptList": {
@@ -3931,6 +3975,17 @@
       },
       "skip_blank_lines": {
         "tooltip": "开：跳过空行和 // 行。关：每一行都是提示词，和 CR Prompt List 一样。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "每一行都加上 prepend 和 append 文本：每行生成一次。"
+      },
+      "1": {
+        "tooltip": "同样的行，不带 prepend 和 append 文本。"
+      },
+      "2": {
+        "tooltip": "输出的提示词数量。"
       }
     }
   },
@@ -4103,5 +4158,76 @@
         "tooltip": "仅限 RTX 30 / 40 / 50 系列上的 MiniMax H3：Spark sparse attention（ComfyUI 0.48 及更新版本内置，无需安装）。auto = speed：我们的测试中在 Sage 之上采样快约 1.3 倍，脸和语音不变。fidelity = 最初几步（8 步中的 2 步）使用完整 attention，稍慢一些。off = 不使用（speed_ups 设为 Auto 时同样有效）。短的低分辨率片段按 Spark 自己的规则保持完整 attention。"
       }
     }
+  },
+  "LCMossfetVAELoader": {
+    "display_name": "(Down)load MOSSFET VAE",
+    "description": "完整加载 MOSS Image 的 MOSSFET VAE 解码器。同一张图更清晰，皮肤更好。ComfyUI 自带的 Load VAE 会跳过其中 38 个模块。\n文件不存在时首次运行会自动下载(0.93 GB)。",
+    "inputs": {
+      "vae_name": {
+        "tooltip": "mossfet.safetensors 是测试过的版本(v1)。会在 models/vae 及其子文件夹中查找。"
+      }
+    }
+  },
+  "LCWeightedPrompt": {
+    "display_name": "LC Weighted Prompt ⚖️",
+    "description": "可为每个词设权重的文本编码器：点一个词，拖动它的滑块。绿 = 加强，红 = 减弱，低于 0 = 去除。适用于 Krea 2 和 MOSS Image（在模型内部），以及 Anima 和 CLIP 模型（SDXL、Illustrious、Pony）。",
+    "inputs": {
+      "clip": {
+        "tooltip": "文本编码器（Krea 2、MOSS Image、Anima、SDXL、Illustrious、Pony 等）。"
+      },
+      "text": {
+        "tooltip": "提示词。其中的词显示在下方，可直接设权重。"
+      },
+      "strength": {
+        "tooltip": "所有权重的作用强度。如果加权的词开始破坏画面，就调低。"
+      },
+      "weights": {
+        "tooltip": "词的权重（在节点上设置）。"
+      },
+      "model": {
+        "tooltip": "Krea 2 和 MOSS Image 需要接 model：它们的权重在模型内部起作用。其他模型不需要。"
+      },
+      "edit_conditioning": {
+        "tooltip": "不需要接：权重能在任何 Krea 2 编码中找到对应的词（改为把本节点的 prompt 接到编辑编码器）。接上后，该 conditioning 会作为本节点的输出。"
+      },
+      "block": {
+        "tooltip": "接上 prompt 时生效。on change：传入的提示词变化时更新文本框，在那之前保留你的编辑。always：文本框保持不变，新的提示词到来时在此停止运行：编辑后再点 Run，用同样的 seed 继续。never：始终使用传入的提示词（✎ 会切换到 on change，以保留编辑）。"
+      },
+      "last_in": {
+        "tooltip": "上次运行时传入的提示词（由节点设置）。"
+      },
+      "prompt": {
+        "tooltip": "可选：来自其他节点的提示词。它会进入文本框，可在那里编辑和加权（见 block）。"
+      },
+      "extra": {
+        "tooltip": "你自己的词（节点上的 ✍🏼）：每次运行都放在提示词前面，传入的提示词不会覆盖它们。"
+      },
+      "weights_in": {
+        "tooltip": "来自另一个 LC Weighted Prompt 的权重（它的 weights 输出），在这里同样生效。在 LC Vision Smart Prompt Batch 之前给基础提示词加权，它写出的每条提示词都会带上这些权重。同一短语以本节点的权重为准。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "模型，Krea 2 和 MOSS Image 已内置词权重（接到采样器）。"
+      },
+      "1": {
+        "tooltip": "编码后的提示词。"
+      },
+      "2": {
+        "tooltip": "实际使用的提示词（你编辑的或传入的），不含权重：接到编辑编码器或元数据。"
+      },
+      "3": {
+        "tooltip": "写入 (word:weight) 的提示词，用于元数据或其他编码器。"
+      },
+      "4": {
+        "tooltip": "权重，用来绕过会改写提示词的节点（LC Vision Smart Prompt Batch）：接到其后的 LC Weighted Prompt 的 weights_in。"
+      }
+    }
+  },
+  "AnimaRegionalCanvasInline": {
+    "display_name": "LC Anima Regional Inline Canvas"
+  },
+  "Krea2RegionalCanvasInline": {
+    "display_name": "LC Krea2 Regional Inline Canvas"
   }
 }

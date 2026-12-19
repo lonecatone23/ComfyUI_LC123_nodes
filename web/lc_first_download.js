@@ -20,3 +20,15 @@ if (!window.__lcFirstDownload) {
     } catch (_e) {}
   });
 }
+
+// LC notices: a plain warning toast from any LC node (lc.notice {detail}). Own flag, so an older copy of this file
+// loaded first by another pack doesn't hide it.
+if (!window.__lcNotice) {
+  window.__lcNotice = true;
+  api.addEventListener("lc.notice", (e) => {
+    const d = e.detail || {};
+    try {
+      app.extensionManager?.toast?.add({ severity: "warn", summary: "LC", detail: d.detail || "", life: d.life || 15000 });
+    } catch (_e) {}
+  });
+}

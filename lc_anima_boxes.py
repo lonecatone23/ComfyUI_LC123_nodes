@@ -88,7 +88,7 @@ class LCAnimaBoxPrompt:
                                                    "Lower it if subjects turn into close-ups that fill the whole box."}),
                 "isolation": ("FLOAT", {"default": 0.2, "min": 0.0, "max": 1.0, "step": 0.01,
                                         "tooltip": "How much each box keeps to itself. 0.2 tested best. Higher gives flat "
-                                                   "colour panels behind subjects, lower lets the box prompts drift."}),
+                                                   "color panels behind subjects, lower lets the box prompts drift."}),
                 "box_prefix": ("STRING", {"default": "",
                                           "tooltip": "Added in front of every box prompt (a style, for example). Leave out "
                                                      "quality tags like masterpiece, best quality: on Anima they pull the "
@@ -103,7 +103,7 @@ class LCAnimaBoxPrompt:
     RETURN_TYPES = ("MODEL", "IMAGE")
     RETURN_NAMES = ("model", "color_map")
     OUTPUT_TOOLTIPS = ("The model with the boxes built in (wire it to the sampler). With no boxes drawn it passes through.",
-                       "The colour mask the boxes made, to check them.")
+                       "The color mask the boxes made, to check them.")
     FUNCTION = "apply"
     CATEGORY = "LC123/conditioning"
     DESCRIPTION = ("Regional prompting for Anima: draw boxes in LC Bounding Boxes, describe what goes in each, and this "

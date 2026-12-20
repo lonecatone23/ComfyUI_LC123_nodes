@@ -10,7 +10,7 @@
   "Skip Layer Guidance DiT Simple on layer 22 (single_layers) keeps fine details from falling apart. Off looks a little more real but details can collapse; it can overblow anime.",
   "Put text you want written in quotes. Natural sentences, tags and JSON layouts all work. Negative that helps: nsfw, worst quality, bad anatomy, watermark, jpeg artifact.",
   "Needs a ComfyUI with native MOSS-Image (the dev branch after 0.41.3, 2026-10-16). The MOSS-Image plugin reads OpenMOSS's own checkpoints, not these files.",
-  "VAE: MOSSFET (wertz6969, Apache-2.0) decodes the same picture crisper, with better skin: picked in 15 of 16 blind pairs. Choose mossfet.safetensors in the VAE picker. It loads in full here; ComfyUI's Load VAE skips 38 of its blocks."
+  "VAE: MOSSFET (wertz6969, Apache-2.0) decodes the same picture crisper, with better skin: picked in 15 of 16 blind pairs. Choose mossfet.safetensors (v1) or mossfet_v2.safetensors in the VAE picker. It loads in full here; ComfyUI's Load VAE skips 38 of its blocks."
  ],
  "components": {
   "diffusion": {
@@ -135,6 +135,16 @@
      "loader": "VAELoader",
      "community": true,
      "note": "crisper, better skin"
+    },
+    {
+     "file": "mossfet_v2.safetensors",
+     "format": "fp32",
+     "gb": 0.93,
+     "bits": 32,
+     "repo": "wertz6969/MOSSFET",
+     "loader": "VAELoader",
+     "community": true,
+     "note": "v2, more natural on faces"
     }
    ]
   }

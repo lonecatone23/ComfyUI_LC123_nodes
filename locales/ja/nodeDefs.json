@@ -4164,7 +4164,7 @@
     "description": "MOSS Image 用の MOSSFET VAE を、デコーダーを省かずすべて読み込みます。同じ画像がよりくっきりし、肌もよくなります。ComfyUI 標準の Load VAE は 38 ブロックを飛ばします。\nファイルがない場合は初回にダウンロードします(0.93 GB)。",
     "inputs": {
       "vae_name": {
-        "tooltip": "mossfet.safetensors はテスト済みのバージョン(v1)です。models/vae とそのサブフォルダーを探します。"
+        "tooltip": "mossfet.safetensors はブラインドテスト済みの v1 です。mossfet_v2.safetensors は作者の新しいバージョンです。models/vae とそのサブフォルダーを探します。"
       }
     }
   },

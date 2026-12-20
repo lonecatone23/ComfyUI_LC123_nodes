@@ -4164,7 +4164,7 @@
     "description": "完整加载 MOSS Image 的 MOSSFET VAE 解码器。同一张图更清晰，皮肤更好。ComfyUI 自带的 Load VAE 会跳过其中 38 个模块。\n文件不存在时首次运行会自动下载(0.93 GB)。",
     "inputs": {
       "vae_name": {
-        "tooltip": "mossfet.safetensors 是测试过的版本(v1)。会在 models/vae 及其子文件夹中查找。"
+        "tooltip": "mossfet.safetensors 是经过盲测的 v1。mossfet_v2.safetensors 是作者的新版本。会在 models/vae 及其子文件夹中查找。"
       }
     }
   },

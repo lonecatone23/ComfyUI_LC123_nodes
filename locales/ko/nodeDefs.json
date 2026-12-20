@@ -4164,7 +4164,7 @@
     "description": "MOSS Image용 MOSSFET VAE를 디코더 전체로 불러옵니다. 같은 이미지가 더 선명해지고 피부도 좋아집니다. ComfyUI 기본 Load VAE는 38개 블록을 건너뜁니다.\n파일이 없으면 첫 실행 때 다운로드합니다(0.93 GB).",
     "inputs": {
       "vae_name": {
-        "tooltip": "mossfet.safetensors가 테스트한 버전(v1)입니다. models/vae와 하위 폴더에서 찾습니다."
+        "tooltip": "mossfet.safetensors는 블라인드 테스트를 거친 v1입니다. mossfet_v2.safetensors는 제작자의 새 버전입니다. models/vae와 하위 폴더에서 찾습니다."
       }
     }
   },

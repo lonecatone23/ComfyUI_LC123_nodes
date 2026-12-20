@@ -18,7 +18,8 @@ import folder_paths
 
 REPO = "wertz6969/MOSSFET"
 FILE = "mossfet.safetensors"
-SIZE = 933561588
+V2 = "mossfet_v2.safetensors"
+SIZES = {FILE: 933561588, V2: 933561596}  # the ones this node downloads
 _RESNET = re.compile(r"decoder\.up_blocks\.([0-3])\.resnets\.(0|[1-9][0-9]*)\.(.+)")
 _BASE_DEPTH = 3
 _MIN_DEPTHS = (23, 13, 9, 5)  # blocks per stage in both releases
@@ -107,9 +108,9 @@ def _base(name):
 
 
 def _files():
-    """mossfet.safetensors first (downloads when missing), then any other MOSSFET file in models/vae."""
-    return [FILE] + [n for n in folder_paths.get_filename_list("vae")
-                     if "mossfet" in _base(n).lower() and n.lower().endswith(".safetensors") and _base(n) != FILE]
+    """v1, then v2 (both download when missing), then any other MOSSFET file in models/vae."""
+    return [*SIZES] + [n for n in folder_paths.get_filename_list("vae")
+                     if "mossfet" in _base(n).lower() and n.lower().endswith(".safetensors") and _base(n) not in SIZES]
 
 
 def _ensure(name):
@@ -119,14 +120,14 @@ def _ensure(name):
     for n in folder_paths.get_filename_list("vae"):  # moved into a subfolder
         if _base(n) == _base(name):
             return folder_paths.get_full_path_or_raise("vae", n)
-    if name != FILE:
+    if name not in SIZES:
         raise FileNotFoundError(f"[LC] {name} isn't in models/vae.")
     from .lc_first_download import download, hf_url
 
-    dest = download(hf_url(REPO, FILE), os.path.join(folder_paths.get_folder_paths("vae")[0], FILE), "MOSSFET VAE", "0.93 GB")
+    dest = download(hf_url(REPO, name), os.path.join(folder_paths.get_folder_paths("vae")[0], name), "MOSSFET VAE", "0.93 GB")
     folder_paths.filename_list_cache.pop("vae", None)
-    if os.path.getsize(dest) != SIZE:
-        raise RuntimeError(f"[LC] {FILE} downloaded but is not the expected file. Delete it and try again.")
+    if os.path.getsize(dest) != SIZES[name]:
+        raise RuntimeError(f"[LC] {name} downloaded but is not the expected file. Delete it and try again.")
     return dest
 
 
@@ -135,7 +136,8 @@ class LCMossfetVAELoader:
     def INPUT_TYPES(cls):
         return {"required": {"vae_name": (_files(), {
             "default": FILE,
-            "tooltip": "mossfet.safetensors is the tested version (v1). Looks in models/vae and its subfolders."})}}
+            "tooltip": "mossfet.safetensors is v1, the blind-tested one. mossfet_v2.safetensors is the author's newer "
+                       "version. Looks in models/vae and its subfolders."})}}
 
     RETURN_TYPES = ("VAE",)
     RETURN_NAMES = ("vae",)

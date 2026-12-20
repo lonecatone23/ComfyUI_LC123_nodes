@@ -369,6 +369,7 @@ A multi-row LoRA loader modeled on rgthree's Power Lora Loader, rebuilt to fix t
 **(Down)load MOSSFET VAE**
 - The MOSSFET VAE for MOSS Image: the same picture, crisper, with better skin.
 - Use this instead of **Load VAE**, which skips 38 of its decoder blocks.
+- Pick v1 (`mossfet.safetensors`, the blind-tested one) or v2 (`mossfet_v2.safetensors`, the author's newer version).
 - Missing file: downloads on the first run (0.93 GB).
 - 💡 In the **LC Model Optimizer**, pick `mossfet.safetensors` as the VAE. It loads in full there too.
 

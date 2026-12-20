@@ -431,7 +431,7 @@ class LCOptimizerDual:
         req["veda"] = (["auto", "on", "off"], {"default": "auto", "tooltip": VEDA_TIP})
         req["clip_type"] = (E.clip_types("video"), {"default": E.CLIP_AUTO, "tooltip": CLIP_TIP})
         opt = {"free_after_pass": ("BOOLEAN", {"default": False, "tooltip": FREE_TIP})}
-        opt["spark"] = (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})
+        opt["spark"] = (E.SPARK_CHOICES, {"default": "off", "tooltip": SPARK_TIP})
         return {"required": req, "optional": opt, "hidden": {"unique_id": "UNIQUE_ID"}}
 
     @classmethod

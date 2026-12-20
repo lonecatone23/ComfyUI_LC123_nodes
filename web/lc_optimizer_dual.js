@@ -565,9 +565,9 @@ app.registerExtension({
   nodeCreated(node) { if (node.comfyClass === CLASS) setup(node); },
   loadedGraphNode(node) {
     if (node.comfyClass !== CLASS) return;
-    // spark came after the status panel's saved slot, so workflows saved before 1.58.7 load it blank: back to auto
+    // spark is off unless picked: workflows saved before 1.58.23 say auto, the ones before 1.58.7 load it blank
     const sw = wByName(node, "spark");
-    if (sw && !(sw.options?.values || []).includes(sw.value)) sw.value = "auto";
+    if (sw && !(sw.options?.values || []).includes(sw.value)) sw.value = "off";
     setup(node);
     applyManual(node);
     node._lcDualRefresh?.();

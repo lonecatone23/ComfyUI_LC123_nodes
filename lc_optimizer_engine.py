@@ -1385,7 +1385,7 @@ SPARK_CORE_SETTINGS = dict(selection={"selection": "spark-attn", "keep_percent":
 # The node's mode widget only fills the warmup widgets in the browser, so the warmup is set here directly.
 SPARK_PROFILES = {"minimax_h3", "minimax_h3_fl2va"}
 SPARK_NODES = {(12, 0): "MiniMaxH3SparkAttentionSM120", (8, 9): "MiniMaxH3SparkAttentionSM89", (8, 6): "MiniMaxH3SparkAttentionSM86"}
-SPARK_CHOICES = ["auto", "speed", "fidelity", "off"]
+SPARK_CHOICES = ["off", "speed", "fidelity"]  # no auto since 1.58.23: it only runs when picked. Any other saved value (auto) = off
 SPARK_WARMUP = {"speed": 0, "fidelity": 2}
 SPARK_SETTINGS = dict(mode="custom", steps=200, warmup_mode="warmup_steps", warmup_ratio=0.0, topk_mode="topk_ratio",
                       topk_ratio=0.2, topk_blocks=228, dense_layers=0, min_tokens=12288, strict=False)
@@ -1581,22 +1581,23 @@ def plan_speedups(profile_id, goal, manual=None):
                          "value": want == "on", "why": why})
 
     if profile_id in SPARK_PROFILES:
-        want = (manual.get("spark") or "auto")
-        how = "speed" if want == "auto" else want
+        how = manual.get("spark")
+        if how not in SPARK_WARMUP:  # a workflow saved before 1.58.23 says auto: off
+            how = "off"
         _, missing = _spark_node()
         veda_on = any(r["key"] == "veda" and r["state"] == "on" for r in rows)
         if how == "off":
-            rows.append({"key": "spark", "label": "Spark (sparse attention)", "state": "off", "value": None, "why": "set by hand"})
+            rows.append({"key": "spark", "label": "Spark (sparse attention)", "state": "off", "value": None, "why": "off until you pick speed or fidelity"})
         elif missing:
             rows.append({"key": "spark", "label": "Spark (sparse attention)", "state": "na", "value": None, "why": missing})
         elif veda_on:
             rows.append({"key": "spark", "label": "Spark (sparse attention)", "state": "off", "value": None,
                          "why": "Veda is on (one sparse attention at a time)"})
         else:
-            why = ("about 1.3x faster sampling on top of Sage, same face and speech" if how == "speed"
+            why = ("about 1.3x faster sampling on top of Sage, no full attention steps" if how == "speed"
                    else "the first steps (2 of 8) full attention, a little slower than speed")
             rows.append({"key": "spark", "label": f"Spark (sparse attention, {how})", "state": "on", "value": how,
-                         "why": why if want == "auto" else f"set by hand: {why}"})
+                         "why": f"set by hand: {why}"})
 
     if profile_id in SPECTRUM_PROFILES:
         want = (manual.get("spectrum") or "auto")

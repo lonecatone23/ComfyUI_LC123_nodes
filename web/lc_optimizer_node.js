@@ -470,14 +470,15 @@ app.registerExtension({
     }
   },
   loadedGraphNode(node) {
+    if (!TYPES[node.comfyClass] && node.comfyClass !== "LCModelOptimizerPassthrough") return;
+    // spark is off unless picked: workflows saved before 1.58.23 say auto, the ones before 1.58.7 load it blank
+    const sw = wByName(node, "spark");
+    if (sw && !(sw.options?.values || []).includes(sw.value)) sw.value = "off";
     if (!TYPES[node.comfyClass]) return;
     // base model names that changed (MiniMax H3 is now MiniMax H3 Ref2VA, next to FL2VA; Klein base 9B is now Klein 9B (Base))
     const bw = wByName(node, "base_model");
     if (bw && bw.value === "MiniMax H3") bw.value = "MiniMax H3 Ref2VA";
     if (bw && bw.value === "Flux.2 Klein base 9B") bw.value = "Flux.2 Klein 9B (Base)";
-    // spark came after the status panel's saved slot, so workflows saved before 1.58.7 load it blank: back to auto
-    const sw = wByName(node, "spark");
-    if (sw && !(sw.options?.values || []).includes(sw.value)) sw.value = "auto";
     setup(node);
     applyManual(node);
     node._lcOptRefresh?.();

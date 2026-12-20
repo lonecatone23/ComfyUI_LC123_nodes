@@ -38,8 +38,8 @@ VEDA_TIP = ("MiniMax H3 only: Veda sparse attention (Veda-on-ComfyUI + its predi
             "for low resolution. auto = off (Auto keeps Sage). on = every resolution: best under 0.9 MP (about 1.4x on an "
             "8 GB card, same look); at 1 MP the face drifted in our tests. When it is on, Spark stays off.")
 SPARK_TIP = ("MiniMax H3 on RTX 30 / 40 / 50 cards: Spark sparse attention, built into ComfyUI 0.48 and newer (nothing "
-             "to install). auto = speed: about 1.3x faster sampling on top of Sage, same face and speech in our tests. "
-             "fidelity = the first steps (2 of 8) full attention, a little slower. off = opt out (works with speed_ups on Auto too). "
+             "to install). off = full attention. speed = about 1.3x faster sampling on top of Sage, sparse from the first step. "
+             "fidelity = the first steps (2 of 8) full attention, a little slower than speed. Works with speed_ups on Auto too. "
              "Short low-res clips stay full attention by Spark's own rule.")
 ROLES_IMAGE = ["model", "clip", "vae"]
 ROLES_VIDEO = ["model", "clip", "vae", "audio_vae", "upscaler", "lora"]
@@ -115,7 +115,7 @@ class _LCOptimizerBase:
         if cls.KIND == "video":  # last, and optional, so saved workflows and API jobs made before them still run
             opt["spectrum"] = (["auto", "on", "off"], {"default": "auto", "tooltip": SPECTRUM_TIP})
             opt["veda"] = (["auto", "on", "off"], {"default": "auto", "tooltip": VEDA_TIP})
-            opt["spark"] = (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})
+            opt["spark"] = (E.SPARK_CHOICES, {"default": "off", "tooltip": SPARK_TIP})
         return {"required": req, "optional": opt}
 
     @classmethod
@@ -328,7 +328,11 @@ class LCModelOptimizerPassthrough:
         req["qwen21_cache"] = (["auto"] + list(E.QWEN_CACHE), {"default": "auto", "tooltip": QWEN_TIP})
         req["spectrum"] = (["auto", "on", "off"], {"default": "auto", "tooltip": MOSS_SPECTRUM_TIP})
         # last, and optional, so saved workflows and API jobs made before it still run
-        return {"required": req, "optional": {"spark": (E.SPARK_CHOICES, {"default": "auto", "tooltip": SPARK_TIP})}}
+        return {"required": req, "optional": {"spark": (E.SPARK_CHOICES, {"default": "off", "tooltip": SPARK_TIP})}}
+
+    @classmethod
+    def VALIDATE_INPUTS(cls, spark=None):
+        return True  # naming spark skips ComfyUI's list check for it alone: an older job that says auto runs as off
 
     @classmethod
     def IS_CHANGED(cls, **kw):

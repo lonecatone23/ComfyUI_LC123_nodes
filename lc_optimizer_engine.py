@@ -811,19 +811,36 @@ def author_target(role, value):
     return file, link, hf, hit
 
 
+def _author_source(role, name, hf, need_path=True):
+    """The (repo, path) to download an author pick from. A name the shipped list or a profile knows always comes from
+    the repo and path fixed there, whatever the link says; any other name only from Lonecat's own repos. None = refuse."""
+    entry = shipped(name)
+    if entry and entry.get("repo") and entry.get("path"):
+        return entry["repo"], entry["path"]
+    var = next((v for p in profiles().values() for v in variants(p, role)
+                if os.path.basename(v["file"]) == name and v.get("repo")), None)
+    if var:
+        return var["repo"], (_repo_path(var["repo"], var["file"]) if need_path else var["file"])
+    if hf and hf[0].lower().startswith("lonecatone23/"):
+        return hf
+    return None
+
+
 def download_author(role, value):
     file, link, hf, hit = author_target(role, value)
-    hit = hit or (locate(os.path.basename(file), ROLE_FOLDERS[role], hf[0], hf[1]) if hf and file else None)
     if hit:
         return hit
     if not hf:
         raise FileNotFoundError(f"[LC Optimizer] {file or 'The author file'} is not on disk and only downloads from a Hugging Face "
                                 f"link. Get it here: {link or '(no link given)'}")
     name = os.path.basename(hf[1])
-    known = shipped(name) is not None or any(v["file"] == name for p in profiles().values() for v in variants(p, role))
-    if not (known or hf[0].lower().startswith("lonecatone23/")):
+    src = _author_source(role, name, hf)
+    if not src:
         raise FileNotFoundError(f"[LC Optimizer] {name} comes from huggingface.co/{hf[0]}, which LC Model Optimizer doesn't download "
                                 f"from. Get it here and put it in your models folder: {link}")
+    hit = locate(name, ROLE_FOLDERS[role], src[0], src[1])
+    if hit:
+        return hit
     if not name.lower().endswith((".safetensors", ".gguf")):
         raise FileNotFoundError(f"[LC Optimizer] {name} isn't a .safetensors or .gguf model file: not downloaded.")
     folder = ROLE_FOLDERS[role][0]
@@ -832,8 +849,8 @@ def download_author(role, value):
     if os.path.exists(os.path.join(target, name)):
         return folder, name
     with _DL_LOCK:
-        print(f"[LC Optimizer] The workflow's author picked {name}: downloading from https://huggingface.co/{hf[0]} ...")
-        _stream(hf[0], hf[1], os.path.join(target, name), name)
+        print(f"[LC Optimizer] The workflow's author picked {name}: downloading from https://huggingface.co/{src[0]} ...")
+        _stream(src[0], src[1], os.path.join(target, name), name)
     print(f"[LC Optimizer] Finished downloading {name}.")
     return folder, name
 
@@ -1009,7 +1026,8 @@ def resolve(profile_id, role, value, goal):
     if is_pick(value):  # saved in the workflow, so on disk only: a download is always the user's own ⬇ pick
         if value.startswith(AUTHOR):
             file, link, hf, hit = author_target(role, value)
-            hit = hit or (locate(os.path.basename(file), ROLE_FOLDERS[role], hf[0], hf[1]) if hf and file else None)
+            src = _author_source(role, os.path.basename(hf[1]), hf) if hf else None
+            hit = hit or (locate(os.path.basename(file), ROLE_FOLDERS[role], src[0], src[1]) if src and file else None)
             if hit:
                 return hit[0], hit[1], None
             if not hf:
@@ -1784,7 +1802,7 @@ def plan(profile_id, goal, picks, manual=None):
                     row.update(label=os.path.basename(file) or "the author's file", state="disk" if hit else ("pick" if hf else "missing"))
                     if not hit:
                         out["hints"].append(("ℹ️", f"The workflow's author picked {os.path.basename(file) or 'this file'}: "
-                                                   + (f"pick it in the picker to download it from huggingface.co/{hf[0]}." if hf else f"get it at {link or '(no link given)'}.")))
+                                                   + (f"pick it in the picker to download it from huggingface.co/{(_author_source(role, os.path.basename(hf[1]), hf, False) or hf)[0]}." if hf else f"get it at {link or '(no link given)'}.")))
                 else:
                     got = release_pick(profile_id, value[2:], goal) if role == "model" else None
                     if not got:

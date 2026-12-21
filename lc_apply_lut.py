@@ -266,10 +266,11 @@ class LCApplyLUT(PreviewImage):
         try:
             lut_path = folder_paths.get_full_path("luts", lut_name)
         except Exception:
-            lut_path = os.path.join(_dir_luts, lut_name)
+            lut_path = None
         if not lut_path or not os.path.isfile(lut_path):
-            alt = os.path.join(_dir_luts, lut_name)
-            if os.path.isfile(alt):
+            base = os.path.realpath(_dir_luts)
+            alt = os.path.realpath(os.path.join(base, lut_name))
+            if alt.startswith(base + os.sep) and os.path.isfile(alt):  # only files inside models/luts
                 lut_path = alt
             else:
                 print(f"[LC Apply LUT] file not found: {lut_name}")

@@ -8,6 +8,7 @@ results are cached for the session.
 """
 
 import html
+import http.client
 import ipaddress
 import re
 import socket
@@ -36,6 +37,14 @@ class LinkCardError(Exception):
     pass
 
 
+def _public_ip(addr):
+    ip = ipaddress.ip_address(str(addr).split("%")[0])
+    if getattr(ip, "ipv4_mapped", None):  # ::ffff:127.0.0.1 is checked as 127.0.0.1
+        ip = ip.ipv4_mapped
+    return not (not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
+                or ip.is_reserved or ip.is_unspecified or getattr(ip, "is_site_local", False))
+
+
 def _public_host(host):
     """True only if every address the host resolves to is a public one."""
     if not host:
@@ -44,14 +53,43 @@ def _public_host(host):
         infos = socket.getaddrinfo(host, None)
     except OSError:
         return False
-    for info in infos:
-        ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        if getattr(ip, "ipv4_mapped", None):  # ::ffff:127.0.0.1 is checked as 127.0.0.1
-            ip = ip.ipv4_mapped
-        if (not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
-                or ip.is_reserved or ip.is_unspecified or getattr(ip, "is_site_local", False)):
-            return False
-    return True
+    return all(_public_ip(info[4][0]) for info in infos)
+
+
+def _checked_connection(address, *args, **kwargs):
+    """socket.create_connection, then the address actually connected to is checked too: a host that answers the
+    check with a public address and the connection with a local one (DNS rebinding) is refused."""
+    sock = socket.create_connection(address, *args, **kwargs)
+    try:
+        peer = sock.getpeername()[0]
+    except OSError:
+        peer = None
+    if not peer or not _public_ip(peer):
+        sock.close()
+        raise LinkCardError("that address is not on the public internet")
+    return sock
+
+
+class _CheckedHTTP(http.client.HTTPConnection):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._create_connection = _checked_connection
+
+
+class _CheckedHTTPS(http.client.HTTPSConnection):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._create_connection = _checked_connection
+
+
+class _HTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_CheckedHTTP, req)
+
+
+class _HTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_CheckedHTTPS, req, context=self._context)
 
 
 def _check_url(url):
@@ -68,7 +106,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None  # redirects are followed by hand so every hop is checked
 
 
-_opener = urllib.request.build_opener(_NoRedirect)
+_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _HTTPHandler, _HTTPSHandler, _NoRedirect)  # no proxy: the check sees the real address
 
 
 def _fetch(url):

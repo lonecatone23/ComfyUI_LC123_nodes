@@ -32,8 +32,12 @@ def _scan_wildcards() -> List[str]:
 def _load_lines(key: str) -> List[str]:
     if not key or key.startswith("("):
         return []
-    path = _WILDCARD_ROOT / str(key).replace("\\", "/")
-    if not path.is_file():
+    try:
+        path = (_WILDCARD_ROOT / str(key).replace("\\", "/")).resolve()
+        path.relative_to(_WILDCARD_ROOT.resolve())
+    except (ValueError, OSError):
+        return []  # only lists inside the wildcards folder
+    if path.suffix.lower() != ".txt" or not path.is_file():
         return []
     try:
         text = path.read_text(encoding="utf-8", errors="replace")

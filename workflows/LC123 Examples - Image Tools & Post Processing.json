@@ -42,13 +42,19 @@
               "text": "무엇보다 먼저 크기부터 맞추세요.\n\n**📐 LC Aspect Ratio Simplifier**\n- 이미지 및/또는 마스크를 목표 크기로 리사이즈하고 image, mask, size, empty latent, batch를 출력합니다.\n- 아래 워크플로 노트를 참고하세요 👇🏼\n\n**LC Image-Mask Resize 📐**\n- 이미지 및/또는 마스크를 프리셋, 사용자 지정 크기, 배수, 메가픽셀 수로 리사이즈하며, divisible_by의 배수로 맞춥니다.\n- Resize V2, resize to total megapixels, resize to longest, upscale by 등을 노드 하나로 대체합니다\n\n**LC Dimension Resize 📐**\n- width와 height에 하나의 값을 더하거나, 빼거나, 곱하거나, 나누고 결과를 정수로 반올림합니다.\n- 💡 수학 노드 두 개 쓰는 것보다 간편합니다\n\n**LC Get Image 📐**\n- 이미지의 width, height, 메가픽셀, 긴 변, 배치 크기, 종횡비를 읽어옵니다.\n- 💡 height 대신 이걸 해상도나 메가픽셀 노드에 연결하면 종횡비나 크기 불일치를 걱정할 필요가 없습니다\n- 노드 크기가 커지지 않고 노드 앞면에 모든 데이터를 출력합니다. 크기가 제대로 맞았는지 확인할 때 아주 유용합니다\n\n**LC Image to Total Megapixels 📐**\n- 기본 노드에는 해상도 소켓이 없어서 직접 계산해야 했습니다. lanczos나 rtx 옵션도 없었고요. 시간과 실수를 줄여줍니다. \n- 이미지를 총 메가픽셀 수에 맞게 스케일하고 결과 해상도를 출력합니다.\n\n**LC Image Crop 🖼️🔪**\n- 노드 위에서 박스와 핸들을 드래그해 크롭하며, 종횡비 고정은 선택 사항입니다.\n- 노드 앞면에서 실시간으로 됩니다\n",
               "src": "c1f007d9",
               "srcTitle": "📐 Size & Crop"
+            },
+            "pt-BR": {
+              "text": "Acerte o tamanho antes de qualquer coisa.\n\n**📐 LC Aspect Ratio Simplifier**\n- Redimensiona uma imagem e/ou máscara para um tamanho alvo e sai com imagem, máscara, tamanho, latent vazio e batch.\n- veja a nota do workflow abaixo 👇🏼\n\n**LC Image-Mask Resize 📐**\n- Redimensiona uma imagem e/ou máscara para um preset, tamanho personalizado, multiplicador ou número de megapixels, em múltiplos de divisible_by.\n- Isso substitui o Resize V2, resize to total megapixels, resize to longest, upscale by, etc.  tudo num node só\n\n**LC Dimension Resize 📐**\n- Soma, subtrai, multiplica ou divide largura e altura por um valor e arredonda os resultados para inteiros.\n- 💡 só é mais fácil que dois nodes de math\n\n**LC Get Image 📐**\n- Lê a largura, a altura, os megapixels, o lado maior, o tamanho do batch e a proporção de uma imagem.\n- 💡 ligue isto em nodes de resolução ou de megapixels em vez da altura e você nunca mais se preocupa com proporção ou tamanho que não bate\n- mostra todos os dados na face do node sem ele crescer. super útil quando você precisa saber se algo ficou no tamanho certo\n\n**LC Image to Total Megapixels 📐**\n- O node padrão não tem um socket de resolução, então você tinha que fazer conta. ele também não tinha lanczos ou rtx como opção. Poupa tempo e erros.\n- Escala uma imagem para um total de megapixels e sai com a resolução resultante.\n\n**LC Image Crop 🖼️🔪**\n- Recorta arrastando uma caixa e alças no node, com trava de proporção opcional.\n- em tempo real... na face do node\n",
+              "src": "c1f007d9",
+              "srcTitle": "📐 Size & Crop"
             }
           },
           "titles": {
             "en": "📐 Size & Crop",
             "zh": "📐 尺寸与裁剪",
             "ja": "📐 サイズ & クロップ",
-            "ko": "📐 크기 & 크롭"
+            "ko": "📐 크기 & 크롭",
+            "pt-BR": "📐 Tamanho e corte"
           }
         },
         "ue_properties": {
@@ -541,13 +547,19 @@
               "text": "여러 이미지를 다루고 나란히 비교해요.\n\n**LC Batch Image 🖼️**\n- 자동으로 늘어나는 슬롯의 이미지를 배치로 묶어요. muted되거나 빠진 슬롯은 무시하고, 뒤의 이미지는 첫 이미지 크기에 맞춰 리사이즈해요.\n- ❓왜? 아무거나 하나 꺼져 있다고 워크플로우 전체가 실패하는 게 싫거든요\n\n**LC Image Batch From Folder 📂**\n- 폴더 전체를 알파벳 순서로 하나의 배치로 불러와요. max_images와 start_index가 있어요.\n\n**LC Image Compare 🔎**\n- 큰 이미지 배치를 컴팩트한 드롭다운과 고정된 이미지 영역으로 비교해요.\n- 🔵 소켓 이름을 바꾸면 이미지 슬라이더에도 반영돼서, 지금 어떤 이미지를 보고 있는지 실제로 알 수 있어요  🤔\n\n**LC Image Grid 🖼️**\n- 이미지 배치를 격자로 배열해요. 간격, 외곽선, 테두리는 선택이에요.\n- 💡 프루프 시트에 아주 좋아요. 제 image batch 노드와 잘 맞도록 설계했어요\n\n**LC Image Split 🖼️**\n- 노드 위에서 before/after 와이프를 보여주고, 출력은 저장용으로 합쳐진 스플릿 이미지예요.\n\n**LC Image Stitch Multi 🖼️🪡**\n- autogrow 슬롯의 이미지를 나란히 또는 위아래로 이어 붙여요. match size, align, 선택 간격이 있어요.\n\n**LC Last Image Holder**\n- 마지막으로 생성한 이미지를 연결을 끊은 뒤에도 before/after 비교용으로 보관해요. Hold until seed change는 seed의 첫 이미지를 유지해서 조정한 결과와 비교할 수 있게 해요.\n\n**LC Dynamic Overlay**\n- 이미지 B를 이미지 A 위에 겹치고, 한 번 실행한 뒤 다시 생성하지 않고 노드에서 opacity를 조절할 수 있어요.\n- 💡 저는 🥅 controlnet이 마스크와 어떻게 작동했는지 비교하거나, 디테일한 부분이나 이미지를 실시간으로 블렌딩할 때 자주 써요. \n\n**LC Preview Image 🖼️**\n- 이미지를 미리 보여주고, 아무것도 들어오지 않으면 에러 없이 조용히 있어요.\n\n**LC Preview Mask 🎭**\n- 마스크를 미리 보여주고, 아무것도 들어오지 않으면 에러 없이 조용히 있어요.\n\n",
               "src": "a11eaf8",
               "srcTitle": "🖼️ Batch, Compare & Preview"
+            },
+            "pt-BR": {
+              "text": "Trabalhe com várias imagens e olhe para elas lado a lado.\n\n**LC Batch Image 🖼️**\n- Junta imagens em batch a partir de slots que crescem sozinhos, ignorando os mutados ou vazios e redimensionando as imagens seguintes para o tamanho da primeira.\n- ❓por quê? Eu odeio quando tenho uma coisa qualquer desligada e o workflow inteiro falha\n\n**LC Image Batch From Folder 📂**\n- Carrega uma pasta inteira como um batch em ordem alfabética, com max_images e start_index.\n\n**LC Image Compare 🔎**\n- Compara batches grandes de imagens com um dropdown compacto e uma área de imagem estável.\n- renomeie os sockets 🔵 e o nome passa para o slider de imagem, aí você sabe de verdade qual imagem está olhando  🤔\n\n**LC Image Grid 🖼️**\n- Organiza um batch de imagens numa grade, com espaçamento, contorno e borda opcionais.\n- 💡 excelente para folhas de prova. feito para funcionar bem com o meu node de image batch\n\n**LC Image Split 🖼️**\n- Uma cortina de antes/depois no node, cuja saída é a divisão já pronta para salvar.\n\n**LC Image Stitch Multi 🖼️🪡**\n- Junta imagens lado a lado ou empilhadas a partir de slots que crescem sozinhos, com ajuste de tamanho, alinhamento e espaçamento opcional.\n\n**LC Last Image Holder**\n- Guarda a última imagem gerada para comparar antes/depois, mesmo depois de desconectar. Hold until seed change guarda a primeira imagem de uma seed para comparar os ajustes com ela.\n\n**LC Dynamic Overlay**\n- Sobrepõe a imagem B na imagem A e deixa você ajustar a opacidade no node depois de uma execução, sem gerar de novo.\n- 💡 Eu uso muito isso para comparar como o 🥅 controlnet funcionou com a máscara, ou para misturar uma seção ou imagem detalhada em tempo real.\n\n**LC Preview Image 🖼️**\n- Mostra uma imagem e fica quietinho em vez de dar erro quando nada chega.\n\n**LC Preview Mask 🎭**\n- Mostra uma máscara e fica quietinho em vez de dar erro quando nada chega.\n",
+              "src": "a11eaf8",
+              "srcTitle": "🖼️ Batch, Compare & Preview"
             }
           },
           "titles": {
             "en": "🖼️ Batch, Compare & Preview",
             "zh": "🖼️ Batch, Compare & Preview",
             "ja": "🖼️ Batch, Compare & Preview",
-            "ko": "🖼️ Batch, Compare & Preview"
+            "ko": "🖼️ Batch, Compare & Preview",
+            "pt-BR": "🖼️ Batch, comparar e prévia"
           }
         },
         "ue_properties": {
@@ -1165,13 +1177,19 @@
               "text": "보정과 그레이딩.\n\n**LC Auto White Balance**\n- 알고리즘 선택, strength 블렌드, 전/후 와이프로 화이트 밸런스를 자동으로 보정합니다.\n- 💡 애니메와 고대비 이미지를 차분하게 만드는 데 정말 좋습니다 \n\n**LC Color Match 🎨**\n- 이미지의 색을 참조에 맞춥니다 (AdaIN / mean-std). 피부 보호와 마스크는 선택 사항입니다.\n- 아래 *tone match* 노트를 참고하세요\n\n**LC Tone Match**\n- 참조의 전반적인 조명과 색은 가져오면서 이미지의 세부 디테일은 유지하며, 마스크는 선택 사항입니다.\n- 💡 Klein_9b와 Qwen용으로 설계했습니다. 이 모델들의 색 빠짐이나 색 불일치를 고치려면 color match 대신 이걸 쓰세요\n\n**LC Image Adjust**\n- 기본 컬러 그레이드(hue, saturation, brightness, contrast)에 약한 샤픈 또는 소프트닝이 있습니다.\n- 제 루브 골드버그식 방법 대신 간단하게 하고 싶을 때 쓰세요. \n\n**LC Lift Gamma Gain**\n- lift, gamma, gain, offset으로 그림자, 미드톤, 하이라이트를 그레이딩합니다.\n\n**LC Vibrance**\n- 스마트 채도(vibrance)에 일반 채도와 피부 보호를 선택적으로 더할 수 있습니다.\n- 💡 애니, 카툰, 헨타이, Inkriot의 단짝 😊\n\n**LC Image RGB**\n- 각 색상 채널을 따로 오프셋하고, 전체 strength를 줄 수 있습니다.\n- 간단한 해결책이 필요할 때....\n\n**LC Image Desaturate**\n- factor와 휘도 방식으로 그레이스케일 쪽으로 채도를 낮춥니다.\n- ❓ 다른 노드보다 그림자와 대비를 덜 죽입니다 \n\n**LC Apply LUT**\n- **strength** 0.2 ~ 0.4면 보통 충분합니다. 최대 강도는 망치질입니다.\n- LUT이 log 영상용으로 만들어진 게 아니라면 **log**는 꺼 두세요 (보통 이름에 표시되어 있습니다).\n- 무료 LUT은 [여기](https://freshluts.com/)에서 받으세요\n- `.cube` 파일은 여기에 넣으세요:\n```\nComfyUI/\n└── models/\n    └── luts/\n        ├── your_look.cube\n        ├── film_emulation.cube\n        └── ...\n```",
               "src": "2f10a785",
               "srcTitle": "🎨 Color"
+            },
+            "pt-BR": {
+              "text": "Corrija e faça o grade.\n\n**LC Auto White Balance**\n- Corrige o balanço de branco automaticamente, com escolha de algoritmo, uma mistura de intensidade e uma cortina de antes/depois.\n- 💡 muito bom para acalmar imagens de anime e de alto contraste\n\n**LC Color Match 🎨**\n- Faz as cores de uma imagem combinarem com uma referência (AdaIN / mean-std), com proteção de pele e máscara opcionais.\n- veja a nota abaixo em *tone match*\n\n**LC Tone Match**\n- Mantém a iluminação geral e a cor da referência enquanto mantém o detalhe fino da imagem, com máscara opcional.\n- 💡Isso foi feito para o Klein_9b e o Qwen. use isto em vez de um color match para corrigir o desbotado ou as inconsistências de cor deles\n\n**LC Image Adjust**\n- Grade de cor básico (matiz, saturação, brilho, contraste) com um leve sharpen ou suavização.\n- na real, para quando você quer fazer do jeito simples em vez da minha rota Rube Goldberg.\n\n**LC Lift Gamma Gain**\n- Faz o grade de sombras, tons médios e realces com lift, gamma, gain e offset.\n\n**LC Vibrance**\n- Saturação inteligente (vibrance) com saturação simples opcional e proteção de pele.\n- 💡o melhor amigo de anime, cartoon, hentai e Inkriot 😊\n\n**LC Image RGB**\n- Desloca cada canal de cor separadamente, com uma intensidade geral.\n- quando você quer uma solução simples....\n\n**LC Image Desaturate**\n- Dessatura em direção à escala de cinza, com um fator e um método de luminância.\n- ❓ Ele faz um trabalho melhor que outros nodes em não matar sombras e contraste\n\n**LC Apply LUT**\n- **strength** de 0.2 a 0.4 costuma ser suficiente. Intensidade cheia é uma marreta.\n- Deixe **log** desligado, a não ser que a LUT tenha sido feita para footage log (normalmente diz isso no nome).\n- Pegue umas grátis [Aqui](https://freshluts.com/)\n- Coloque seus arquivos `.cube` aqui:\n```\nComfyUI/\n└── models/\n    └── luts/\n        ├── your_look.cube\n        ├── film_emulation.cube\n        └── ...\n```\n",
+              "src": "2f10a785",
+              "srcTitle": "🎨 Color"
             }
           },
           "titles": {
             "en": "🎨 Color",
             "zh": "🎨 色彩",
             "ja": "🎨 Color",
-            "ko": "🎨 색상"
+            "ko": "🎨 색상",
+            "pt-BR": "🎨 Cor"
           }
         },
         "ue_properties": {
@@ -1727,13 +1745,19 @@
               "text": "선명도를 높이고, 노이즈를 줄이고, AI 티를 지웁니다.\n\n**LC Sharpen Pro**\n- 텍스처와 선명도, 헤일로 제어, 피부 보호와 함께 흐림(deconvolution)을 되돌립니다.\n- 사진, 라인 아트, 애니메이션, 일러스트용 프리셋이 있습니다.\n\n**LC Image Denoise**\n- blur 강도, 엣지 보존, 블렌드를 갖춘 스마트 denoise입니다.\n- ❓ 업스케일러 바로 앞에 \"sharpen image\"를 넣어 업스케일러가 잡을 거리를 주는 분들을 봤습니다. 그러면 피부에 검은 자국도 생깁니다\n- I2I 노이즈를 정리하는 데 좋습니다.\n- 피부 업스케일러 바로 앞에는 꽤 필수입니다. 그래야 불필요한 노이즈를 정적처럼 잡아내지 않습니다\n\n**LC Natural Look 🍃**\n- AI 티를 지웁니다. 가장 튀는 색만 눌러 주고, 주황빛과 플라스틱 같은 피부를 가라앉히고, 하이라이트를 부드럽게 굴리고, 번들거리는 글로우를 줄이고, 미세한 텍스처를 살립니다. black point, contrast, brightness는 그대로 유지되고 살짝 그레인이 더해집니다.\n",
               "src": "cb492d37",
               "srcTitle": "🔪 Detail"
+            },
+            "pt-BR": {
+              "text": "Nitidez, redução de ruído e tirar a cara de IA.\n\n**LC Sharpen Pro**\n- Desfaz a suavidade (deconvolução) com textura e clareza, controle de halo e proteção de pele. \n- Presets para fotos, line art, anime e ilustração.\n\n**LC Image Denoise**\n- Redução de ruído inteligente com força de desfoque, preservação de bordas e mistura.\n- ❓Já vi gente usar \"sharpen image\" logo antes de um upscaler para dar algo em que ele se agarrar. Isso também cria marcas pretas na pele\n- Bom para limpar o ruído de I2I. \n- Praticamente necessário logo antes de upscalers de pele, para ele não pegar ruído extra como chiado\n\n**LC Natural Look 🍃**\n- Tira a cara de IA: puxa de volta só as cores mais berrantes, acalma a pele laranja e de plástico, suaviza os realces, corta o brilho lustroso e realça a textura fina, mantendo seu ponto preto, contraste e brilho, com um sussurro de granulação.\n",
+              "src": "cb492d37",
+              "srcTitle": "🔪 Detail"
             }
           },
           "titles": {
             "en": "🔪 Detail",
             "zh": "🔪 细节",
             "ja": "🔪 Detail",
-            "ko": "🔪 Detail"
+            "ko": "🔪 Detail",
+            "pt-BR": "🔪 Detalhe"
           }
         },
         "ue_properties": {
@@ -1983,13 +2007,19 @@
               "text": "그레인, 필름 스톡, 렌즈 특성.\n\n**LC Film Grain**\n- amount, contrast, size, mono 또는 color 옵션으로 필름 그레인을 추가해요.\n\n**LC Film Grain (Video) 🎞️**\n- 같은 그레인을 클립 전체에 적용해요: GPU에서 몇 프레임씩 처리하고 진행 바를 보여줘요.\n- 그레인이 영상 크기에 맞춰져서 저장 후에도 살아남아요 (픽셀 단위 그레인은 뭉개지고 파일만 커져요).\n- 💡 0.25면 은은한 필름 질감이에요.\n\n**LC Film Stock (Color)**\n- 프리셋(toe, shoulder, gamma)과 strength 블렌드로 컬러 필름 느낌을 내요.\n\n**LC Film Stock (B&W)**\n- 프리셋과 strength 블렌드로 흑백 필름 느낌을 내요.\n\n**LC Lens Profile**\n- 이름 있는 렌즈 프로파일을 조절 가능한 strength로 적용하거나 보정해요.\n\n**LC Chromatic Aberration**\n- RGB 채널을 어긋나게 해서 렌즈 프린지를 흉내 내요. 채널별로 픽셀 양과 방향을 정해요.\n\n**LC Vignette**\n- 이미지 가장자리를 어둡게 또는 밝게 해요.\n\n**LC Bloom**\n- Bloom, Pro-Mist (디퓨전 필터), Halation (필름 가장자리 번짐) 모드로 밝은 부분에서 퍼지는 빛을 추가해요.\n\n**LC Directional Blur**\n- 노드에서 화살표를 끌어 정한 각도와 길이로 모션 블러를 줘요.\n- **Taps:** 낮게(2-4) 설정하면 멋진 이중 노출 효과를 낼 수 있어요\n",
               "src": "c334344c",
               "srcTitle": "🎞️ Film & Lens"
+            },
+            "pt-BR": {
+              "text": "Grão, filme fotográfico e caráter de lente.\n\n**LC Film Grain**\n- Adiciona grão de filme com opções de quantidade, contraste, tamanho e mono ou cor.\n\n**LC Film Grain (Video) 🎞️**\n- O mesmo grão para um clipe inteiro: roda na GPU alguns frames por vez, com barra de progresso.\n- O grão é dimensionado para o vídeo, então ele sobrevive ao salvamento (grão do tamanho de um pixel é borrado e incha o arquivo).\n- 💡 0.25 é uma textura de filme leve.\n\n**LC Film Stock (Color)**\n- Dá um visual de filme colorido a partir de presets (toe, shoulder, gamma) com uma mistura de intensidade.\n\n**LC Film Stock (B&W)**\n- Dá um visual de filme preto e branco a partir de presets com uma mistura de intensidade.\n\n**LC Lens Profile**\n- Aplica ou corrige um perfil de lente pelo nome, com intensidade ajustável.\n\n**LC Chromatic Aberration**\n- Separa os canais RGB para imitar a franja colorida da lente, com quantidade em pixels e direção por canal.\n\n**LC Vignette**\n- Escurece ou clareia as bordas da imagem.\n\n**LC Bloom**\n- Adiciona um brilho a partir das áreas claras nos modos Bloom, Pro-Mist (filtro de difusão) ou Halation (brilho na borda do filme).\n\n**LC Directional Blur**\n- Motion blur ao longo de um ângulo e comprimento, definido arrastando uma seta no node.\n- **Taps:** truque legal de dupla exposição quando fica baixo (2-4)",
+              "src": "c334344c",
+              "srcTitle": "🎞️ Film & Lens"
             }
           },
           "titles": {
             "en": "🎞️ Film & Lens",
             "zh": "🎞️ Film & Lens",
             "ja": "🎞️ Film & Lens",
-            "ko": "🎞️ Film & Lens"
+            "ko": "🎞️ Film & Lens",
+            "pt-BR": "🎞️ Filme e lente"
           }
         },
         "ue_properties": {
@@ -2458,13 +2488,19 @@
               "text": "피부 톤, 질감, 디테일을 다루며 마스크는 선택 사항입니다.\n\n**LC Skin Beauty ✨**\n- LAB 색공간에서 프리셋으로 피부를 차갑게, 밝게, 고르게 만들며 하이라이트는 보호합니다. 마스크는 선택 사항이고 GPU 또는 CPU에서 실행됩니다.\n- **💡 이 팩의 skin beauty 워크플로우를 참고하세요.**\n\n**LC Skin Texture ✨ (BETA)**\n- 너무 매끈하게 나온 피부에 실제 피부 사진에서 가져온 진짜 모공 질감을 입힙니다(미세한 굴곡만 쓰고 색은 절대 쓰지 않습니다). \n- 선택 사항인 protect_mask는 디테일러가 작업한 영역을 건드리지 않게 합니다. 💡 저는 보통 업스케일러와 skin beauty 뒤에 두고, 시간을 아끼려고 같은 마스크를 씁니다\n\n**LC Skin Upscale**\n- 마스크된 피부 영역만 skin upscale 모델로 업스케일한 뒤 다시 합성합니다. 선택 사항인 \n- protect_mask는 디테일러가 작업한 영역을 건드리지 않게 합니다.",
               "src": "3f28209d",
               "srcTitle": "✨ Skin"
+            },
+            "pt-BR": {
+              "text": "Tom, textura e detalhe da pele, com máscara opcional.\n\n**LC Skin Beauty ✨**\n- Esfria, clareia e uniformiza a pele em LAB com presets, protegendo os realces, com máscara opcional. Roda na GPU ou na CPU.\n- **💡 veja o workflow de skin beauty neste pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adiciona textura de poros real à pele que saiu lisa demais, a partir de uma foto de pele real (só o relevo fino, nunca a cor). \n- O protect_mask opcional deixa as áreas dos detailers em paz. 💡 Eu costumo deixar isso depois do upscaler e do skin beauty e usar a mesma máscara para ganhar tempo\n\n**LC Skin Upscale**\n- Faz upscale só da área de pele mascarada com um modelo de upscale de pele e mescla de volta. Opcional \n- protect_mask deixa as áreas dos detailers em paz.\n",
+              "src": "3f28209d",
+              "srcTitle": "✨ Skin"
             }
           },
           "titles": {
             "en": "✨ Skin",
             "zh": "✨ 皮肤",
             "ja": "✨ スキン",
-            "ko": "✨ 피부"
+            "ko": "✨ 피부",
+            "pt-BR": "✨ Pele"
           }
         },
         "ue_properties": {
@@ -2891,13 +2927,19 @@
               "text": "사진을 리라이트하거나 depth map으로 깊이감을 더합니다.\n\n**LC Depth FX 🌫️**\n- depth map으로 대기 안개, 라이트 랩, 진짜 보케가 있는 피사계 심도를 만들고, 룩을 공유합니다.\n- depth 노드의 성배입니다. 마스크를 추가하면 더 사실적입니다\n\n**LC Lighting Control V2 🔦**\n- 스폿 또는 태양 조명 한두 개, 따뜻함, 컬러 젤, 하드 또는 소프트 캐스트 섀도로 이미지를 리라이트합니다.\n- 💡이 팩에 있는 lighting control 워크플로를 참고하세요\n",
               "src": "e9147814",
               "srcTitle": "🔦 Light & Depth"
+            },
+            "pt-BR": {
+              "text": "Reilumine uma imagem ou adicione profundidade a partir de um depth map.\n\n**LC Depth FX 🌫️**\n- Usa um depth map para névoa atmosférica, light wrap e profundidade de campo com bokeh de verdade, com visuais compartilhados.\n- o santo graal dos nodes de profundidade. adicione uma máscara para ainda mais realismo\n\n**LC Lighting Control V2 🔦**\n- Reilumina uma imagem com uma ou duas luzes spot ou de sol, temperatura, gelatinas de cor e sombras projetadas duras ou suaves.\n- 💡Veja o workflow de lighting control neste pack\n",
+              "src": "e9147814",
+              "srcTitle": "🔦 Light & Depth"
             }
           },
           "titles": {
             "en": "🔦 Light & Depth",
             "zh": "🔦 光照与景深",
             "ja": "🔦 ライトと深度",
-            "ko": "🔦 Light & Depth"
+            "ko": "🔦 Light & Depth",
+            "pt-BR": "🔦 Luz e profundidade"
           }
         },
         "ue_properties": {
@@ -3178,13 +3220,19 @@
               "text": "폰 카메라 룩, 필터, 텍스트, 워터마크.\n\n**LC Photo Style 📷**\n- 스타일 프리셋, 슬라이더, 강도 블렌드로 이미지에 폰 카메라 느낌을 줍니다.\n\n**LC Phone Filters 📱**\n- 폰 앱 필터 프리셋 37종(1977, Aden, Brooklyn 등)을 강도와 노드 위 와이프와 함께 제공합니다.\n\n**Legend Effects 🪄**\n- Legendaer에게 바치는 오마주: VHS TV, Pixelation, Digital Glitch, Night Vision, Blueprint, Frosted Glass, Gameboy, 가장자리를 지키는 블러, Morphology, Quantize. 룩을 고르면 그 설정만 표시됩니다.\n\n**LC Text Overlay**\n- 이미지 위에 텍스트를 그립니다. 위치는 드래그, 글자 크기와 색상도 조절합니다.\n\n**LC Watermark 💧**\n- 드래그로 위치를 정한 워터마크 이미지를 합성하며, 크기와 불투명도를 실시간으로 조절합니다. 투명 PNG는 watermark_mask를 통해 투명도가 유지됩니다.\n",
               "src": "5402281e",
               "srcTitle": "📱 Photo Looks & Overlays"
+            },
+            "pt-BR": {
+              "text": "Visuais de câmera de celular, filtros, texto e marcas d'água.\n\n**LC Photo Style 📷**\n- Dá a uma imagem cara de câmera de celular a partir de um preset de estilo, com sliders e mistura por força.\n\n**LC Phone Filters 📱**\n- 37 presets de filtros de apps de celular (1977, Aden, Brooklyn, etc.) com força e uma comparação deslizante no próprio node.\n\n**Legend Effects 🪄**\n- Em homenagem ao Legendaer: VHS TV, Pixelation, Digital Glitch, Night Vision, Blueprint, Frosted Glass, Gameboy, um desfoque que preserva bordas, Morphology e Quantize. Escolha um visual e só as configurações dele aparecem.\n\n**LC Text Overlay**\n- Desenha texto numa imagem com posição arrastável, tamanho de fonte e cor.\n\n**LC Watermark 💧**\n- Compõe uma imagem de marca d'água que você posiciona arrastando, com tamanho e opacidade ao vivo. PNGs transparentes mantêm a transparência pelo watermark_mask.\n",
+              "src": "5402281e",
+              "srcTitle": "📱 Photo Looks & Overlays"
             }
           },
           "titles": {
             "en": "📱 Photo Looks & Overlays",
             "zh": "📱 照片风格与叠加",
             "ja": "📱 Photo Looks & Overlays",
-            "ko": "📱 사진 룩 & 오버레이"
+            "ko": "📱 사진 룩 & 오버레이",
+            "pt-BR": "📱 Visuais de foto e sobreposições"
           }
         },
         "ue_properties": {
@@ -3524,13 +3572,19 @@
               "text": "# LC123 Examples - Image Tools & Post Processing\n\n이미지를 크기 조절하고, 배치로 묶고, 비교한 다음 마무리해요: 색, 필름, 렌즈, 피부, 빛.\n\n- 각 섹션의 모든 노드 예시와 짧은 설명이에요. 서로 연결돼 있지 않으니, 필요한 것만 골라 내 워크플로우에 넣으세요.\n- 💡 입력에 마우스를 올리면 툴팁이 떠요. 자세한 내용은 [README](https://github.com/lonecatone23/ComfyUI_LC123_nodes)에 있어요.\n\n**이 워크플로우에 있는 것:**\n- 📐 Size & Crop\n- 🖼️ Batch, Compare & Preview\n- 🎨 Color\n- 🔪 Detail\n- 🎞️ Film & Lens\n- ✨ Skin\n- 🔦 Light & Depth\n- 📱 Photo Looks & Overlays\n",
               "src": "14eb6c2b",
               "srcTitle": "About this workflow 👋"
+            },
+            "pt-BR": {
+              "text": "# LC123 Examples - Image Tools & Post Processing\n\nDimensione, faça batch e compare imagens, depois finalize: cor, filme, lente, pele e luz.\n\n- Estes são exemplos de todos os nodes de cada seção, com uma nota curta sobre o que cada um faz. Eles não estão ligados: coloque os que você precisa no seu próprio workflow.\n- 💡 Passe o mouse sobre qualquer entrada para ver a dica. Detalhes completos no [README](https://github.com/lonecatone23/ComfyUI_LC123_nodes).\n\n**Neste workflow:**\n- 📐 Tamanho e Recorte\n- 🖼️ Batch, Comparação e Preview\n- 🎨 Cor\n- 🔪 Detalhe\n- 🎞️ Filme e Lente\n- ✨ Pele\n- 🔦 Luz e Profundidade\n- 📱 Visuais de Foto e Sobreposições\n",
+              "src": "14eb6c2b",
+              "srcTitle": "About this workflow 👋"
             }
           },
           "titles": {
             "en": "About this workflow 👋",
             "zh": "关于这个工作流 👋",
             "ja": "このワークフローについて 👋",
-            "ko": "이 워크플로우에 대해 👋"
+            "ko": "이 워크플로우에 대해 👋",
+            "pt-BR": "Sobre este workflow 👋"
           }
         },
         "ue_properties": {
@@ -3588,13 +3642,19 @@
               "text": "\n### 📐 Aspect Ratio Simplifier\n\n| 위젯 | 기능 |\n|--------|----------------|\n| **max_resolution** | 원하는 **최대 처리 해상도**까지 낮추세요. 💡 VRAM을 아낄 수 있습니다|\n| **resolution_source** | **image/mask** = 입력 크기 사용 · **custom / preset** = 종횡비 또는 직접 입력한 W/H 사용. |\n| **aspect_ratio** | SNS 스타일 프리셋 (또는 `custom`). |\n| **custom_width / custom_height** | 프리셋이 `custom`일 때의 목표 크기. |\n| **swap_dimensions** | 선택한 크기의 가로와 세로를 맞바꿉니다. |\n| **upscale_method** | 리샘플 필터 (nearest-exact, lanczos 등). |\n| **proportion** | 맞추는 방식: crop, stretch, resize, pad, total_pixels. |\n| **crop_location** | crop/pad의 기준 위치 (center, top, bottom, left, right). |\n| **pad_color** | proportion이 pad일 때 채울 RGB 색. |\n| **divisible_by** | 출력 크기를 배수(예: 8)로 맞춥니다. |\n| **batch_size** | 빈 latent 출력의 배치 수. |",
               "src": "7c863429",
               "srcTitle": "📐 Aspect Ratio Simplifier"
+            },
+            "pt-BR": {
+              "text": "\n### 📐 Aspect Ratio Simplifier\n\n| Widget | O que faz |\n|--------|----------------|\n| **max_resolution** | Abaixe para a **resolução máxima de processamento** que você quer. 💡 Economiza VRAM|\n| **resolution_source** | **image/mask** = usa o tamanho da entrada · **custom / preset** = usa a proporção ou L/A personalizados. |\n| **aspect_ratio** | preset estilo redes sociais (ou `custom`). |\n| **custom_width / custom_height** | Tamanho alvo quando o preset é `custom`. |\n| **swap_dimensions** | Troca largura e altura do tamanho escolhido. |\n| **upscale_method** | Filtro de reamostragem (nearest-exact, lanczos, etc.). |\n| **proportion** | Como encaixar: crop, stretch, resize, pad, total_pixels. |\n| **crop_location** | Âncora para crop/pad (center, top, bottom, left, right). |\n| **pad_color** | Cor RGB de preenchimento quando proportion é pad. |\n| **divisible_by** | Arredonda o tamanho de saída para um múltiplo (ex.: 8). |\n| **batch_size** | Quantidade do batch para a saída de latent vazio. |",
+              "src": "7c863429",
+              "srcTitle": "📐 Aspect Ratio Simplifier"
             }
           },
           "titles": {
             "en": "📐 Aspect Ratio Simplifier",
             "zh": "📐 Aspect Ratio Simplifier",
             "ja": "📐 Aspect Ratio Simplifier",
-            "ko": "📐 Aspect Ratio Simplifier"
+            "ko": "📐 Aspect Ratio Simplifier",
+            "pt-BR": "📐 Aspect Ratio Simplifier"
           }
         },
         "ue_properties": {
@@ -3652,13 +3712,19 @@
               "text": "**크기:**\n- **VRAM**이 부족하면 **max resolution**을 낮추세요.\n- 🗑️ in, 🗑️ out. 품질 좋은 이미지를 쓰세요.\n- 종횡비와 메가픽셀이 필요하면 **LC Get Image 📐**를 쓰세요.\n- ⚠️ 원본 크기를 확인하세요. 이미지가 작은데 **use image aspect ratio**가 켜져 있으면 그 크기로 처리됩니다.\n\n**비율**\n- 여러 이미지를 합칠 때는 **resize**를, 🥅 ControlNet이 필요할 때는 **crop**을 쓰세요.\n\n**I2I도 되긴 *하지만*…** Image Reference를 망칩니다. 가끔만 쓰세요.\n- 💡 저는 Image Reference나 ControlNet 같은 경직됨 없이 이미지의 기본 구도만 원할 때가 아니면 건드리지 않습니다.",
               "src": "8570fc38",
               "srcTitle": "💡Hints:"
+            },
+            "pt-BR": {
+              "text": "**Tamanho:**\n- Abaixe **max resolution** se estiver com pouca **VRAM.**\n- 🗑️ entra, 🗑️ sai. Use imagens de boa qualidade.\n- Use **LC Get Image 📐** quando precisar de proporção e megapixels.\n- ⚠️ Fique de olho no tamanho original. Se a imagem for pequena e **use image aspect ratio** estiver ligado, ela vai ser processada nesse tamanho.\n\n**Proportion**\n- Use **resize** ao combinar várias imagens. Use **crop** quando quiser 🥅 ControlNet.\n\n**I2I funciona, *mas*…** ele bagunça o Image Reference. Use com moderação.\n- 💡 Eu nunca mexo nele, a não ser que eu queira a composição básica da imagem sem a rigidez que o Image Reference ou o ControlNet me dão.",
+              "src": "8570fc38",
+              "srcTitle": "💡Hints:"
             }
           },
           "titles": {
             "en": "💡Hints:",
             "zh": "💡提示：",
             "ja": "💡ヒント:",
-            "ko": "💡힌트:"
+            "ko": "💡힌트:",
+            "pt-BR": "💡Dicas:"
           }
         },
         "ue_properties": {

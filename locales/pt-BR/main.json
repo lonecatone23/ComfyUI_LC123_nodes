@@ -1,0 +1,112 @@
+{
+  "settings": {
+    "LC123_Tooltips_Below": {
+      "name": "Mostrar dicas abaixo do cursor",
+      "tooltip": "As dicas abrem abaixo e à direita do ponteiro, para não cobrir o widget que você está ajustando. Desligado = posição padrão do ComfyUI (acima do ponteiro)."
+    },
+    "LC123_Connections_FX": {
+      "name": "Connection FX",
+      "tooltip": "Enquanto você arrasta um fio, cada socket em que ele pode conectar brilha na cor do socket. Anéis pulsam e ficam mais fortes conforme você chega perto."
+    },
+    "LC123_Connections_FXReach": {
+      "name": "Alcance do Connection FX (px)",
+      "tooltip": "Quão perto (em pixels de tela) o cursor precisa estar para um socket começar a pulsar."
+    },
+    "LC123_Connections_FXZoomGlow": {
+      "name": "Brilho do Connection FX com zoom afastado (%)",
+      "tooltip": "Quanto mais forte cada socket válido brilha quando o zoom está afastado. 0 = igual ao zoom de 100%."
+    },
+    "LC123_Align_Enabled": {
+      "name": "Ferramenta Align",
+      "tooltip": "Liga ou desliga toda a ferramenta Align, incluindo o botão de logo na barra de cima. Ligada, o botão de logo (cinza claro = ligado, cinza escuro = desligado) ativa o Align no workflow aberto, e isso é salvo com o workflow."
+    },
+    "LC123_Align_Rulers": {
+      "name": "Réguas",
+      "tooltip": "Réguas nas bordas de cima e da esquerda enquanto o Align está ligado. Clique esquerdo = linha de node, clique direito = linha de grupo, clique de novo num marcador para removê-lo, arraste um marcador para movê-lo."
+    },
+    "LC123_Align_RevealDistance": {
+      "name": "Distância para mostrar a linha (px)",
+      "tooltip": "As linhas da régua ficam invisíveis até o cursor, ou algo que você arrasta, chegar a essa distância (pixels de tela). Elas aparecem aos poucos conforme você chega perto."
+    },
+    "LC123_Align_SnapItems": {
+      "name": "Também encaixar em outros nodes e grupos",
+      "tooltip": "Também encaixa nas bordas e centros de outros nodes e grupos (sem linha visível para esses). Desligado = encaixa só nas linhas da régua. A distância de encaixe é o Snap to grid do ComfyUI (Lite Graph > Canvas)."
+    },
+    "LC123_Performance_HalfRes": {
+      "name": "Prévias em meia resolução",
+      "tooltip": "Desenha as prévias de FX no node com metade do tamanho da caixa de imagem. Os sockets de saída continuam em resolução total."
+    },
+    "LC123_Performance_ClampEdge": {
+      "name": "Limitar o lado maior",
+      "tooltip": "Reduz as texturas de prévia de FX no node para o Max edge (abaixo)."
+    },
+    "LC123_Performance_MaxEdge": {
+      "name": "Max edge (px)",
+      "tooltip": "Usado quando Limitar o lado maior está ligado."
+    },
+    "LC123_Performance_SkipCollapsed": {
+      "name": "Sem prévia quando recolhido",
+      "tooltip": "Não desenha imagens no node para nodes de FX recolhidos."
+    },
+    "LC123_Performance_HidePreviews": {
+      "name": "Esconder prévias de FX no node",
+      "tooltip": "Esconde todas as prévias de FX de imagem LC no node. Compare / Split / Overlay continuam iguais."
+    },
+    "LC123_Performance_RecentColors": {
+      "name": "Cores recentes",
+      "tooltip": "Mostra suas últimas 8 cores personalizadas no menu Colors do clique direito (adiciona um seletor Custom se o Custom Scripts não estiver instalado)."
+    },
+    "LC123_Performance_SkinBeautyFullPreview": {
+      "name": "Prévia completa no Skin Beauty",
+      "tooltip": "O LC Skin Beauty mantém a prévia no node em qualidade total (sem meia resolução, sem limite)."
+    },
+    "LC123_Performance_LoraInfoButton": {
+      "name": "Botão de info no LoRA loader",
+      "tooltip": "Mostra o botão ℹ de info em cada linha do LC LoRA Loader. Lê as trigger words dos próprios metadados do arquivo LoRA, sem acesso à rede. Desligue para deixar as linhas mais limpas."
+    },
+    "LC123_Performance_PreviewMinSize": {
+      "name": "Distância da prévia (px)",
+      "tooltip": "As prévias de imagem no node desligam quando você afasta o zoom a ponto de ficarem menores que isso na tela, do mesmo jeito que o texto dos nodes. Prévias menores desligam primeiro. 0 = sempre desenhar."
+    },
+    "LC123_Housekeeping_NuisanceFolders": {
+      "name": "Apagar pastas inúteis",
+      "tooltip": "Apaga pastas inúteis criadas na inicialização (se estiverem vazias)."
+    },
+    "LC123_Optimization_PackUsage": {
+      "name": "Relatório de uso dos node packs",
+      "tooltip": "Varre sua pasta de workflows do ComfyUI e lê cada workflow salvo (subgraphs incluídos) para ver quais node packs instalados eles realmente usam. Lista os packs que nenhum workflow usa, os que só um ou dois usam, e os nodes que seus workflows precisam e nenhum pack instalado oferece. Só leitura: nada é alterado ou desinstalado."
+    },
+    "LC123_Optimization_FastCancel": {
+      "name": "Cancelamento rápido",
+      "tooltip": "O Cancel para uma execução em uma fração de step, em vez de esperar o step inteiro terminar (modelos pesados, USDU, vídeo). Cada bloco do modelo confere o botão Cancel. Funciona com qualquer sampler, nada para ligar."
+    },
+    "LC123_Optimization_FreeTextEncoder": {
+      "name": "Liberar o text encoder antes do sampling",
+      "tooltip": "Quando o sampling começa, qualquer text encoder grande (1 GB ou mais) ainda na VRAM vai para a RAM, assim o modelo de difusão fica com a placa inteira. O maior ganho é no H3 e no Krea 2. Um prompt novo recarrega o encoder da RAM em um ou dois segundos."
+    },
+    "LC123_Optimization_Report": {
+      "name": "Relatório de otimização do Comfy",
+      "tooltip": "Move o canvas sozinho por alguns segundos, mede o tempo do que cada pack instalado desenha e executa, varre os arquivos deles e lista o que deixa o canvas lento, do maior para o menor. Nada é alterado."
+    },
+    "LC123_Optimization_SystemCheck": {
+      "name": "Relatório de otimização do sistema e dos modelos",
+      "tooltip": "Testa esta máquina (placa de vídeo, memória, disco e quais speed-ups realmente funcionam aqui: pequenos testes ao vivo na GPU, uns 10 segundos), depois diz quais arquivos de modelo combinam com ela: o que procurar, o que evitar e escolhas exatas com links de download para os modelos base testados. Falta Sage, Triton ou Comfy Kitchen? Ele mostra links para builds que combinam com a sua placa. Nada é alterado ou instalado."
+    },
+    "LC123_Notes_RequiresVision": {
+      "name": "Precisa do LC Vision para traduzir",
+      "tooltip": "Note language e Translate all notes usam um modelo do LC Vision para traduzir. Notas e link cards funcionam sem ele."
+    },
+    "LC123_Notes_Language": {
+      "name": "Idioma das notas",
+      "tooltip": "Idioma em que as LC Notes abrem. Uma nota sem essa tradução mostra o texto original."
+    },
+    "LC123_Notes_LinkCards": {
+      "name": "Link cards",
+      "tooltip": "Uma linha só com @[card](https://…) numa LC Note mostra a página como um card: imagem, site, título e descrição. @[card: sua legenda](https://…) adiciona sua própria legenda. Links comuns continuam comuns. O ComfyUI lê a página de cada card uma vez para pegar o título e a imagem, e a imagem carrega daquele site. Desligado = os cards aparecem como links comuns."
+    },
+    "LC123_Notes_TranslateAll": {
+      "name": "Traduzir todas as notas",
+      "tooltip": "Traduz cada LC Note do workflow aberto (subgraphs também) para o Idioma das notas acima, uma depois da outra, e então as mostra nele. Notas que já estão nesse idioma, ou com tradução em dia, são puladas. Precisa do LC Vision instalado. Só LC Notes são alteradas; outras notas ficam como estão. Continua mesmo se você fechar as configurações (uma pílula embaixo mostra o progresso). Salve o workflow depois para manter."
+    }
+  }
+}

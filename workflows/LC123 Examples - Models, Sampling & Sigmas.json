@@ -42,13 +42,19 @@
               "text": "내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러옵니다. 💡 먼저 Optimization Report를 실행하세요 (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- 내 카드에 맞는 모델, 텍스트 인코더, VAE를 불러오고 그 카드에서 통하는 속도 향상을 적용합니다. 추천 파일은 첫 실행 때 다운로드합니다. Krea 2(Turbo와 Raw), SDXL, Illustrious, Pony 등을 지원하며, 그 외 모델은 Custom으로 쓸 수 있습니다.\n\n**LC Model Optimizer (pipe) ⚡**\n- LC Model Optimizer와 같고, LC_PIPE 출력이 추가됩니다(model 2는 Ideogram 4의 두 번째 모델을 담습니다).\n\n**LC Model Optimizer Video ⚡**\n- 비디오 버전: MiniMax H3와 LTX 2.5 / 2.3용 모델, 텍스트 인코더, 비디오 및 오디오 VAE, latent 업스케일러.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- LC Model Optimizer Video와 같고, LC_PIPE 출력이 추가됩니다(vae 2는 오디오 VAE를 담습니다).\n\n**LC Dual Model Optimizer ⚡⚡**\n- 같은 계열의 모델 두 개를 한 노드에서 불러옵니다. 각각 텍스트 인코더가 있고, VAE, 오디오 VAE, latent 업스케일러는 공유합니다. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high noise와 low noise이며, 짝이 맞는지 검사합니다. 각 모델 옆의 스위치로 끌 수 있습니다.\n\n**LC Model Optimizer (passthrough) ⚡**\n- 가속만, 직접 사용하는 로더의 모델(wildcard 모델 전환기 등)에 적용합니다. 계열을 고르면 그 계열의 모든 finetune이 같은 가속을 받습니다. 추천, 다운로드, 파일 검사는 없습니다.\n\n**(Down)load MOSSFET VAE**\n- MOSS Image용 MOSSFET VAE: 같은 이미지가 더 선명해지고 피부도 좋아집니다. **VAE Decode**에 연결하세요.\n- 첫 실행 때 다운로드합니다(0.93 GB).\n",
               "src": "2df2cf59",
               "srcTitle": "⚡ Model Optimizer"
+            },
+            "pt-BR": {
+              "text": "Carrega o modelo, o text encoder e o VAE que combinam com a sua placa. 💡 Rode o Optimization Report primeiro (Settings > LC Settings ⚙️ > Optimization).\n\n**LC Model Optimizer ⚡**\n- Carrega o modelo, o text encoder e o VAE que combinam com a sua placa, com as acelerações que funcionam nela. Baixa os arquivos recomendados na primeira execução. Cobre Krea 2 (Turbo e Raw), SDXL, Illustrious, Pony e mais, além de Custom para qualquer outro modelo.\n\n**LC Model Optimizer (pipe) ⚡**\n- O mesmo que o LC Model Optimizer, mais uma saída LC_PIPE (o model 2 leva o segundo modelo do Ideogram 4).\n\n**LC Model Optimizer Video ⚡**\n- A versão de vídeo: modelo, text encoder, VAE de vídeo e de áudio e latent upscaler para MiniMax H3 e LTX 2.5 / 2.3.\n\n**LC Model Optimizer Video (pipe) ⚡**\n- O mesmo que o LC Model Optimizer Video, mais uma saída LC_PIPE (o vae 2 leva o VAE de áudio).\n\n**LC Dual Model Optimizer ⚡⚡**\n- Dois modelos de uma família num node só, cada um com seu próprio text encoder, mais o VAE, o VAE de áudio e o latent upscaler compartilhados. MiniMax H3: model 1 = FL2VA, model 2 = Ref2VA. Wan 2.2: high e low noise, com uma checagem de que formam um par compatível. A chave ao lado de cada modelo desliga ele.\n\n**LC Model Optimizer (passthrough) ⚡**\n- Só as acelerações, para um modelo vindo do seu próprio loader (um seletor de modelos por wildcard, etc.). Escolha a família e todo finetune dela recebe as mesmas acelerações. Sem escolhas de arquivo, downloads nem checagens de arquivo.\n\n**(Down)load MOSSFET VAE**\n- O VAE MOSSFET para o MOSS Image: a mesma imagem, mais nítida, com pele melhor. Conecte no **VAE Decode**.\n- Baixa na primeira execução (0.93 GB).\n",
+              "src": "2df2cf59",
+              "srcTitle": "⚡ Model Optimizer"
             }
           },
           "titles": {
             "en": "⚡ Model Optimizer",
             "zh": "⚡ Model Optimizer",
             "ja": "⚡ Model Optimizer",
-            "ko": "⚡ Model Optimizer"
+            "ko": "⚡ Model Optimizer",
+            "pt-BR": "⚡ Model Optimizer"
           }
         },
         "ue_properties": {
@@ -476,13 +482,19 @@
               "text": "노드 하나로 LoRA를 몇 개든 불러와요.\n\n**LC LoRA Loader 🎚️**\n- 노드 하나에서 LoRA를 몇 개든 적용해요. 행마다 enable, strength, 드래그로 순서 변경이 있어요.\n- 하나씩 위로 올릴 필요 없이 노드 화면에서 바로 순서를 바꿔요\n- 마지막으로 있던 폴더를 기억해서 카테고리를 일일이 스크롤하지 않아도 돼요\n- ℹ️ 버튼을 클릭하면 트리거 단어가 나오고, 하나를 클릭하면 복사돼요. \n\n**LC LoRA Loader Stack 🎚️**\n- 위와 같지만, 여러 model과 clip 경로를 넘나들도록 설계됐어요 (예: MiniMax나 테스트용)\n- LORA_STACK으로 출력해요.\n- *대부분의* 다른 LoRA 스택에도 연결돼서 트리거 단어 로더 등과 함께 쓸 수 있어요.\n\n**LC Apply LoRA Stack 🎚️**\n- LC LoRA Loader Stack(또는 다른 팩)의 LORA_STACK을 model 및/또는 clip에 적용해요.\n\n",
               "src": "eb5d5be9",
               "srcTitle": "🎚️ LoRAs"
+            },
+            "pt-BR": {
+              "text": "Quantas LoRAs quiser num node só.\n\n**LC LoRA Loader 🎚️**\n- Aplica quantas LoRAs quiser num node só, com enable, strength e arrastar para reordenar em cada linha.\n- Reorganize a ordem na face do node em vez de ter que subir uma por uma\n- Lembra a última pasta em que você estava, para não precisar rolar pelas categorias\n- clique no botão ℹ️. As trigger words aparecem, depois clique numa para copiar. \n\n**LC LoRA Loader Stack 🎚️**\n- Igual ao de cima, mas feito para atravessar vários caminhos de model e clip (ex.: MiniMax ou testes)\n- sai como LORA_STACK.\n- também encaixa na *maioria* das outras pilhas de LoRA, então funciona com loaders de trigger words, etc.\n\n**LC Apply LoRA Stack 🎚️**\n- Aplica um LORA_STACK do LC LoRA Loader Stack (ou de qualquer pack) ao model e/ou clip.\n",
+              "src": "eb5d5be9",
+              "srcTitle": "🎚️ LoRAs"
             }
           },
           "titles": {
             "en": "🎚️ LoRAs",
             "zh": "🎚️ LoRAs",
             "ja": "🎚️ LoRAs",
-            "ko": "🎚️ LoRAs"
+            "ko": "🎚️ LoRAs",
+            "pt-BR": "🎚️ LoRAs"
           }
         },
         "ue_properties": {
@@ -709,13 +721,19 @@
               "text": "프롬프트가 들어가고, conditioning이 나와요.\n\n**LC Positive**\n- 포지티브 프롬프트 텍스트 상자.\n\n**LC Negative**\n- 네거티브 프롬프트 텍스트 상자.\n\n**Prompt to Conditioning**\n- 텍스트 프롬프트를 CLIP conditioning으로 인코딩해요.\n\n**LC Prompt to Conditioning + Zero**\n- 프롬프트를 conditioning으로 인코딩하고, 네거티브용으로 0으로 채운 복사본도 함께 출력해요.\n\n**LC Reference Latent**\n- Flux2 Klein_9b용으로 설계됐어요\n- conditioning에 reference latent를 최대 8개까지 붙여요.\n\n",
               "src": "74ca6537",
               "srcTitle": "📝 Conditioning"
+            },
+            "pt-BR": {
+              "text": "Prompts entram, conditioning sai.\n\n**LC Positive**\n- Uma caixa de texto de prompt positivo.\n\n**LC Negative**\n- Uma caixa de texto de prompt negativo.\n\n**Prompt to Conditioning**\n- Codifica um prompt de texto em conditioning CLIP.\n\n**LC Prompt to Conditioning + Zero**\n- Codifica um prompt em conditioning e também sai uma cópia zerada para o negativo.\n\n**LC Reference Latent**\n- Feito para o Flux2 Klein_9b\n- Anexa até oito latents de referência ao conditioning.\n",
+              "src": "74ca6537",
+              "srcTitle": "📝 Conditioning"
             }
           },
           "titles": {
             "en": "📝 Conditioning",
             "zh": "📝 Conditioning",
             "ja": "📝 Conditioning",
-            "ko": "📝 Conditioning"
+            "ko": "📝 Conditioning",
+            "pt-BR": "📝 Conditioning"
           }
         },
         "ue_properties": {
@@ -1039,13 +1057,19 @@
               "text": "steps, step swap, denoise, CFG, sampler, scheduler를 한 곳에서 설정합니다.\n\n**LC Sampler Configure**\n- 듀얼 패스 sampler 설정을 한곳에 모았습니다: steps, swap point, detailer steps, denoise, CFGs, sampler, scheduler.\n\n**LC Sampler Configure Simple**\n- CFG 하나, step swap 없는 싱글 패스 sampler 설정입니다.\n\n**LC Sampler Configure (pipe)**\n- 선택적 pipe 입력과 pipe 출력이 있는 듀얼 패스 sampler 설정입니다.\n\n**LC Sampler Configure Simple (pipe)**\n- LC_PIPE에서 읽고 LC_PIPE에 쓰는 단순 sampler 설정입니다.\n\n**LC Sampler Configure Pipe Out**\n- LC_PIPE를 풀어서 sampler configure 소켓과 latent로 내보냅니다.\n\n**LC Sampler Scheduler ⚙️**\n- sampler와 scheduler를 한 번만 고르고 모든 KSampler에 연결하면, 전부 함께 바뀝니다.\n",
               "src": "a84ef3e4",
               "srcTitle": "⚙️ Sampler Configure"
+            },
+            "pt-BR": {
+              "text": "Um lugar só para steps, troca de step, denoise, CFG, sampler e scheduler.\n\n**LC Sampler Configure**\n- Configurações centrais de sampler em duas passadas: steps, ponto de troca, steps do detailer, denoise, CFGs, sampler e scheduler.\n\n**LC Sampler Configure Simple**\n- Configurações de sampler de uma passada, com um CFG e sem troca de step.\n\n**LC Sampler Configure (pipe)**\n- Configurações de sampler em duas passadas com pipe de entrada opcional e pipe de saída.\n\n**LC Sampler Configure Simple (pipe)**\n- Configurações simples de sampler que leem e gravam num LC_PIPE.\n\n**LC Sampler Configure Pipe Out**\n- Desempacota um LC_PIPE nos sockets do sampler configure, mais o latent.\n\n**LC Sampler Scheduler ⚙️**\n- Escolha o sampler e o scheduler uma vez e ligue em todos os KSamplers, para todos mudarem juntos.\n",
+              "src": "a84ef3e4",
+              "srcTitle": "⚙️ Sampler Configure"
             }
           },
           "titles": {
             "en": "⚙️ Sampler Configure",
             "zh": "⚙️ Sampler Configure",
             "ja": "⚙️ Sampler Configure",
-            "ko": "⚙️ Sampler Configure"
+            "ko": "⚙️ Sampler Configure",
+            "pt-BR": "⚙️ Configurar o sampler"
           }
         },
         "ue_properties": {
@@ -1619,13 +1643,19 @@
               "text": "sigma 스케줄을 만들고, 그리고, 리샘플하고, 나눕니다.\n\n**LC Sigmas (BETA)**\n- 1패스와 2패스 샘플링을 모두 처리하는 스케줄러입니다. sigma 곡선 프리셋(base, beta, flowmatch, hyperbolic, gaussian, 저장해 둔 곡선)을 그래프를 드래그해 구부릴 수 있고, step swap, denoise, 두 번째 패스의 continue 또는 renoise, sigma shift를 지원합니다. 일반 샘플러 이름과 RES4LYF / ClownShark 샘플러 이름을 모두 받습니다.\n\n**LC Sigma Curve**\n- 노드 위에 직접 sigma 곡선을 그려 저장하고 다시 쓸 수 있습니다.\n\n**LC Sigma Resample**\n- 시작과 끝 sigma는 유지한 채 sigma 곡선을 새 step 수로 리샘플합니다 (LCChangeStepCount로도 등록되어 있습니다).\n\n**LC Basic Scheduler**\n- 전체 step 수에 대한 sigma를 출력합니다(denoise 없음). 듀얼 패스 샘플링을 위해 LC Split Sigmas (Advanced)에 연결하도록 만들었습니다.\n\n**LC Split Sigmas (Advanced)**\n- swap step을 기준으로 sigma 곡선을 high와 low 두 묶음으로 나눕니다.\n\n**LC Split Sigma Scheduler**\n- 듀얼 모델 SamplerCustomAdvanced를 위해 두 모델 사이에서 sigma를 나눕니다.\n\n**LC Denoise 💉**\n- 1에서 denoise 값을 뺀 만큼의 latent 노이즈를 주입합니다. 샘플러에 주는 것과 같은 denoise를 그대로 씁니다.\n",
               "src": "e3f0328c",
               "srcTitle": "📉 Sigmas"
+            },
+            "pt-BR": {
+              "text": "Monte, desenhe, reamostre e divida o cronograma de sigmas.\n\n**LC Sigmas (BETA)**\n- Um scheduler para sampling de uma e de duas passadas: presets de curva de sigma (base, beta, flowmatch, hyperbolic, gaussian, suas curvas salvas) que você pode entortar arrastando o gráfico, troca de step, denoise, continue ou renoise na segunda passada, e sigma shift. Aceita nomes de samplers comuns e RES4LYF / ClownShark.\n\n**LC Sigma Curve**\n- Desenhe uma curva de sigma personalizada no node, salve e reutilize.\n\n**LC Sigma Resample**\n- Reamostra uma curva de sigma para uma nova contagem de steps mantendo o sigma de início e de fim (também registrado como LCChangeStepCount).\n\n**LC Basic Scheduler**\n- Sai com os sigmas para a contagem total de steps (sem denoise), feito para alimentar o LC Split Sigmas (Advanced) no sampling de duas passadas.\n\n**LC Split Sigmas (Advanced)**\n- Divide curvas de sigma num step de troca em um conjunto high e um low.\n\n**LC Split Sigma Scheduler**\n- Divide os sigmas entre dois modelos para um SamplerCustomAdvanced de dois modelos.\n\n**LC Denoise 💉**\n- Injeta ruído no latent escalado para 1 menos o seu valor de denoise, usando o mesmo denoise que você dá ao sampler.\n",
+              "src": "e3f0328c",
+              "srcTitle": "📉 Sigmas"
             }
           },
           "titles": {
             "en": "📉 Sigmas",
             "zh": "📉 Sigmas",
             "ja": "📉 Sigmas",
-            "ko": "📉 Sigmas"
+            "ko": "📉 Sigmas",
+            "pt-BR": "📉 Sigmas"
           }
         },
         "ue_properties": {
@@ -2177,13 +2207,19 @@
               "text": "더 빠른 샘플링과 더 섬세한 디테일을 샘플러에 연결해서 사용합니다.\n\n**LC Speed Boost (BETA) 🚀**\n- 같은 품질로 샘플링이 약 2배 빨라집니다 (SDXL / Pony / Illustrious는 약 1.4배). 그림을 절반 크기로 시작해서 중간에 원래 크기로 키웁니다. high pass 샘플러에 연결하세요.\n\n**LC Speed Boost 🚀 KSampler (BETA)**\n- Speed Boost가 내장된 KSampler입니다. 입력은 같고, 다른 샘플러에 이어 쓸 수 있도록 start / end at step이 추가됐습니다. ClownShark (RES4LYF) 샘플러를 지원합니다.\n\n**LC Detail Daemon (BETA)**\n- 원래 Detail Daemon 스케줄에 따라 일부 steps 구간 동안 모델에게 노이즈를 조금 숨겨서 세밀한 디테일을 추가합니다. Look only(기본값), classic, keep structure 모드가 있습니다. 샘플러 버전이며 low pass 샘플러에 연결합니다.\n\n**LC Detail Daemon (model) (BETA)**\n- 같은 Detail Daemon을 model patch로 만든 버전으로, 일반 KSampler용입니다.\n",
               "src": "4dc425d9",
               "srcTitle": "🚀 Speed & Detail"
+            },
+            "pt-BR": {
+              "text": "Sampling mais rápido e detalhe mais fino, ligados nos samplers.\n\n**LC Speed Boost (BETA) 🚀**\n- Sampling cerca de 2x mais rápido (cerca de 1,4x em SDXL / Pony / Illustrious), mesma qualidade: a imagem começa na metade do tamanho e cresce até o tamanho total no meio do caminho. Ligue no sampler do high pass.\n\n**LC Speed Boost 🚀 KSampler (BETA)**\n- Um KSampler com o Speed Boost embutido. Mesmas entradas, mais start / end at step para encadear em outro sampler. Aceita samplers do ClownShark (RES4LYF).\n\n**LC Detail Daemon (BETA)**\n- Adiciona detalhe fino escondendo um pouco do ruído do modelo durante uma janela dos steps, na programação original do Detail Daemon. Modos look only (padrão), classic e keep structure. Versão sampler. Vai no sampler do low pass.\n\n**LC Detail Daemon (model) (BETA)**\n- O mesmo Detail Daemon como patch de modelo, para um KSampler comum.\n",
+              "src": "4dc425d9",
+              "srcTitle": "🚀 Speed & Detail"
             }
           },
           "titles": {
             "en": "🚀 Speed & Detail",
             "zh": "🚀 速度与细节",
             "ja": "🚀 スピード & ディテール",
-            "ko": "🚀 속도 & 디테일"
+            "ko": "🚀 속도 & 디테일",
+            "pt-BR": "🚀 Velocidade e detalhe"
           }
         },
         "ue_properties": {
@@ -2520,13 +2556,19 @@
               "text": "# LC123 Examples - Models, Sampling & Sigmas\n\n내 GPU에 맞는 모델을 로드하고, 샘플러를 한 번 설정하고, sigma를 다듬으세요.\n\n- 각 섹션의 모든 노드 예제와 그 역할에 대한 짧은 메모입니다. 연결되어 있지 않으니 필요한 것만 골라 직접 만든 워크플로우에 넣으세요.\n- 💡 입력 위에 마우스를 올리면 툴팁이 나옵니다. 자세한 내용은 [README](https://github.com/lonecatone23/ComfyUI_LC123_nodes)를 보세요.\n\n**이 워크플로우에 포함된 것:**\n- ⚡ Model Optimizer\n- 🎚️ LoRAs\n- 📝 Conditioning\n- ⚙️ Sampler Configure\n- 📉 Sigmas\n- 🚀 Speed & Detail\n",
               "src": "d8c3d12d",
               "srcTitle": "About this workflow 👋"
+            },
+            "pt-BR": {
+              "text": "# LC123 Examples - Models, Sampling & Sigmas\n\nCarregue o modelo certo para sua placa, configure os samplers uma vez e molde os sigmas.\n\n- Estes são exemplos de todos os nodes de cada seção, com uma nota curta sobre o que cada um faz. Eles não estão ligados: coloque os que você precisa no seu próprio workflow.\n- 💡 Passe o mouse sobre qualquer entrada para ver a dica. Detalhes completos no [README](https://github.com/lonecatone23/ComfyUI_LC123_nodes).\n\n**Neste workflow:**\n- ⚡ Model Optimizer\n- 🎚️ LoRAs\n- 📝 Conditioning\n- ⚙️ Sampler Configure\n- 📉 Sigmas\n- 🚀 Velocidade e Detalhe\n",
+              "src": "d8c3d12d",
+              "srcTitle": "About this workflow 👋"
             }
           },
           "titles": {
             "en": "About this workflow 👋",
             "zh": "关于这个工作流 👋",
             "ja": "このワークフローについて 👋",
-            "ko": "이 워크플로우에 대해 👋"
+            "ko": "이 워크플로우에 대해 👋",
+            "pt-BR": "Sobre este workflow 👋"
           }
         },
         "ue_properties": {
@@ -2584,13 +2626,19 @@
               "text": "## ⚡ LC Model Optimizer (로더 + 속도 향상)\n\n**Model Optimization Report**\n\n- System & Model Optimization Report는 내 컴퓨터에 뭐가 맞는지 알려줍니다.\n- LC Model Optimizer는 그것을 설정해 줍니다. 모델, 텍스트 인코더, VAE 로더를 대체합니다.\n\n**LC Model Optimizer ⚡**\n\n*작동 방식*\n\n- 기본 모델과 목표(Quality / Optimal / Fast, 리포트와 동일)를 고르세요.\n- 모든 파일은 기본적으로 ★ Recommended입니다: 리포트가 이 컴퓨터에 맞춰 고른 파일입니다. 리포트가 아직 없다면 Comfy의 기본 파일을 쓰고, 노드에 먼저 리포트를 돌리라는 💡⚠️ 배너가 뜹니다.\n- 파일을 클릭하면 검색창과 함께 폴더를 탐색할 수 있습니다. 목록 맨 위에는:\n    - **★ Recommended** (그리고 실제로 쓸 파일 이름). **★⬇**는 아직 디스크에 없다는 뜻입니다: 클릭하면 다운로드됩니다.\n    - **★ My releases**: 해당 기본 모델용 제 릴리스(예: ★ Krealism V3.1)로, 리포트가 내 목표에 추천하는 형식입니다.\n    - **★ Author pick:** 이 워크플로 작성자가 고른 파일(있을 경우).\n    - **From checkpoint / None**\n    - **⬇ Download:** 아직 없는 추천 파일입니다. 직접 고르지 않으면 아무것도 다운로드되지 않습니다. 다음 실행 때 다운로드되고, 이후 선택기가 실제 파일 이름으로 바뀝니다.\n    - **On disk for this model:** 기본 모델과 맞는 내 파일들로, 모델 › 버전 › 형식별로 묶여 있습니다.\n    - 그다음 내 모든 폴더가 나오므로 커스텀 모델도 됩니다.\n\n**직접 파일 고르기.**\n- 파인튜닝 모델도 됩니다: 내 파일을 골라도 속도 향상은 그대로 적용됩니다.\n- **Custom** (그 밖의 모든 모델): ★ Recommended, 다운로드, 추정치, 파일 검사는 지원 안 됨으로 표시됩니다 (해당 데이터가 없습니다). 속도 향상은 그대로 적용됩니다.\n- clip_type (Custom 전용): 텍스트 인코더를 로드하는 방식. 인코더가 위 모델 중 하나와 맞으면 auto로 작동하고, 아니면 직접 설정하세요 (예: Chroma는 chroma).\n- GGUF: ComfyUI-GGUF로 로드합니다. 거부된 GGUF(예: krea2 태그)는 calcuis gguf 팩이 있으면 그쪽으로 폴백합니다.\n\n**속도 향상 (Auto)**\n\n- Attention: 이 컴퓨터에서 리포트 테스트를 통과한 경우에만 Sage (또는 Flash).\n    - ⚠️ .bat에 --use-sage-attention을 넣지 마세요. 모든 모델에 Sage를 강제하는데, 일부(예: Krea 2 image edit)는 이걸 켜면 검은 이미지가 나옵니다. 빼 두고 노드가 모델별로 Sage를 켜게 두세요. 플래그가 켜져 있으면 노드에 ⚠️가 표시됩니다.\n- **Spectrum** (MOSS Image와 Krea 2): 내장되어 있어 설치할 것이 없습니다. 일부 스텝을 실행하는 대신 예측합니다 (MOSS 약 1.7x, Krea 2 Turbo 약 1.35x, Raw 약 1.6x).\n    - auto = Optimal과 Fast 목표. 처음 20%의 스텝은 항상 실행되고 (여기서 구도가 잡힙니다), 8스텝 미만 실행에서는 쓰이지 않습니다.\n    - 끄려면 spectrum을 off로 설정하세요. Auto에서도 마찬가지입니다. 켜져 있으면 step cache를 대신합니다.\n- Comfy Kitchen: int8 / fp8 / nvfp4 파일에 단독으로 쓰입니다. 노드가 제대로 작동하는지 알려줍니다.\n- fp16 accumulation과 Step cache (EasyCache): Fast 목표에서만. step cache는 가치가 있을 때만 (20+ steps).\n- qwen21_cache (Qwen-Image 2.1 전용): 캐시를 둘 위치. auto = lossless, Fast 목표나 16 GB 미만 GPU에서는 int8.\n- Manual: speed_ups를 Manual로 설정하고 torch.compile을 포함해 각각 직접 고르세요.\n\n**상태 패널**\n\n- **각 파일:** ✅ 디스크에 있음 · ⬇️ X GB 다운로드 (직접 고름) · ★⬇ 디스크에 없음, 클릭하면 다운로드 · 📦 체크포인트에서.\n- **각 속도 향상:** 적용될 예정 / 적용됨, 또는 ➖와 적용되지 않는 이유.\n- 내 컴퓨터에서의 스텝당 예상 시간, GPU에 들어가는지 여부, 그리고 Run 또는 Open Report (저장된 리포트를 보여 주거나, 없으면 새로 돌립니다).\n- ⚠️ 불일치 힌트: 기본 모델에 속하지 않는 텍스트 인코더나 VAE(예: Krea 2에 Qwen3 8B)에는 경고가 뜹니다. 파일 헤더를 읽어서 판단하며 아무것도 로드하지 않습니다. 그래도 사용은 할 수 있습니다: 힌트일 뿐 차단은 아닙니다.\n",
               "src": "a03a082c",
               "srcTitle": "LC Model Optimizer ⚡"
+            },
+            "pt-BR": {
+              "text": "## ⚡ LC Model Optimizer (loader + acelerações)\n\n**Model Optimization Report**\n\n- O System & Model Optimization Report diz o que combina com a sua máquina.\n- O LC Model Optimizer configura isso para você. Ele substitui os seus loaders de modelo, text encoder e VAE.\n\n**LC Model Optimizer ⚡**\n\n*Como funciona*\n\n- Escolha o modelo base e um objetivo (Quality / Optimal / Fast, igual ao relatório).\n- Todo arquivo começa em ★ Recommended: o arquivo que o relatório escolheu para esta máquina. Ainda sem relatório? Os arquivos padrão do próprio Comfy, e um aviso 💡⚠️ no nó dizendo para rodar o relatório primeiro.\n- Clique num arquivo para navegar pelas suas pastas, com uma caixa de busca. O topo da lista:\n    - **★ Recommended** (e o nome real do arquivo que ele vai usar). **★⬇** quer dizer que ainda não está no disco: clique para baixar.\n    - **★ My releases** para aquele modelo base (ex.: ★ Krealism V3.1), no formato que o relatório recomenda para o seu objetivo.\n    - **★ Author pick:** o arquivo que o autor deste workflow escolheu, quando houver um.\n    - **From checkpoint / None**\n    - **⬇ Download:** arquivos recomendados que você ainda não tem. Nada baixa se você não escolher. Baixa na próxima execução, depois o seletor muda para o nome real do arquivo.\n    - **On disk for this model:** os seus arquivos que combinam com o modelo base, agrupados por modelo › versão › formato.\n    - Depois todas as suas pastas, então modelos personalizados também funcionam.\n\n**Escolha os seus próprios arquivos.**\n- Finetunes também funcionam: escolha o seu arquivo e ele ainda ganha as acelerações.\n- **Custom** (qualquer outro modelo): ★ Recommended, downloads, estimativas e checagens de arquivo aparecem como não suportados (não temos dados para ele). As acelerações ainda valem.\n- clip_type (só Custom): como o text encoder carrega. auto funciona quando o encoder combina com um dos modelos acima; senão ajuste (ex.: chroma para Chroma).\n- GGUF: carrega pelo ComfyUI-GGUF. Um GGUF que ele recusa (ex.: uma tag krea2) passa para o pacote gguf do calcuis se você tiver.\n\n**Acelerações (Auto)**\n\n- Attention: Sage (ou Flash) só se passou no teste do relatório nesta máquina.\n    - ⚠️ Não coloque --use-sage-attention no seu .bat. Ele força o Sage em todo modelo, e alguns (ex.: edição de imagem do Krea 2) dão imagens pretas com ele. Deixe de fora e deixe o nó ligar o Sage por modelo. O nó mostra um ⚠️ quando a flag está ligada.\n- **Spectrum** (MOSS Image e Krea 2): embutido, nada para instalar. Ele prevê alguns steps em vez de rodá-los (MOSS uns 1.7x, Krea 2 Turbo uns 1.35x, Raw uns 1.6x).\n    - auto = objetivos Optimal e Fast. Os primeiros 20% dos steps sempre rodam (o layout se forma ali) e ele fica de fora em execuções com menos de 8 steps.\n    - Ponha spectrum em off para desativar, mesmo no Auto. Quando está ligado, substitui o step cache.\n- Comfy Kitchen: usado sozinho para arquivos int8 / fp8 / nvfp4. O nó só avisa se está funcionando.\n- fp16 accumulation e Step cache (EasyCache): só no objetivo Fast. O step cache só quando vale a pena (20+ steps).\n- qwen21_cache (só Qwen-Image 2.1): onde o cache dele fica. auto = sem perdas, int8 no objetivo Fast ou em placas abaixo de 16 GB.\n- Manual: ponha speed_ups em Manual e escolha cada um você mesmo, torch.compile incluído.\n\n**O painel de status**\n\n- **Cada arquivo:** ✅ no disco · ⬇️ baixa X GB (você escolheu) · ★⬇ não está no disco, clique para baixar · 📦 do checkpoint.\n- **Cada aceleração:** vai aplicar / aplicada, ou ➖ e o porquê não.\n- Tempo estimado por step na SUA máquina, se cabe na placa, e Run ou Open Report (mostra o relatório salvo, ou roda um se ainda não houver).\n- ⚠️ Avisos de incompatibilidade: um text encoder ou VAE que não pertence ao modelo base (ex.: Qwen3 8B no Krea 2) ganha um aviso. É lido do cabeçalho do arquivo, nada carrega. Ainda deixa você usar: um aviso, não um bloqueio.\n",
+              "src": "a03a082c",
+              "srcTitle": "LC Model Optimizer ⚡"
             }
           },
           "titles": {
             "en": "LC Model Optimizer ⚡",
             "zh": "LC Model Optimizer ⚡",
             "ja": "LC Model Optimizer ⚡",
-            "ko": "LC Model Optimizer ⚡"
+            "ko": "LC Model Optimizer ⚡",
+            "pt-BR": "LC Model Optimizer ⚡"
           }
         },
         "ue_properties": {

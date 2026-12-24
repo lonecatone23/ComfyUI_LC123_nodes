@@ -2,9 +2,10 @@
  * LC Easy Bypasser: one node, one toggle ("Enable <node>"). Wire any output of the node to the single socket; the
  * bypasser names itself "<node> Bypasser" and follows the node's title. No = that node is bypassed (right-click
  * When off: mute instead). Stands down while it is bypassed or muted itself, so it can sit inside a group another
- * switch turns off.
+ * switch turns off. A "no" stays a no when that group comes back on.
  */
 import { app } from "../../scripts/app.js";
+import { holderSets } from "./lc_groups_bypasser.js";
 
 const TYPE = "LC Easy Bypasser";
 const ALWAYS = 0, NEVER = 2, BYPASS = 4;
@@ -26,13 +27,26 @@ app.registerExtension({
         this.color = "#AF6419";
         this.bgcolor = "#AF6419";
         this.size = [300, 58];
-        this._applied = null;
       }
 
+      // Opening a file never wakes a node: only a "no" is applied then. (The section of a "yes" node may be off.)
+      configure(info) {
+        this._loading = true;
+        try { return super.configure(info); } finally { setTimeout(() => { this._loading = false; }, 0); }
+      }
+
+      keepOff() { if (this.toggle()?.value === false) this.apply(true); }
+
       onAdded() { live.add(this); this.refreshLabel(); }
-      onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.apply(true); }, 400); }
+      onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.keepOff(); }, 400); }
       onRemoved() { live.delete(this); }
-      onPropertyChanged(name) { if (name === "offMode") setTimeout(() => this.apply(true), 0); }
+      onPropertyChanged(name) { if (name === "offMode" && !this._loading) setTimeout(() => this.keepOff(), 0); }
+
+      /** The node this keeps off: a section switched on leaves it off */
+      holds() {
+        const t = this.target();
+        return t && this.toggle()?.value === false ? [[t, this.properties.offMode === "mute" ? NEVER : BYPASS]] : [];
+      }
 
       target() {
         const inp = this.inputs?.[0];
@@ -71,18 +85,22 @@ app.registerExtension({
       }
 
       apply(force = false) {
-        if (this.mode === NEVER || this.mode === BYPASS) return; // off itself: hands off
+        if (this.mode === NEVER || this.mode === BYPASS) { this._wasOff = true; return; } // off itself: hands off
+        const woke = this._wasOff;
+        this._wasOff = false;
         const w = this.toggle();
         const t = this.target();
         if (!w || !t) return;
         const mode = w.value ? ALWAYS : this.properties.offMode === "mute" ? NEVER : BYPASS;
-        if (!force) return; // a click applies at once
+        if (!force && !(woke && !w.value)) return; // a click applies at once, a "no" again when this wakes up
         if (t.mode !== mode) { t.mode = mode; t.setDirtyCanvas?.(true, true); }
-        this._applied = { mode, id: t.id };
         app.graph?.setDirtyCanvas?.(true, true);
       }
 
-      onConnectionsChange() { setTimeout(() => { this.refreshLabel(); this.apply(true); }, 20); }
+      onConnectionsChange() {
+        const loading = this._loading || app.configuringGraph;
+        setTimeout(() => { this.refreshLabel(); loading ? this.keepOff() : this.apply(true); }, 20);
+      }
 
       getExtraMenuOptions(canvas, options) {
         options.unshift(
@@ -106,6 +124,7 @@ app.registerExtension({
   },
 
   async setup() {
+    holderSets.push(live);
     setInterval(() => {
       if (!live.size) return;
       for (const n of live) {

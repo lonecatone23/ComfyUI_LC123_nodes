@@ -238,6 +238,25 @@ function nodesInGroup(graph, group, self = null) {
   return [...result];
 }
 
+// Bypassers that can say "no" to a node (each file adds its live set). A section that is switched on asks them first,
+// so a node another bypasser keeps off never wakes with its section.
+const holderSets = [];
+
+/** node -> off mode, for every node a bypasser keeps off. One that is off itself only counts when it wakes too. */
+function heldOff(members) {
+  const held = new Map();
+  for (const set of holderSets) {
+    for (const n of set) {
+      if (!n?.graph || typeof n.holds !== "function") continue;
+      if ((n.mode === 2 || n.mode === 4) && !members.includes(n)) continue;
+      try {
+        for (const [target, mode] of n.holds()) held.set(target, mode);
+      } catch (_) {}
+    }
+  }
+  return held;
+}
+
 // live Groups Bypassers, so the timers cost nothing in a workflow without one
 const live = new Set();
 
@@ -560,8 +579,8 @@ app.registerExtension({
         const group = this._lcGroups?.[index];
         if (!group) return;
         const members = nodesInGroup(group.graph ?? groupGraph.get(group) ?? app.graph, group, this); // the group's own graph (subgraphs too)
-        const mode = enabled ? MODE_ALWAYS : MODE_BYPASS;
-        for (const n of members) changeMode(n, mode);
+        const held = enabled ? heldOff(members) : null;
+        for (const n of members) changeMode(n, enabled ? held.get(n) ?? MODE_ALWAYS : MODE_BYPASS);
       }
 
       /**
@@ -743,5 +762,5 @@ app.registerExtension({
   },
 });
 
-// shared with LC Easy Group Bypasser (lc_easy_group_bypasser.js)
-export { nodesInGroup, collectGroups, resolveBoolean, groupGraph };
+// shared with LC Easy Group Bypasser, LC Easy Bypasser and LC Bypasser / LC Mute
+export { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff };

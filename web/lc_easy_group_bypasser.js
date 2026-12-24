@@ -1,10 +1,11 @@
 /**
  * LC Easy Group Bypasser: one group, one toggle ("Enable <group>"). Pick the group from the right-click menu
  * (Group ▸ ...) or type its title in the node's properties. No = the group and everything inside is bypassed.
- * Stands down while it is bypassed or muted itself, so it can sit inside a group another switch turns off.
+ * Stands down while it is bypassed or muted itself, so it can sit inside a group another switch turns off. A "no"
+ * stays a no when that group comes back on.
  */
 import { app } from "../../scripts/app.js";
-import { nodesInGroup, collectGroups, resolveBoolean, groupGraph } from "./lc_groups_bypasser.js";
+import { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff } from "./lc_groups_bypasser.js";
 
 const TYPE = "LC Easy Group Bypasser";
 const ALWAYS = 0, NEVER = 2, BYPASS = 4;
@@ -32,10 +33,19 @@ app.registerExtension({
         this._applied = null;
       }
 
+      // Opening a file never wakes a node: only a "no" is applied then. (The section of a "yes" node may be off.)
+      configure(info) {
+        this._loading = true;
+        try { return super.configure(info); } finally { setTimeout(() => { this._loading = false; }, 0); }
+      }
+
+      keepOff() { if (this.toggle()?.value === false) this.apply(true); }
+
       onAdded() { live.add(this); this.refreshLabel(); }
-      onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.apply(true); }, 400); }
+      onConfigure() { live.add(this); setTimeout(() => { this.refreshLabel(); this.keepOff(); }, 400); }
       onRemoved() { live.delete(this); }
       onPropertyChanged(name, value) {
+        if (this._loading) return;
         if (name === "group") this.autoTitle(value);
         if (name === "group" || name === "offMode") setTimeout(() => { this.refreshLabel(); this.apply(true); }, 0);
       }
@@ -64,8 +74,24 @@ app.registerExtension({
         w.disabled = locked;
       }
 
+      members() {
+        const title = String(this.properties.group || "");
+        if (!title) return [];
+        return collectGroups(app.graph).filter((g) => g?.title === title)
+          .flatMap((g) => nodesInGroup(g.graph ?? groupGraph.get(g) ?? app.graph, g, this));
+      }
+
+      /** The nodes this keeps off: an outer section switched on leaves them off */
+      holds() {
+        if (this.toggle()?.value !== false) return [];
+        const mode = this.properties.offMode === "mute" ? NEVER : BYPASS;
+        return this.members().map((n) => [n, mode]);
+      }
+
       apply(force = false) {
-        if (this.mode === NEVER || this.mode === BYPASS) return; // off itself: hands off
+        if (this.mode === NEVER || this.mode === BYPASS) { this._wasOff = true; return; } // off itself: hands off
+        const woke = this._wasOff;
+        this._wasOff = false;
         const w = this.toggle();
         const title = String(this.properties.group || "");
         if (!w || !title) return;
@@ -78,18 +104,22 @@ app.registerExtension({
         const mode = w.value ? ALWAYS : this.properties.offMode === "mute" ? NEVER : BYPASS;
         const now = Date.now(), last = this._applied;
         // a click applies at once; a wired switch on change, and re-checks membership about once a second
-        if (!force && !(driven && (!last || last.mode !== mode || last.group !== title || now - last.t >= 1000))) return;
-        for (const g of collectGroups(app.graph)) {
-          if (g?.title !== title) continue;
-          for (const n of nodesInGroup(g.graph ?? groupGraph.get(g) ?? app.graph, g, this)) {
-            if (n.mode !== mode) { n.mode = mode; n.setDirtyCanvas?.(true, true); }
-          }
+        // a "no" is applied again when this wakes up
+        if (!force && !(woke && !w.value) && !(driven && (!last || last.mode !== mode || last.group !== title || now - last.t >= 1000))) return;
+        const members = this.members();
+        const held = mode === ALWAYS ? heldOff(members) : null;
+        for (const n of members) {
+          const m = held?.get(n) ?? mode;
+          if (n.mode !== m) { n.mode = m; n.setDirtyCanvas?.(true, true); }
         }
         this._applied = { mode, group: title, t: now };
         app.graph?.setDirtyCanvas?.(true, true);
       }
 
-      onConnectionsChange() { setTimeout(() => { this.refreshLabel(); this.apply(true); }, 20); }
+      onConnectionsChange() {
+        const loading = this._loading || app.configuringGraph;
+        setTimeout(() => { this.refreshLabel(); loading ? this.keepOff() : this.apply(true); }, 20);
+      }
 
       getExtraMenuOptions(canvas, options) {
         const pick = (t) => { this.properties.group = t; this.autoTitle(t); this.refreshLabel(); this.apply(true); };
@@ -119,6 +149,7 @@ app.registerExtension({
   },
 
   async setup() {
+    holderSets.push(live);
     setInterval(() => {
       if (!live.size) return;
       for (const n of live) {

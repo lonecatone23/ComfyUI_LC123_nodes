@@ -8,6 +8,7 @@
 
 import { app } from "../../scripts/app.js";
 import { lcHasSavedColor } from "./lc_color.js";
+import { holderSets } from "./lc_groups_bypasser.js";
 
 function lcApplyLaunchColor(node, color, bgcolor) {
   if (!node) return;
@@ -462,6 +463,17 @@ app.registerExtension({
         if (changed) this.setDirtyCanvas?.(true, true);
       }
 
+      /** The nodes this hub keeps off: a section switched on leaves them off */
+      holds() {
+        const out = [];
+        for (let p = 0; p < (this.widgets || []).length; p++) {
+          if (this.widgets[p].value) continue;
+          const origin = getLinkedOrigin(this.graph ?? app.graph, this.inputs?.[p * 2]);
+          if (origin) out.push([origin, this._lcOffMode ?? MODE_BYPASS]);
+        }
+        return out;
+      }
+
       applyModes() {
         const graph = this.graph ?? app.graph;
         if (!graph) return;
@@ -912,6 +924,7 @@ app.registerExtension({
   },
 
   async setup() {
+    holderSets.push(live);
     // walks the root and, when a subgraph is open, the one on screen (graph order kept: with two hubs on one node the
     // last one still wins); returns at once when there is no hub or panel
     setInterval(() => {

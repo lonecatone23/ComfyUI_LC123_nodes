@@ -1,7 +1,7 @@
 // LC Timer: times every run, shows the time left while running (run average + current sampler steps), scores the
 // newest run against the 5 runs before it and lists the last 10. Timed from ComfyUI's own events (start -> success).
 // Stopped runs and fully cached ones (under half a second) are left out of the scoring. The history saves with the
-// workflow (node.properties.lc_runs).
+// workflow (node.properties.lc_runs). Peak VRAM comes from lc_timer.py, which reads the card while a run is going.
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import { lcApplyLaunchColor } from "./lc_color.js";
@@ -32,10 +32,13 @@ function ensureStyle() {
 .lc-rt-now{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;padding:2px 0 4px}
 .lc-rt-now.run{color:#9fd3ff}
 .lc-rt-sum{text-align:center;color:#aaa;margin-bottom:4px;min-height:15px}
-.lc-rt-row{display:flex;gap:8px;padding:2px 0;border-top:1px solid #ffffff14;font-variant-numeric:tabular-nums}
-.lc-rt-row span:nth-child(1){color:#888;width:38px}
-.lc-rt-row span:nth-child(2){width:64px;text-align:right}
-.lc-rt-row span:nth-child(3){flex:1;text-align:right}
+.lc-rt-vram{text-align:center;color:#c9b6ff;margin-bottom:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc-rt-vram:empty{display:none}
+.lc-rt-row{display:flex;gap:6px;padding:2px 0;border-top:1px solid #ffffff14;font-variant-numeric:tabular-nums}
+.lc-rt-row span:nth-child(1){color:#888;flex:0 0 36px}
+.lc-rt-row span:nth-child(2){flex:0 0 56px;text-align:right}
+.lc-rt-row span:nth-child(3){flex:0 0 48px;white-space:nowrap;text-align:right;color:#c9b6ff}
+.lc-rt-row span:nth-child(4){flex:1;text-align:right;white-space:nowrap}
 .lc-rt .up{color:#7bd88f}.lc-rt .down{color:#f08080}.lc-rt .same{color:#999}
 .lc-rt-empty{color:#888;text-align:center;padding:4px 0}
 `;
@@ -49,13 +52,13 @@ function runs(node) {
 }
 
 // "4.1 s faster (25%)" from the current run's point of view
-function score(cur, prev) {
+function score(cur, prev, digits = 2) {
   const pct = ((prev - cur) / prev) * 100;
   if (Math.abs(pct) < SAME) return { cls: "same", text: "same" };
   const d = Math.abs(prev - cur);
   return pct > 0
-    ? { cls: "up", text: `${d.toFixed(2)} s faster (${Math.round(pct)}%)` }
-    : { cls: "down", text: `${d.toFixed(2)} s slower (${Math.round(-pct)}%)` };
+    ? { cls: "up", text: `${d.toFixed(digits)} s faster (${Math.round(pct)}%)` }
+    : { cls: "down", text: `${d.toFixed(digits)} s slower (${Math.round(-pct)}%)` };
 }
 
 function render(node) {
@@ -76,6 +79,7 @@ function render(node) {
   } else {
     ui.sum.textContent = cur ? "Run again to compare." : "Times every run.";
   }
+  ui.vram.textContent = runStart || !(cur?.v > 0) ? "" : cur.vt > 0 ? `Peak VRAM ${cur.v.toFixed(1)} of ${Math.round(cur.vt)} GB` : `Peak VRAM ${gb(cur.v)}`;
   ui.list.textContent = "";
   const lastOk = cur ? rs.lastIndexOf(cur) : -1;
   const list = rs.filter((r, i) => i !== lastOk).slice(-(HISTORY - 1)).reverse(); // newest first, without the current run
@@ -83,11 +87,13 @@ function render(node) {
   for (const r of list) {
     const row = document.createElement("div");
     row.className = "lc-rt-row";
-    const s = r.ok && cur ? score(cur.t, r.t) : { cls: "same", text: r.ok ? "" : "stopped" };
-    row.innerHTML = `<span>${r.at}</span><span>${r.ok ? secs(r.t) : "--"}</span><span class="${s.cls}">${s.text}</span>`;
+    const s = r.ok && cur ? score(cur.t, r.t, 1) : { cls: "same", text: r.ok ? "" : "stopped" };
+    row.innerHTML = `<span>${r.at}</span><span>${r.ok ? secs(r.t) : "--"}</span><span>${gb(r.v)}</span><span class="${s.cls}">${s.text}</span>`;
     ui.list.appendChild(row);
   }
 }
+
+const gb = (v) => (v > 0 ? `${v.toFixed(1)} GB` : "");
 
 const short = (s) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : `${Math.max(1, Math.round(s))} s`);
 
@@ -128,7 +134,25 @@ function onProgress(e) {
   else samp.value = value;
 }
 
-function startRun() {
+let runId = null;
+const vramCall = (opt, id) => api.fetchApi("/lc123/timer/vram" + (id ? `?id=${encodeURIComponent(id)}` : ""), opt).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+
+// the peak arrives a moment after the run ends: put it on the run it belongs to
+async function addPeak(id, made) {
+  if (!id || !made.length) return;
+  const d = await vramCall({}, id);
+  if (!(d.peak > 0)) return;
+  for (const [n, r] of made) {
+    r.v = d.peak;
+    r.vt = d.total;
+    render(n);
+    n.setDirtyCanvas?.(true, false);
+  }
+}
+
+function startRun(e) {
+  runId = e?.detail?.prompt_id ?? null;
+  if (nodes.size) vramCall({ method: "POST" });
   samp = { node: null, value: 0, max: 0, t0: 0, v0: 0 };
   runStart = performance.now();
   clearInterval(ticker);
@@ -141,15 +165,19 @@ function endRun(ok) {
   const t = (performance.now() - runStart) / 1000;
   runStart = 0;
   clearInterval(ticker);
+  const made = [];
   if (!ok || t >= MIN_RUN) {
     for (const n of nodes) {
       const rs = runs(n);
-      rs.push({ t: Math.round(t * 100) / 100, at: clock(), ok });
+      const run = { t: Math.round(t * 100) / 100, at: clock(), ok };
+      rs.push(run);
+      made.push([n, run]);
       while (rs.length > HISTORY * 2) rs.shift(); // stopped runs ride along, so keep a little extra
       n.setDirtyCanvas?.(true, false);
     }
   }
   for (const n of nodes) render(n);
+  addPeak(runId, made);
 }
 
 let bound = false;
@@ -169,9 +197,11 @@ function attach(node) {
   const wrap = Object.assign(document.createElement("div"), { className: "lc-rt" });
   const now = Object.assign(document.createElement("div"), { className: "lc-rt-now", textContent: "--" });
   const sum = Object.assign(document.createElement("div"), { className: "lc-rt-sum" });
+  const vram = Object.assign(document.createElement("div"), { className: "lc-rt-vram" });
+  vram.title = "The most the whole graphics card had in use during this run, other programs and models ComfyUI kept loaded included.";
   const list = Object.assign(document.createElement("div"), { className: "lc-rt-list" }); // squeeze the node: this scrolls
-  wrap.append(now, sum, list);
-  node._lcRt = { wrap, now, sum, list };
+  wrap.append(now, sum, vram, list);
+  node._lcRt = { wrap, now, sum, vram, list };
   const dom = node.addDOMWidget("lc_rt", "LC_RT", wrap, { serialize: false, getMinHeight: () => 64 }); // the time + one line; the list scrolls
   // the right side Parameters panel writes its own column width onto widgets it lists: always follow the node
   if (dom) Object.defineProperty(dom, "width", { get: () => undefined, set: () => {}, configurable: true });

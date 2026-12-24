@@ -3841,7 +3841,7 @@
     "description": "Um painel de sliders e chaves, cada um com sua própria saída. A engrenagem no fim de uma linha define o tipo (número ou booleano), nome, min, max, step e casas decimais (0 = INT, senão FLOAT). Ligue uma linha nova numa entrada de número ou booleano e ela copia o nome, a faixa e o valor dessa entrada. Clique duas vezes num número para digitar um."
   },
   "LCTimer": {
-    "description": "Cronometra cada execução e compara a última com as 5 anteriores: mais rápida em verde, mais lenta em vermelho. As últimas 10 execuções ficam listadas no node, a mais nova primeiro, e são salvas com o workflow. Execuções interrompidas e totalmente em cache ficam de fora. Clique com o botão direito para limpar o histórico. Durante uma execução mostra o tempo restante: a média deste workflow, ou o ritmo do sampler quando ele for maior."
+    "description": "Cronometra cada execução e compara a última com as 5 anteriores: mais rápida em verde, mais lenta em vermelho. As últimas 10 execuções ficam listadas no node, a mais nova primeiro, e são salvas com o workflow. Execuções interrompidas e totalmente em cache ficam de fora. Clique com o botão direito para limpar o histórico. Durante uma execução mostra o tempo restante: a média deste workflow, ou o ritmo do sampler quando ele for maior. O pico de VRAM é o máximo que a placa de vídeo inteira usou durante a execução, incluindo outros programas e modelos que o ComfyUI manteve carregados."
   },
   "LCSamplerScheduler": {
     "description": "Escolha sampler e scheduler uma vez e ligue em todos os KSamplers, para todos mudarem juntos."

@@ -1,6 +1,6 @@
 # LC123 node inventory
 
-**164 Python nodes** + **7 JS-only** · version 1.58.26
+**164 Python nodes** + **7 JS-only** · version 1.58.27
 
 Registered class IDs: 167 (164 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
 

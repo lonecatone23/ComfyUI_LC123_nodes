@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.26 · **164 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
+- **Version:** 1.58.27 · **164 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -781,7 +781,7 @@ Details: [`LC123_Save_Image_Note.md`](LC123_Save_Image_Note.md)
 | **LC Model Info ℹ️** | Wire any MODEL output in: it follows the wire upstream (LoRA loaders, merges, patches, LC Model Optimizer) and reads each file's header only, never the weights. Shows the workflow a save node baked into the file (base models, LoRAs with strengths, merges), Kohya training info and top tags on LoRAs, card fields, GGUF type and size. Live on the node as soon as it's wired, no queue needed. The model passes through; outputs **info**, **loras** (one per line) and **metadata** (all header fields as JSON) |
 | **LC Node Snapshot 📋** | Reads another node's widgets: value / dump / JSON. With **source** wired it shows the values the node actually ran with, so a seed or slider plugged into a widget shows its real value. |
 | **LC Notify 🔊** | Plays a sound from `assets/sounds/` when the run reaches it. always / on empty queue / never |
-| **LC Bypasser** / **LC Mute** / **Groups Bypasser** / **Bypasser Panel** | Remote **bypass** (pass-through) or **mute** (never runs). Panel's `hub` accepts any of the three. A hub that is bypassed or muted itself (say its group was turned off) leaves its nodes alone until it comes back on |
+| **LC Bypasser** / **LC Mute** / **Groups Bypasser** / **Bypasser Panel** | Remote **bypass** (pass-through) or **mute** (never runs). Panel's `hub` accepts any of the three. A hub that is bypassed or muted itself (say its group was turned off) keeps its own switches and leaves its nodes alone until it comes back on |
 | **LC Easy Group Bypasser** | One group, one toggle: pick the group from the right-click menu (**Group**). No = the group and everything in it is bypassed (right-click **When off** for mute), and it stays off when an outer section comes back on. It renames itself "<group> Bypasser". An `enable` BOOLEAN can drive it |
 | **LC Easy Bypasser** | One node, one toggle: wire any output of the node to its socket. It renames itself "<node> Bypasser" and follows the node's title. No = the node is bypassed (right-click **When off** for mute), and it stays off when its section comes back on |
 | **LC Bypass Relay** | Autogrow `*` targets on the left. Its `OPT_CONNECTION` goes into a Bypasser or Mute, and every target follows the hub. The state survives a refresh |

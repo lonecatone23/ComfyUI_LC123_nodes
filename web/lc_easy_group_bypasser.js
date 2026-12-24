@@ -5,7 +5,7 @@
  * stays a no when that group comes back on.
  */
 import { app } from "../../scripts/app.js";
-import { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff } from "./lc_groups_bypasser.js";
+import { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff, onScreen } from "./lc_groups_bypasser.js";
 
 const TYPE = "LC Easy Group Bypasser";
 const ALWAYS = 0, NEVER = 2, BYPASS = 4;
@@ -89,6 +89,7 @@ app.registerExtension({
       }
 
       apply(force = false) {
+        if (!onScreen(this)) return; // another tab's workflow: a group there can have the same title
         if (this.mode === NEVER || this.mode === BYPASS) { this._wasOff = true; return; } // off itself: hands off
         const woke = this._wasOff;
         this._wasOff = false;

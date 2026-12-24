@@ -242,12 +242,18 @@ function nodesInGroup(graph, group, self = null) {
 // so a node another bypasser keeps off never wakes with its section.
 const holderSets = [];
 
+/** Every open workflow tab keeps its own nodes alive: only those of the workflow on screen may act on it. */
+const onScreen = (n) => {
+  const root = (g) => g?.rootGraph ?? g;
+  return !!n?.graph && root(n.graph) === root(app.graph);
+};
+
 /** node -> off mode, for every node a bypasser keeps off. One that is off itself only counts when it wakes too. */
 function heldOff(members) {
   const held = new Map();
   for (const set of holderSets) {
     for (const n of set) {
-      if (!n?.graph || typeof n.holds !== "function") continue;
+      if (!onScreen(n) || typeof n.holds !== "function") continue;
       if ((n.mode === 2 || n.mode === 4) && !members.includes(n)) continue;
       try {
         for (const [target, mode] of n.holds()) held.set(target, mode);
@@ -763,4 +769,4 @@ app.registerExtension({
 });
 
 // shared with LC Easy Group Bypasser, LC Easy Bypasser and LC Bypasser / LC Mute
-export { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff };
+export { nodesInGroup, collectGroups, resolveBoolean, groupGraph, holderSets, heldOff, onScreen };

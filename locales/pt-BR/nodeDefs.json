@@ -4213,5 +4213,11 @@
         "tooltip": "Seed do grão leve."
       }
     }
+  },
+  "AnimaRegionalCanvasInline": {
+    "display_name": "LC Anima Regional Inline Canvas"
+  },
+  "Krea2RegionalCanvasInline": {
+    "display_name": "LC Krea2 Regional Inline Canvas"
   }
 }

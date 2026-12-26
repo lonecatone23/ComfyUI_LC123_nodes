@@ -1991,26 +1991,26 @@
           "source": "en",
           "texts": {
             "en": {
-              "text": "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
+              "text": "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n- Long or upscaled video: wire **relay** into **LC Save Video**. The grain goes on while it saves, so the RAM stays flat.\n- **hold_frames** 2 for 48 fps, so the grain moves at film speed.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
             },
             "zh": {
-              "text": "颗粒、胶片类型和镜头特性。\n\n**LC Film Grain**\n- 添加胶片颗粒，可调数量、对比度、大小，以及单色或彩色选项。\n\n**LC Film Grain (Video) 🎞️**\n- 同样的颗粒用于整段视频：在 GPU 上每次处理几帧，带进度条。\n- 颗粒大小按视频尺寸来定，所以保存后依然保留（像素级大小的颗粒会被压缩抹掉，还会让文件变大）。\n- 💡 0.25 是轻微的胶片质感。\n\n**LC Film Stock (Color)**\n- 通过预设（toe、shoulder、gamma）加上强度混合，得到彩色胶片风格。\n\n**LC Film Stock (B&W)**\n- 通过预设加上强度混合，得到黑白胶片风格。\n\n**LC Lens Profile**\n- 应用或校正指定的镜头配置文件，强度可调。\n\n**LC Chromatic Aberration**\n- 把 RGB 通道错开，模拟镜头色边，每个通道可设像素量和方向。\n\n**LC Vignette**\n- 压暗或提亮图像边缘。\n\n**LC Bloom**\n- 从亮部添加辉光，有 Bloom、Pro-Mist（柔光滤镜）或 Halation（胶片边缘光晕）模式。\n\n**LC Directional Blur**\n- 沿某个角度和长度的运动模糊，通过在节点上拖动箭头来设置。\n- **Taps:** 设得低（2-4）时能做出很酷的二次曝光效果\n",
-              "src": "c334344c",
+              "text": "颗粒、胶片类型和镜头特性。\n\n**LC Film Grain**\n- 添加胶片颗粒，可调数量、对比度、大小，以及单色或彩色选项。\n\n**LC Film Grain (Video) 🎞️**\n- 同样的颗粒用于整段视频：在 GPU 上每次处理几帧，带进度条。\n- 颗粒大小按视频尺寸来定，所以保存后依然保留（像素级大小的颗粒会被压缩抹掉，还会让文件变大）。\n- 💡 0.25 是轻微的胶片质感。\n- 长视频或放大后的视频：把 **relay** 接到 **LC Save Video**。保存时加颗粒，内存保持平稳。\n- 48 fps 用 **hold_frames** 2，颗粒按电影的速度变化。\n\n**LC Film Stock (Color)**\n- 通过预设（toe、shoulder、gamma）加上强度混合，得到彩色胶片风格。\n\n**LC Film Stock (B&W)**\n- 通过预设加上强度混合，得到黑白胶片风格。\n\n**LC Lens Profile**\n- 应用或校正指定的镜头配置文件，强度可调。\n\n**LC Chromatic Aberration**\n- 把 RGB 通道错开，模拟镜头色边，每个通道可设像素量和方向。\n\n**LC Vignette**\n- 压暗或提亮图像边缘。\n\n**LC Bloom**\n- 从亮部添加辉光，有 Bloom、Pro-Mist（柔光滤镜）或 Halation（胶片边缘光晕）模式。\n\n**LC Directional Blur**\n- 沿某个角度和长度的运动模糊，通过在节点上拖动箭头来设置。\n- **Taps:** 设得低（2-4）时能做出很酷的二次曝光效果\n",
+              "src": "30e0d815",
               "srcTitle": "🎞️ Film & Lens"
             },
             "ja": {
-              "text": "グレイン、フィルムストック、レンズの個性。\n\n**LC Film Grain**\n- amount、contrast、size、モノ/カラーのオプション付きでフィルムグレインを追加します。\n\n**LC Film Grain (Video) 🎞️**\n- クリップ全体に同じグレインをかけます。GPU 上で数フレームずつ処理し、プログレスバーが出ます。\n- グレインは動画のサイズに合わせてあるので、保存しても消えません(ピクセル単位のグレインは保存時にぼやけて消え、ファイルも肥大します)。\n- 💡 0.25 で軽いフィルムの質感になります。\n\n**LC Film Stock (Color)**\n- プリセット(toe、shoulder、gamma)でカラーフィルムの雰囲気を出し、strength でブレンドします。\n\n**LC Film Stock (B&W)**\n- プリセットでモノクロフィルムの雰囲気を出し、strength でブレンドします。\n\n**LC Lens Profile**\n- 名前付きのレンズプロファイルを、強さを調整しながら適用または補正します。\n\n**LC Chromatic Aberration**\n- RGB チャンネルをずらしてレンズのフリンジを疑似的に再現します。チャンネルごとにピクセル量と方向を設定できます。\n\n**LC Vignette**\n- 画像の端を暗く、または明るくします。\n\n**LC Bloom**\n- 明るい部分から発する光を、Bloom、Pro-Mist(ディフュージョンフィルター)、Halation(フィルムのエッジの光)のモードで追加します。\n\n**LC Directional Blur**\n- 1つの角度と長さに沿ったモーションブラーです。ノード上の矢印をドラッグして設定します。\n- **Taps:** 低め(2-4)にすると、かっこいい二重露光風の効果になります",
-              "src": "c334344c",
+              "text": "グレイン、フィルムストック、レンズの個性。\n\n**LC Film Grain**\n- amount、contrast、size、モノ/カラーのオプション付きでフィルムグレインを追加します。\n\n**LC Film Grain (Video) 🎞️**\n- クリップ全体に同じグレインをかけます。GPU 上で数フレームずつ処理し、プログレスバーが出ます。\n- グレインは動画のサイズに合わせてあるので、保存しても消えません(ピクセル単位のグレインは保存時にぼやけて消え、ファイルも肥大します)。\n- 💡 0.25 で軽いフィルムの質感になります。\n- 長い動画やアップスケールした動画：**relay** を **LC Save Video** につなぎます。保存しながらグレインをのせるので、RAM が増えません。\n- 48 fps は **hold_frames** 2。グレインがフィルムの速さで動きます。\n\n**LC Film Stock (Color)**\n- プリセット(toe、shoulder、gamma)でカラーフィルムの雰囲気を出し、strength でブレンドします。\n\n**LC Film Stock (B&W)**\n- プリセットでモノクロフィルムの雰囲気を出し、strength でブレンドします。\n\n**LC Lens Profile**\n- 名前付きのレンズプロファイルを、強さを調整しながら適用または補正します。\n\n**LC Chromatic Aberration**\n- RGB チャンネルをずらしてレンズのフリンジを疑似的に再現します。チャンネルごとにピクセル量と方向を設定できます。\n\n**LC Vignette**\n- 画像の端を暗く、または明るくします。\n\n**LC Bloom**\n- 明るい部分から発する光を、Bloom、Pro-Mist(ディフュージョンフィルター)、Halation(フィルムのエッジの光)のモードで追加します。\n\n**LC Directional Blur**\n- 1つの角度と長さに沿ったモーションブラーです。ノード上の矢印をドラッグして設定します。\n- **Taps:** 低め(2-4)にすると、かっこいい二重露光風の効果になります",
+              "src": "30e0d815",
               "srcTitle": "🎞️ Film & Lens"
             },
             "ko": {
-              "text": "그레인, 필름 스톡, 렌즈 특성.\n\n**LC Film Grain**\n- amount, contrast, size, mono 또는 color 옵션으로 필름 그레인을 추가해요.\n\n**LC Film Grain (Video) 🎞️**\n- 같은 그레인을 클립 전체에 적용해요: GPU에서 몇 프레임씩 처리하고 진행 바를 보여줘요.\n- 그레인이 영상 크기에 맞춰져서 저장 후에도 살아남아요 (픽셀 단위 그레인은 뭉개지고 파일만 커져요).\n- 💡 0.25면 은은한 필름 질감이에요.\n\n**LC Film Stock (Color)**\n- 프리셋(toe, shoulder, gamma)과 strength 블렌드로 컬러 필름 느낌을 내요.\n\n**LC Film Stock (B&W)**\n- 프리셋과 strength 블렌드로 흑백 필름 느낌을 내요.\n\n**LC Lens Profile**\n- 이름 있는 렌즈 프로파일을 조절 가능한 strength로 적용하거나 보정해요.\n\n**LC Chromatic Aberration**\n- RGB 채널을 어긋나게 해서 렌즈 프린지를 흉내 내요. 채널별로 픽셀 양과 방향을 정해요.\n\n**LC Vignette**\n- 이미지 가장자리를 어둡게 또는 밝게 해요.\n\n**LC Bloom**\n- Bloom, Pro-Mist (디퓨전 필터), Halation (필름 가장자리 번짐) 모드로 밝은 부분에서 퍼지는 빛을 추가해요.\n\n**LC Directional Blur**\n- 노드에서 화살표를 끌어 정한 각도와 길이로 모션 블러를 줘요.\n- **Taps:** 낮게(2-4) 설정하면 멋진 이중 노출 효과를 낼 수 있어요\n",
-              "src": "c334344c",
+              "text": "그레인, 필름 스톡, 렌즈 특성.\n\n**LC Film Grain**\n- amount, contrast, size, mono 또는 color 옵션으로 필름 그레인을 추가해요.\n\n**LC Film Grain (Video) 🎞️**\n- 같은 그레인을 클립 전체에 적용해요: GPU에서 몇 프레임씩 처리하고 진행 바를 보여줘요.\n- 그레인이 영상 크기에 맞춰져서 저장 후에도 살아남아요 (픽셀 단위 그레인은 뭉개지고 파일만 커져요).\n- 💡 0.25면 은은한 필름 질감이에요.\n- 긴 영상이나 업스케일한 영상: **relay**를 **LC Save Video**에 연결하세요. 저장하면서 그레인을 입혀서 RAM이 늘지 않아요.\n- 48 fps는 **hold_frames** 2. 그레인이 필름 속도로 움직여요.\n\n**LC Film Stock (Color)**\n- 프리셋(toe, shoulder, gamma)과 strength 블렌드로 컬러 필름 느낌을 내요.\n\n**LC Film Stock (B&W)**\n- 프리셋과 strength 블렌드로 흑백 필름 느낌을 내요.\n\n**LC Lens Profile**\n- 이름 있는 렌즈 프로파일을 조절 가능한 strength로 적용하거나 보정해요.\n\n**LC Chromatic Aberration**\n- RGB 채널을 어긋나게 해서 렌즈 프린지를 흉내 내요. 채널별로 픽셀 양과 방향을 정해요.\n\n**LC Vignette**\n- 이미지 가장자리를 어둡게 또는 밝게 해요.\n\n**LC Bloom**\n- Bloom, Pro-Mist (디퓨전 필터), Halation (필름 가장자리 번짐) 모드로 밝은 부분에서 퍼지는 빛을 추가해요.\n\n**LC Directional Blur**\n- 노드에서 화살표를 끌어 정한 각도와 길이로 모션 블러를 줘요.\n- **Taps:** 낮게(2-4) 설정하면 멋진 이중 노출 효과를 낼 수 있어요\n",
+              "src": "30e0d815",
               "srcTitle": "🎞️ Film & Lens"
             },
             "pt-BR": {
-              "text": "Grão, filme fotográfico e caráter de lente.\n\n**LC Film Grain**\n- Adiciona grão de filme com opções de quantidade, contraste, tamanho e mono ou cor.\n\n**LC Film Grain (Video) 🎞️**\n- O mesmo grão para um clipe inteiro: roda na GPU alguns frames por vez, com barra de progresso.\n- O grão é dimensionado para o vídeo, então ele sobrevive ao salvamento (grão do tamanho de um pixel é borrado e incha o arquivo).\n- 💡 0.25 é uma textura de filme leve.\n\n**LC Film Stock (Color)**\n- Dá um visual de filme colorido a partir de presets (toe, shoulder, gamma) com uma mistura de intensidade.\n\n**LC Film Stock (B&W)**\n- Dá um visual de filme preto e branco a partir de presets com uma mistura de intensidade.\n\n**LC Lens Profile**\n- Aplica ou corrige um perfil de lente pelo nome, com intensidade ajustável.\n\n**LC Chromatic Aberration**\n- Separa os canais RGB para imitar a franja colorida da lente, com quantidade em pixels e direção por canal.\n\n**LC Vignette**\n- Escurece ou clareia as bordas da imagem.\n\n**LC Bloom**\n- Adiciona um brilho a partir das áreas claras nos modos Bloom, Pro-Mist (filtro de difusão) ou Halation (brilho na borda do filme).\n\n**LC Directional Blur**\n- Motion blur ao longo de um ângulo e comprimento, definido arrastando uma seta no node.\n- **Taps:** truque legal de dupla exposição quando fica baixo (2-4)",
-              "src": "c334344c",
+              "text": "Grão, filme fotográfico e caráter de lente.\n\n**LC Film Grain**\n- Adiciona grão de filme com opções de quantidade, contraste, tamanho e mono ou cor.\n\n**LC Film Grain (Video) 🎞️**\n- O mesmo grão para um clipe inteiro: roda na GPU alguns frames por vez, com barra de progresso.\n- O grão é dimensionado para o vídeo, então ele sobrevive ao salvamento (grão do tamanho de um pixel é borrado e incha o arquivo).\n- 💡 0.25 é uma textura de filme leve.\n- Vídeo longo ou ampliado: ligue **relay** no **LC Save Video**. O grão entra enquanto salva, então a RAM fica estável.\n- **hold_frames** 2 para 48 fps, assim o grão se move na velocidade do cinema.\n\n**LC Film Stock (Color)**\n- Dá um visual de filme colorido a partir de presets (toe, shoulder, gamma) com uma mistura de intensidade.\n\n**LC Film Stock (B&W)**\n- Dá um visual de filme preto e branco a partir de presets com uma mistura de intensidade.\n\n**LC Lens Profile**\n- Aplica ou corrige um perfil de lente pelo nome, com intensidade ajustável.\n\n**LC Chromatic Aberration**\n- Separa os canais RGB para imitar a franja colorida da lente, com quantidade em pixels e direção por canal.\n\n**LC Vignette**\n- Escurece ou clareia as bordas da imagem.\n\n**LC Bloom**\n- Adiciona um brilho a partir das áreas claras nos modos Bloom, Pro-Mist (filtro de difusão) ou Halation (brilho na borda do filme).\n\n**LC Directional Blur**\n- Motion blur ao longo de um ângulo e comprimento, definido arrastando uma seta no node.\n- **Taps:** truque legal de dupla exposição quando fica baixo (2-4)",
+              "src": "30e0d815",
               "srcTitle": "🎞️ Film & Lens"
             }
           },
@@ -2030,11 +2030,11 @@
       },
       "widgets_values": [
         "English ✏️",
-        "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
+        "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n- Long or upscaled video: wire **relay** into **LC Save Video**. The grain goes on while it saves, so the RAM stays flat.\n- **hold_frames** 2 for 48 fps, so the grain moves at film speed.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
       ],
       "widgets_values_named": {
         "language": "English ✏️",
-        "text": "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
+        "text": "Grain, film stock and lens character.\n\n**LC Film Grain**\n- Adds film grain with amount, contrast, size and mono or color options.\n\n**LC Film Grain (Video) 🎞️**\n- The same grain for a whole clip: runs on the GPU a few frames at a time, with a progress bar.\n- The grain is sized to the video, so it survives the save (pixel-sized grain gets smeared away and bloats the file).\n- 💡 0.25 is a light film texture.\n- Long or upscaled video: wire **relay** into **LC Save Video**. The grain goes on while it saves, so the RAM stays flat.\n- **hold_frames** 2 for 48 fps, so the grain moves at film speed.\n\n**LC Film Stock (Color)**\n- Gives a color film look from presets (toe, shoulder, gamma) with a strength blend.\n\n**LC Film Stock (B&W)**\n- Gives a black and white film look from presets with a strength blend.\n\n**LC Lens Profile**\n- Applies or corrects a named lens profile with adjustable strength.\n\n**LC Chromatic Aberration**\n- Shifts the RGB channels apart to fake lens fringing, with pixel amount and direction per channel.\n\n**LC Vignette**\n- Darkens or brightens the edges of the image.\n\n**LC Bloom**\n- Adds a glow from the bright areas in Bloom, Pro-Mist (diffusion filter) or Halation (film edge glow) mode.\n\n**LC Directional Blur**\n- Motion blur along one angle and length, set by dragging an arrow on the node.\n- **Taps:** Cool double exposure trick when set low (2-4)"
       },
       "color": "#2E3A46",
       "bgcolor": "#2E3A46"
@@ -3859,7 +3859,7 @@
       ],
       "size": [
         300,
-        250
+        310
       ],
       "flags": {},
       "order": 57,
@@ -3869,12 +3869,23 @@
           "name": "images",
           "type": "IMAGE",
           "link": null
+        },
+        {
+          "name": "relay",
+          "shape": 7,
+          "type": "LC_RELAY",
+          "link": null
         }
       ],
       "outputs": [
         {
           "name": "images",
           "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "relay",
+          "type": "LC_RELAY",
           "links": []
         }
       ],
@@ -3896,7 +3907,8 @@
         "changing",
         8675309,
         "fixed",
-        0
+        0,
+        1
       ],
       "widgets_values_named": {
         "strength": 0.25,
@@ -3906,7 +3918,8 @@
         "grain_motion": "changing",
         "seed": 8675309,
         "control_after_generate": "fixed",
-        "frame_offset": 0
+        "frame_offset": 0,
+        "hold_frames": 1
       },
       "color": "#324B4B",
       "bgcolor": "#324B4B"

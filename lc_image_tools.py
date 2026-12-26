@@ -900,38 +900,107 @@ class LCFilmGrainVideo:
                 "frame_offset": ("INT", {"default": 0, "min": 0, "max": 1000000,
                                          "tooltip": "For a video made in parts: the first frame number of this part, so "
                                                     "the grain carries on instead of repeating."}),
+                "relay": ("LC_RELAY", {"tooltip": "LC Relay VSR Upscale's relay output: the grain goes on the upscaled video a few "
+                                                  "frames at a time while it is saved. Used whenever it arrives. With Relay "
+                                                  "bypassed, images gets the grain instead."}),
+                "hold_frames": ("INT", {"default": 1, "min": 1, "max": 8,
+                                        "tooltip": "How many frames the same grain stays. 1 = new grain every frame. 2 for a 48 fps "
+                                                   "video, so the grain still moves 24 times a second."}),
             },
+            "hidden": {"prompt": "PROMPT", "unique_id": "UNIQUE_ID"},
         }
 
-    RETURN_TYPES = ("IMAGE",)
-    RETURN_NAMES = ("images",)
+    RETURN_TYPES = ("IMAGE", "LC_RELAY")
+    RETURN_NAMES = ("images", "relay")
+    OUTPUT_TOOLTIPS = ("The clip with grain, all of it in RAM.",
+                       "For LC Save Video's relay input: the grain is added while the video is saved, a few frames at a time, so a "
+                       "long video doesn't fill your RAM. Works with and without an upscale, and strength looks the same at every size.")
     FUNCTION = "run"
     CATEGORY = "LC123/image"
     DESCRIPTION = ("Film grain for video: GPU, a few frames at a time, with a progress bar. Grain sized to the "
-                   "resolution, so it survives compression.")
+                   "resolution, so it survives compression. For a long or upscaled video, wire relay into LC Save Video.")
 
-    def run(self, images, strength, grain_size, color_grain, response, grain_motion, seed, frame_offset=0):
-        if strength <= 0:
-            return (images,)
+    @classmethod
+    def IS_CHANGED(cls, unique_id=None, **kwargs):
+        # a run with only relay connected made no images: plugging something into images has to run it again
+        prompt = _queued_prompt()
+        if prompt is None or unique_id is None:
+            return float("nan")
+        return "images linked" if _linked(prompt, unique_id, 0) else "relay only"
+
+    def run(self, images, strength, grain_size, color_grain, response, grain_motion, seed, frame_offset=0, relay=None,
+            hold_frames=1, prompt=None, unique_id=None):
         import comfy.model_management as mm
         import comfy.utils
-        dev = mm.get_torch_device()
+        hold = max(1, int(hold_frames))
+        up = relay if isinstance(relay, dict) and callable(relay.get("frames")) else None
+
+        def grain(chunk, first, level=1.0):
+            chunk = chunk.to(mm.get_torch_device(), torch.float32)
+            seeds = [int(seed) if grain_motion == "fixed" else int(seed) + (int(frame_offset) + first + j) // hold
+                     for j in range(chunk.shape[0])]
+            return LCFilmGrain._grain(chunk, seeds, grain_size, strength * level, 0.0, color_grain, 0.8, response)
+
+        def frames(batch=8):
+            """The clip with grain, a few frames at a time: uint8 numpy arrays [k, H, W, 3], like LC Relay VSR Upscale's."""
+            n = 0
+            # bigger grain is softer grain: without this, strength would fade as the video gets larger. The images output
+            # keeps its released look.
+            level = _grain_level(grain_size, 1024) / _grain_level(grain_size, min(out_relay["size"]))
+            for chunk in (up["frames"](batch) if up else (images[i:i + batch] for i in range(0, images.shape[0], batch))):
+                t = torch.from_numpy(np.array(chunk)).float() / 255.0 if up else chunk[..., :3]
+                if strength > 0:
+                    t = grain(t, n, level)
+                n += t.shape[0]
+                yield (t.clamp(0, 1) * 255.0 + 0.5).to(torch.uint8).cpu().numpy()
+
+        out_relay = {"frames": frames, "count": int(up["count"]) if up else int(images.shape[0]),
+                     "size": tuple(up["size"]) if up else (int(images.shape[2]), int(images.shape[1]))}
+        if strength <= 0:
+            return (images, relay if up else out_relay)
+        if prompt is not None and unique_id is not None and not _linked(prompt, unique_id, 0):
+            return (images, out_relay)  # nothing reads images: the grain goes on while the video is saved
         n = images.shape[0]
         out = torch.empty_like(images)
         pbar = comfy.utils.ProgressBar(n)
         step = 8
         for i in range(0, n, step):
             mm.throw_exception_if_processing_interrupted()
-            chunk = images[i:i + step].to(dev, torch.float32)
-            seeds = [int(seed) if grain_motion == "fixed" else int(seed) + int(frame_offset) + i + j
-                     for j in range(chunk.shape[0])]
-            res = LCFilmGrain._grain(chunk, seeds, grain_size, strength, 0.0, color_grain, 0.8, response)
-            out[i:i + chunk.shape[0]] = res.to(images.device, images.dtype)
-            pbar.update(chunk.shape[0])
-        return (out,)
+            res = grain(images[i:i + step], i)
+            out[i:i + res.shape[0]] = res.to(images.device, images.dtype)
+            pbar.update(res.shape[0])
+        return (out, out_relay)
 
 
 
+def _grain_level(grain_size, side):
+    """How strong the soft noise of LCFilmGrain._grain is left on a picture whose short side is `side` (its blur at softness 0.8)."""
+    sigma = max(0.3, float(grain_size) * side / 1024.0 * 0.8)
+    r = max(1, int(sigma * 2))
+    k = [math.exp(-(i * i) / (2 * sigma * sigma + 1e-6)) for i in range(-r, r + 1)]
+    return sum(v * v for v in k) / sum(k) ** 2
+
+
+def _linked(prompt, unique_id, slot):
+    """True when any node in the queued prompt reads output `slot` of node `unique_id`."""
+    return any(isinstance(v, (list, tuple)) and len(v) == 2 and str(v[0]) == str(unique_id) and v[1] == slot
+               for node in (prompt or {}).values() for v in (node.get("inputs") or {}).values())
+
+
+def _queued_prompt():
+    """The prompt being checked: ComfyUI's IS_CHANGED cache holds it as dynprompt one or more frames up."""
+    import inspect
+
+    frame = inspect.currentframe()
+    try:
+        while frame is not None:
+            dp = getattr(frame.f_locals.get("self"), "dynprompt", None)
+            if dp is not None and hasattr(dp, "get_original_prompt"):
+                return dp.get_original_prompt()
+            frame = frame.f_back
+    finally:
+        del frame
+    return None
 
 
 # ---------------------------------------------------------------------------

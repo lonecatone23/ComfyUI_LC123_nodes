@@ -8,7 +8,7 @@ Custom nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) by [loneca
 - **CivitAI:** [lonecatone23](https://civitai.com/user/lonecatone23)
 - **Instagram:** [synth.studio.models](https://www.instagram.com/synth.studio.models/)
 - **Support:** [Buy me a ☕](https://ko-fi.com/lonecatone)
-- **Version:** 1.58.27 · **164 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
+- **Version:** 1.58.28 · **164 Python nodes** · **7 JS-only** (LC Bypasser, LC Mute, LC Groups Bypasser, LC Easy Group Bypasser, LC Easy Bypasser, LC Bypasser Panel, LC Note)
 
 > Small tools that remove friction: less wire mess, fewer clicks, clearer workflows.
 
@@ -560,7 +560,7 @@ What a real camera does to a scene, in the order light travels. Wire a depth map
 | **LC Lift Gamma Gain** | Color-wheel style lift / gamma / gain |
 | **LC Image RGB** | Per-channel RGB control |
 | **LC Film Grain** | Grain. A little goes a long way. **response**: **classic** (mostly midtones, the old look), **film** (strongest in the shadows and midtones, gone in the highlights, like a negative) or **sensor** (phone / digital camera noise: grows with the light, color speckle, blue noisiest) |
-| **LC Film Grain (Video) 🎞️** | The same grain for a whole clip: GPU, a few frames at a time, with a progress bar (about 1 s for 124 frames of 1080p). The grain is sized to the video, so it survives the h264 / h265 save (pixel-sized grain is smeared away and only bloats the file). **grain_motion** changing (new grain every frame, like film) or fixed. **frame_offset** carries the grain on across a video made in parts. 💡 0.25 is a light film texture |
+| **LC Film Grain (Video) 🎞️** | The same grain for a whole clip: GPU, a few frames at a time, with a progress bar (about 1 s for 124 frames of 1080p). The grain is sized to the video, so it survives the h264 / h265 save (pixel-sized grain is smeared away and only bloats the file). **grain_motion** changing (new grain every frame, like film) or fixed. **frame_offset** carries the grain on across a video made in parts. **hold_frames** 2 for a 48 fps video, so the grain still moves 24 times a second. Long or upscaled video: wire Relay VSR's **relay** in and this node's **relay** out to **LC Save Video**, and the grain goes on a few frames at a time while it saves, so the RAM stays flat (works without Relay too, and strength looks the same at every size). 💡 0.25 is a light film texture |
 | **LC Film Stock (B&W)** / **(Color)** | Stock film looks, real blacks on B&W. Bright colors roll off and keep their hue instead of clipping |
 | **LC Vibrance** | Smart saturation that won't blow out skin. Works on color strength only, so hues never shift |
 | **LC Natural Look 🍃** | Takes the AI look out without making it dull: only the loudest colors are pulled back, orange / plastic skin is calmed (**skin** sets how much), highlights roll off instead of clipping, the glossy large-scale glow is reduced and fine texture lifted (flat skin left out), then the original black point, contrast and brightness are given back with a whisper of grain. **strength** 0.4 - 0.75 for most renders. Before/after wipe on the node |

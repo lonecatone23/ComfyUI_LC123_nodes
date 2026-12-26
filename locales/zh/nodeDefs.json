@@ -2040,7 +2040,7 @@
     }
   },
   "LCFilmGrainVideo": {
-    "description": "视频胶片颗粒：GPU 处理，每次几帧，带进度条。颗粒大小随分辨率而定，所以经过压缩依然保留。",
+    "description": "视频胶片颗粒：GPU 处理，每次几帧，带进度条。颗粒大小随分辨率而定，所以经过压缩依然保留。长视频或放大后的视频，把 relay 接到 LC Save Video。",
     "inputs": {
       "images": {
         "tooltip": "剪辑的帧。"
@@ -2062,6 +2062,20 @@
       },
       "frame_offset": {
         "tooltip": "用于分段制作的视频：这一段的第一帧编号，使颗粒延续而不是重复。"
+      },
+      "relay": {
+        "tooltip": "LC Relay VSR Upscale 的 relay 输出：保存视频时，每次几帧地给放大后的视频加颗粒。只要接入就会使用。旁路 Relay 时，改为给 images 加颗粒。"
+      },
+      "hold_frames": {
+        "tooltip": "同一颗粒停留几帧。1 = 每帧新颗粒。48 fps 视频用 2，这样颗粒仍然每秒变化 24 次。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "加了颗粒的剪辑，全部放在内存里。"
+      },
+      "1": {
+        "tooltip": "接到 LC Save Video 的 relay 输入：保存视频时每次几帧地加颗粒，所以长视频不会占满内存。有没有放大都能用，而且各种尺寸下 strength 的效果一样。"
       }
     }
   },

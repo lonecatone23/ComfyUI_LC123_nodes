@@ -2068,7 +2068,7 @@
     }
   },
   "LCFilmGrainVideo": {
-    "description": "Granulação de filme para vídeo: GPU, poucos frames por vez, com barra de progresso. O grão segue a resolução, então sobrevive à compressão.",
+    "description": "Granulação de filme para vídeo: GPU, poucos frames por vez, com barra de progresso. O grão segue a resolução, então sobrevive à compressão. Para um vídeo longo ou ampliado, ligue relay no LC Save Video.",
     "inputs": {
       "images": {
         "tooltip": "Os frames do clipe."
@@ -2090,6 +2090,20 @@
       },
       "frame_offset": {
         "tooltip": "Para um vídeo feito em partes: o número do primeiro frame desta parte, para o grão continuar em vez de se repetir."
+      },
+      "relay": {
+        "tooltip": "A saída relay do LC Relay VSR Upscale: o grão entra no vídeo ampliado, poucos frames por vez, enquanto ele é salvo. É usada sempre que estiver conectada. Com o Relay em bypass, o grão vai em images."
+      },
+      "hold_frames": {
+        "tooltip": "Por quantos frames o mesmo grão fica. 1 = grão novo a cada frame. 2 para um vídeo de 48 fps, assim o grão continua mudando 24 vezes por segundo."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "O clipe com grão, inteiro na RAM."
+      },
+      "1": {
+        "tooltip": "Para a entrada relay do LC Save Video: o grão entra enquanto o vídeo é salvo, poucos frames por vez, então um vídeo longo não enche a RAM. Funciona com e sem upscale, e strength tem o mesmo efeito em qualquer tamanho."
       }
     }
   },

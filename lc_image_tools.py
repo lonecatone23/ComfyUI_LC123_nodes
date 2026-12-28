@@ -59,8 +59,8 @@ def _preview(self, result_tensor, source_tensor=None):
         if source_tensor is not None:
             before = self.save_images(shown(source_tensor), filename_prefix="lc_before")
             out["ui"]["lc_before"] = before["ui"]["images"]
-    except Exception:
-        pass
+    except Exception as lc_err:
+        print(f"[LC Image Tools] Warning: no preview this time, the result itself is fine: {type(lc_err).__name__}: {lc_err}")
     return out
 
 

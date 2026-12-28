@@ -112,5 +112,5 @@ try:
         packs = await asyncio.get_running_loop().run_in_executor(None, scan_all, dirs)
         return web.json_response({"labels": {k: v[1] for k, v in KINDS.items()}, "packs": packs})
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Optimizer] Warning: the scan button is off: {type(lc_err).__name__}: {lc_err}")

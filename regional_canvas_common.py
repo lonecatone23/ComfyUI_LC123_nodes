@@ -493,8 +493,8 @@ def _register_apply_route():
 
 try:
     _register_apply_route()
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Regional Canvas] Warning: the Apply button is off: {type(lc_err).__name__}: {lc_err}")
 
 
 def _build_metadata(node_name, mode, prompts, width, height, regional_enabled, region_strength, extra=None):
@@ -552,8 +552,8 @@ def _run_inline_canvas(
 ):
     try:
         _register_apply_route()
-    except Exception:
-        pass
+    except Exception as lc_err:
+        print(f"[LC Regional Canvas] Warning: the Apply button is off: {type(lc_err).__name__}: {lc_err}")
 
     width, height = _latent_size(width, height)
     batch_size = max(1, int(batch_size))

@@ -179,8 +179,8 @@ class AnimaRegionalCanvasInline:
     ):
         try:
             _register_apply_route()
-        except Exception:
-            pass
+        except Exception as lc_err:
+            print(f"[LC Regional Canvas] Warning: the Apply button is off: {type(lc_err).__name__}: {lc_err}")
 
         width, height = _latent_size(width, height)
         batch_size = max(1, int(batch_size))

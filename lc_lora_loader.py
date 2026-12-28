@@ -489,8 +489,8 @@ try:
             "has_metadata": bool(meta),
         })
 
-except Exception:  # pragma: no cover - route registration is best-effort, the node works without it
-    pass
+except Exception as lc_err:  # pragma: no cover - route registration is best-effort, the node works without it
+    print(f"[LC LoRA Loader] Warning: the fit check is off, LoRAs still load: {type(lc_err).__name__}: {lc_err}")
 
 
 class LCLoraLoaderSingle(LCLoraLoader):

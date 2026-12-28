@@ -224,8 +224,8 @@ def _aliases():
                 for v in comp.get("variants") or []:
                     if v.get("also"):
                         out.setdefault(v["file"].lower(), set()).update(a.lower() for a in v["also"])
-    except Exception:
-        pass
+    except Exception as lc_err:
+        print(f"[LC Optimizer] Warning: files saved under another name may not be found: {type(lc_err).__name__}: {lc_err}")
     _ALIAS_CACHE.update(stamp=stamp, map=out)
     return out
 
@@ -686,8 +686,8 @@ def shipped(name):
             for m in json.load(open(path, encoding="utf-8")).get("models", []):
                 for n in m.get("names", []):
                     _SHIPPED[n.lower()] = m
-        except Exception:
-            pass
+        except Exception as lc_err:
+            print(f"[LC Optimizer] Warning: the list of shipped models can't be read: {type(lc_err).__name__}: {lc_err}")
     return _SHIPPED.get(os.path.basename(str(name).replace("\\", "/")).lower())
 
 

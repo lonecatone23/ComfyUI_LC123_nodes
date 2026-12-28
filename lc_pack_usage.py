@@ -165,5 +165,5 @@ try:
         except Exception as e:
             return web.json_response({"error": f"The scan failed: {e}"}, status=500)
         return web.json_response(rep)
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Pack Usage] Warning: its buttons are off, the node itself still runs: {type(lc_err).__name__}: {lc_err}")

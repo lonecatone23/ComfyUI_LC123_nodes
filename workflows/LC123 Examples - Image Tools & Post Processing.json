@@ -1,7 +1,7 @@
 {
   "id": "b786f975-1fa7-4fe7-ac64-ee027dfdd3a6",
   "revision": 0,
-  "last_node_id": 62,
+  "last_node_id": 63,
   "last_link_id": 0,
   "nodes": [
     {
@@ -1729,26 +1729,26 @@
           "source": "en",
           "texts": {
             "en": {
-              "text": "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colours, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
+              "text": "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colors, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
             },
             "zh": {
               "text": "锐化、降噪，去掉 AI 味。\n\n**LC Sharpen Pro**\n- 通过反卷积还原柔软的画面，带有纹理和清晰度、光晕控制和皮肤保护。\n- 提供照片、线稿、动漫和插画的预设。\n\n**LC Image Denoise**\n- 智能降噪，带模糊强度、边缘保留和混合。\n- ❓我见过有人在放大器之前用 \"sharpen image\"，想给它一点可抓的东西。但那也会在皮肤上产生黑点\n- 适合清理 I2I 的噪点。\n- 在皮肤放大器之前基本是必需的，这样它就不会把多余的噪点当成静电噪声抓进去\n\n**LC Natural Look 🍃**\n- 去掉 AI 味：只压回最刺眼的颜色，缓和偏橙和塑料感的皮肤，柔化高光，削掉油亮的光泽并提升细微纹理，同时保留你设置的黑点、对比度和亮度，再加一丝颗粒。\n",
-              "src": "cb492d37",
+              "src": "fdc175fc",
               "srcTitle": "🔪 Detail"
             },
             "ja": {
               "text": "シャープ化、ノイズ除去、そして AI っぽさを取り除きます。\n\n**LC Sharpen Pro**\n- ぼやけを元に戻し(デコンボリューション)、テクスチャと明瞭度、ハロー制御、肌の保護を備えます。 \n- 写真、線画、アニメ、イラスト向けのプリセット付き。\n\n**LC Image Denoise**\n- blur strength、エッジ保持、ブレンドを備えたスマートなノイズ除去。\n- ❓アップスケーラーの直前に「sharpen image」をかけて、取っ掛かりを与える人を見かけます。でもそれだと肌に黒い点が出ます\n- I2I のノイズ掃除に向いています。 \n- 肌用アップスケーラーの直前にはほぼ必須。余計なノイズをザラつきとして拾わなくなります\n\n**LC Natural Look 🍃**\n- AI っぽさを取り除きます。一番うるさい色だけを抑え、オレンジがかった肌やプラスチックっぽい肌を落ち着かせ、ハイライトを丸め、ぎらついた光沢を削り、細かいテクスチャを持ち上げます。黒点、コントラスト、明るさはそのままで、ほんのりグレインも加えます。",
-              "src": "cb492d37",
+              "src": "fdc175fc",
               "srcTitle": "🔪 Detail"
             },
             "ko": {
               "text": "선명도를 높이고, 노이즈를 줄이고, AI 티를 지웁니다.\n\n**LC Sharpen Pro**\n- 텍스처와 선명도, 헤일로 제어, 피부 보호와 함께 흐림(deconvolution)을 되돌립니다.\n- 사진, 라인 아트, 애니메이션, 일러스트용 프리셋이 있습니다.\n\n**LC Image Denoise**\n- blur 강도, 엣지 보존, 블렌드를 갖춘 스마트 denoise입니다.\n- ❓ 업스케일러 바로 앞에 \"sharpen image\"를 넣어 업스케일러가 잡을 거리를 주는 분들을 봤습니다. 그러면 피부에 검은 자국도 생깁니다\n- I2I 노이즈를 정리하는 데 좋습니다.\n- 피부 업스케일러 바로 앞에는 꽤 필수입니다. 그래야 불필요한 노이즈를 정적처럼 잡아내지 않습니다\n\n**LC Natural Look 🍃**\n- AI 티를 지웁니다. 가장 튀는 색만 눌러 주고, 주황빛과 플라스틱 같은 피부를 가라앉히고, 하이라이트를 부드럽게 굴리고, 번들거리는 글로우를 줄이고, 미세한 텍스처를 살립니다. black point, contrast, brightness는 그대로 유지되고 살짝 그레인이 더해집니다.\n",
-              "src": "cb492d37",
+              "src": "fdc175fc",
               "srcTitle": "🔪 Detail"
             },
             "pt-BR": {
               "text": "Nitidez, redução de ruído e tirar a cara de IA.\n\n**LC Sharpen Pro**\n- Desfaz a suavidade (deconvolução) com textura e clareza, controle de halo e proteção de pele. \n- Presets para fotos, line art, anime e ilustração.\n\n**LC Image Denoise**\n- Redução de ruído inteligente com força de desfoque, preservação de bordas e mistura.\n- ❓Já vi gente usar \"sharpen image\" logo antes de um upscaler para dar algo em que ele se agarrar. Isso também cria marcas pretas na pele\n- Bom para limpar o ruído de I2I. \n- Praticamente necessário logo antes de upscalers de pele, para ele não pegar ruído extra como chiado\n\n**LC Natural Look 🍃**\n- Tira a cara de IA: puxa de volta só as cores mais berrantes, acalma a pele laranja e de plástico, suaviza os realces, corta o brilho lustroso e realça a textura fina, mantendo seu ponto preto, contraste e brilho, com um sussurro de granulação.\n",
-              "src": "cb492d37",
+              "src": "fdc175fc",
               "srcTitle": "🔪 Detail"
             }
           },
@@ -1768,11 +1768,11 @@
       },
       "widgets_values": [
         "English ✏️",
-        "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colours, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
+        "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colors, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
       ],
       "widgets_values_named": {
         "language": "English ✏️",
-        "text": "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colours, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
+        "text": "Sharpen, denoise and take the AI look out.\n\n**LC Sharpen Pro**\n- Undoes softness (deconvolution) with texture and clarity, halo control and skin protection. \n- Presets for photos, line art, anime and illustration.\n\n**LC Image Denoise**\n- Smart denoise with blur strength, edge preservation and a blend.\n- ❓I've seen people use \"sharpen image\" right before an upscaler to give it something to grab onto. That also makes black marks on skin\n- Good for cleaning up I2I noise. \n- Pretty necessary right before skin upscalers so it does not pick up extra noise as static\n\n**LC Natural Look 🍃**\n- Takes the AI look out: pulls back only the loudest colors, calms orange and plastic skin, rolls the highlights off, cuts the glossy glow and lifts fine texture, with your black point, contrast and brightness kept and a whisper of grain.\n"
       },
       "color": "#2E3A46",
       "bgcolor": "#2E3A46"
@@ -2472,26 +2472,26 @@
           "source": "en",
           "texts": {
             "en": {
-              "text": "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its colour). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
+              "text": "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its color). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
             },
             "zh": {
               "text": "肤色、质感和细节，可选 mask。\n\n**LC Skin Beauty ✨**\n- 在 LAB 色彩空间里用预设让皮肤变冷、变亮、更均匀，保护高光，可选 mask。可在 GPU 或 CPU 上运行。\n- **💡 请看本包里的 skin beauty 工作流。**\n\n**LC Skin Texture ✨ (BETA)**\n- 用真实皮肤照片给太光滑的皮肤添加真实的毛孔质感（只取它的细微起伏，绝不取颜色）。 \n- 可选的 protect_mask 会避开 detailer 处理过的区域。💡 我通常把它放在放大器和 skin beauty 之后，并用同一个 mask 来省时间\n\n**LC Skin Upscale**\n- 只用皮肤放大模型放大 mask 内的皮肤区域，再混合回去。可选 \n- protect_mask 会避开 detailer 处理过的区域。\n\n",
-              "src": "3f28209d",
+              "src": "bb91f8ac",
               "srcTitle": "✨ Skin"
             },
             "ja": {
               "text": "肌のトーン、テクスチャ、ディテールを、任意のマスク付きで調整します。\n\n**LC Skin Beauty ✨**\n- LAB 空間で、プリセットを使って肌を涼しい色味にし、明るくし、均一にします。ハイライトは保護し、任意のマスクも使えます。GPU でも CPU でも動きます。\n- **💡 このパックの skin beauty ワークフローを見てください。**\n\n**LC Skin Texture ✨ (BETA)**\n- つるつるになりすぎた肌に、実際の肌写真から本物の毛穴テクスチャを足します(使うのは細かい凹凸だけで、色は使いません)。 \n- 任意の protect_mask で、ディテーラーが処理した領域には触れません。💡 普段はアップスケーラーと skin beauty の後ろに置いて、同じマスクを使い回して時間を節約しています\n\n**LC Skin Upscale**\n- マスクした肌の領域だけを skin upscale モデルでアップスケールして、元に戻してブレンドします。任意の \n- protect_mask で、ディテーラーが処理した領域には触れません。\n",
-              "src": "3f28209d",
+              "src": "bb91f8ac",
               "srcTitle": "✨ Skin"
             },
             "ko": {
               "text": "피부 톤, 질감, 디테일을 다루며 마스크는 선택 사항입니다.\n\n**LC Skin Beauty ✨**\n- LAB 색공간에서 프리셋으로 피부를 차갑게, 밝게, 고르게 만들며 하이라이트는 보호합니다. 마스크는 선택 사항이고 GPU 또는 CPU에서 실행됩니다.\n- **💡 이 팩의 skin beauty 워크플로우를 참고하세요.**\n\n**LC Skin Texture ✨ (BETA)**\n- 너무 매끈하게 나온 피부에 실제 피부 사진에서 가져온 진짜 모공 질감을 입힙니다(미세한 굴곡만 쓰고 색은 절대 쓰지 않습니다). \n- 선택 사항인 protect_mask는 디테일러가 작업한 영역을 건드리지 않게 합니다. 💡 저는 보통 업스케일러와 skin beauty 뒤에 두고, 시간을 아끼려고 같은 마스크를 씁니다\n\n**LC Skin Upscale**\n- 마스크된 피부 영역만 skin upscale 모델로 업스케일한 뒤 다시 합성합니다. 선택 사항인 \n- protect_mask는 디테일러가 작업한 영역을 건드리지 않게 합니다.",
-              "src": "3f28209d",
+              "src": "bb91f8ac",
               "srcTitle": "✨ Skin"
             },
             "pt-BR": {
               "text": "Tom, textura e detalhe da pele, com máscara opcional.\n\n**LC Skin Beauty ✨**\n- Esfria, clareia e uniformiza a pele em LAB com presets, protegendo os realces, com máscara opcional. Roda na GPU ou na CPU.\n- **💡 veja o workflow de skin beauty neste pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adiciona textura de poros real à pele que saiu lisa demais, a partir de uma foto de pele real (só o relevo fino, nunca a cor). \n- O protect_mask opcional deixa as áreas dos detailers em paz. 💡 Eu costumo deixar isso depois do upscaler e do skin beauty e usar a mesma máscara para ganhar tempo\n\n**LC Skin Upscale**\n- Faz upscale só da área de pele mascarada com um modelo de upscale de pele e mescla de volta. Opcional \n- protect_mask deixa as áreas dos detailers em paz.\n",
-              "src": "3f28209d",
+              "src": "bb91f8ac",
               "srcTitle": "✨ Skin"
             }
           },
@@ -2511,11 +2511,11 @@
       },
       "widgets_values": [
         "English ✏️",
-        "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its colour). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
+        "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its color). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
       ],
       "widgets_values_named": {
         "language": "English ✏️",
-        "text": "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its colour). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
+        "text": "Skin tone, texture and detail, with an optional mask.\n\n**LC Skin Beauty ✨**\n- Cools, brightens and evens skin in LAB with presets, protecting highlights, with an optional mask. Runs on GPU or CPU.\n- **💡 see the skin beauty workflow in this pack.**\n\n**LC Skin Texture ✨ (BETA)**\n- Adds real pore texture to skin that came out too smooth, from a real skin photo (only its fine relief, never its color). \n- Optional protect_mask leaves the detailers' areas alone. 💡 I'll typically park this after the upscaler and skin beauty and use the same mask to save time\n\n**LC Skin Upscale**\n- Upscales only the masked skin area with a skin upscale model and blends it back. Optional \n- protect_mask leaves the detailers' areas alone.\n"
       },
       "color": "#2E3A46",
       "bgcolor": "#2E3A46"
@@ -4059,6 +4059,42 @@
       },
       "color": "#324B4B",
       "bgcolor": "#324B4B"
+    },
+    {
+      "id": 63,
+      "type": "LCTimer",
+      "pos": [
+        -550,
+        820
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI_LC123_nodes",
+        "ver": "3b36f64c",
+        "Node name for S&R": "LCTimer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "lc_runs": []
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "lc_rt": ""
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
     }
   ],
   "links": [],

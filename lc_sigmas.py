@@ -762,5 +762,5 @@ try:
             return web.json_response({"name": SAVED + name})
         except Exception as e:
             return web.json_response({"error": str(e)})
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Sigmas] Warning: the live preview is off, the node still runs: {type(lc_err).__name__}: {lc_err}")

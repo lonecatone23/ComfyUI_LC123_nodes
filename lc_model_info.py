@@ -313,8 +313,8 @@ try:
         info, loras, _raw = await asyncio.get_running_loop().run_in_executor(
             None, report, data.get("prompt") or {}, data.get("node_id"))
         return web.json_response({"info": info, "loras": loras})
-except Exception:  # pragma: no cover - the node still works when it runs, only the live preview needs the route
-    pass
+except Exception as lc_err:  # pragma: no cover - the node still works when it runs, only the live preview needs the route
+    print(f"[LC Model Info] Warning: the live preview is off, the node still runs: {type(lc_err).__name__}: {lc_err}")
 
 
 NODE_CLASS_MAPPINGS = {NODE_NAME: LCModelInfo}

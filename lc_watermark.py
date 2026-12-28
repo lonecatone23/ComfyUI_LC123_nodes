@@ -23,8 +23,8 @@ def _preview(self, result_tensor, base_tensor=None, wm_tensor=None):
         if wm_tensor is not None:
             wm = self.save_images(wm_tensor, filename_prefix="lc_wm")
             out["ui"]["lc_watermark"] = wm["ui"]["images"]
-    except Exception:
-        pass
+    except Exception as lc_err:
+        print(f"[LC Watermark] Warning: no preview this time, the result itself is fine: {type(lc_err).__name__}: {lc_err}")
     return out
 
 

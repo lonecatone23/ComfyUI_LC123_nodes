@@ -421,8 +421,8 @@ class LCSkinUpscale(PreviewImage):
             out["ui"]["lc_preview"] = after["ui"]["images"]
             before = self.save_images(image, filename_prefix="lc_before")
             out["ui"]["lc_before"] = before["ui"]["images"]
-        except Exception:
-            pass
+        except Exception as lc_err:
+            print(f"[LC Skin Upscale] Warning: no preview this time, the result itself is fine: {type(lc_err).__name__}: {lc_err}")
         return out
 
 

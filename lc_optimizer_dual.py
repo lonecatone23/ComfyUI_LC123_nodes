@@ -231,8 +231,8 @@ def dual_plan(name, goal, picks, on, manual=None, check=True, allow_hash=False, 
                     r = E.recommended(E.profiles().get(pid) or {}, "clip", goal) if E.profiles().get(pid) else None
                     got = _rec_hit(r, "clip") if r else None
                 paths[key][slot] = E.full_path(*got) if got else None
-        except Exception:
-            pass
+        except Exception as lc_err:
+            print(f"[LC Dual Optimizer] Warning: some model files couldn't be looked up, so the checks may be incomplete: {type(lc_err).__name__}: {lc_err}")
     if fam["pids"][0] == WAN:
         try:
             out["hints"] += [list(h) for h in _wan_checks({"models": [p if on[i] else None for i, p in enumerate(paths["models"])],
@@ -711,5 +711,5 @@ try:
             return web.json_response({"error": str(e), "hints": [["⚠️", str(e)]]})
         return web.json_response(json.loads(json.dumps(pl, default=str)))
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Dual Optimizer] Warning: its file lists and buttons are off: {type(lc_err).__name__}: {lc_err}")

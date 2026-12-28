@@ -113,8 +113,8 @@ class LCImageCrop(PreviewImage):
             result["ui"]["src_size"] = [{"width": int(w), "height": int(h)}]
             # the cropped result, first frame only: Nodes 2.0 shows it (the classic crop box ignores it)
             result["ui"]["lc_result"] = self.save_images(cropped[:1], filename_prefix="lc_crop_out")["ui"]["images"]
-        except Exception:
-            pass
+        except Exception as lc_err:
+            print(f"[LC Image Crop] Warning: no preview this time, the result itself is fine: {type(lc_err).__name__}: {lc_err}")
         return result
 
 

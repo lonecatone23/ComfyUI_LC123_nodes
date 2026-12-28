@@ -428,5 +428,5 @@ try:
     _warm.daemon = True  # never holds up closing ComfyUI
     _warm.start()
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Model Optimizer] Warning: its file lists and buttons are off: {type(lc_err).__name__}: {lc_err}")

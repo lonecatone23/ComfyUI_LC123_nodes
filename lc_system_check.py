@@ -122,5 +122,5 @@ try:
         rec = calc.recommend(next(iter(models.values())), sysp, q.get("goal", "Optimal"), mp)
         return web.json_response(json.loads(json.dumps(rec, default=str)))
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC System Check] Warning: its buttons are off, the node itself still runs: {type(lc_err).__name__}: {lc_err}")

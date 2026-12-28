@@ -85,16 +85,21 @@ def _preset_choices() -> list[str]:
     return out
 
 
+def _number(x, at: int) -> float:
+    """One value of a typed curve. A typo stops the node: dropping it would move every value after it."""
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        raise ValueError(f"LC Sigma Curve: value {at} of the curve is {str(x)[:40]!r}, which isn't a number. Fix it and run again.") from None
+
+
 def parse_curve(text) -> list[float]:
     if text is None:
         return []
     if isinstance(text, (list, tuple)):
         out = []
         for x in text:
-            try:
-                out.append(float(x))
-            except (TypeError, ValueError):
-                pass
+            out.append(_number(x, len(out) + 1))
         return out
     s = str(text).replace("[", " ").replace("]", " ").replace("\n", ",")
     out = []
@@ -102,10 +107,7 @@ def parse_curve(text) -> list[float]:
         part = part.strip()
         if not part:
             continue
-        try:
-            out.append(float(part))
-        except ValueError:
-            continue
+        out.append(_number(part, len(out) + 1))
     return out
 
 
@@ -267,13 +269,18 @@ def _beta_norm(a, b):
     return math.exp(math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b))
 
 
+_ROUGH_BETA = []  # told once
+
+
 def _beta_ppf(p, a, b):
     p = min(max(float(p), 0.0), 1.0)
     try:  # the real beta distribution, the same one core's beta scheduler uses
         import scipy.stats
         return float(scipy.stats.beta.ppf(p, a, b))
-    except Exception:  # no scipy: the series below (rough)
-        pass
+    except Exception as lc_err:  # no scipy: the series below (rough)
+        if not _ROUGH_BETA:
+            _ROUGH_BETA.append(True)
+            print(f"[LC Sigma Curve] Warning: scipy can't be used ({lc_err}): the beta curve is an approximation.")
     if a == 1.0 and b == 1.0:
         return p
     lo, hi = 0.0, 1.0
@@ -438,8 +445,8 @@ try:
 
     for _prefix in sorted({"ComfyUI_LC123_nodes", "comfyui_lc123_nodes", os.path.basename(_PACK)}):
         _PromptServer.instance.routes.get(f"/extensions/{_prefix}/sigma_curves/{{filename}}")(_lc_sigma_curve_file)
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Sigma Curve] Warning: saved curves can't be shown in the node: {type(lc_err).__name__}: {lc_err}")
 
 
 def _plot_preview(vals: list[float]):
@@ -614,8 +621,9 @@ class LCSigmaCurve:
                 except TypeError:
                     incoming = []
 
-        parsed = parse_curve(curve)
         saved = None if name in _BUILTINS or name in ("Custom", "from_input") else _load_saved(name)
+        # read only when it's used: a typo in a curve that a preset replaces must not stop the node
+        parsed = [] if name in _BUILTINS or saved is not None or (name == "from_input" and len(incoming) >= 2) else parse_curve(curve)
 
         if name == "from_input" and len(incoming) >= 2:
             vals = incoming

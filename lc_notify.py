@@ -26,8 +26,8 @@ try:
             return web.Response(status=404, text="sound not found")
         return web.FileResponse(path)
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Notify] Warning: the sounds can't be played: {type(lc_err).__name__}: {lc_err}")
 
 
 def _list_sounds():

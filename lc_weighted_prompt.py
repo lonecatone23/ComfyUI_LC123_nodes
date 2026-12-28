@@ -186,8 +186,10 @@ def _txt_probe(orig, state: dict):
         y = orig(x, *args, **kwargs)
         try:
             state["txtlen"] = int(y.shape[1])
-        except Exception:
-            pass
+        except Exception as lc_err:
+            if not state.get("probe_told"):
+                state["probe_told"] = True
+                print(f"[LC Weighted Prompt] Warning: can't count the prompt's tokens, so the word weights may do nothing: {lc_err}")
         return y
     return forward
 

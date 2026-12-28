@@ -260,5 +260,5 @@ try:
         card = await asyncio.get_running_loop().run_in_executor(None, read_card, url)
         return web.json_response(card)
 
-except Exception:
-    pass
+except Exception as lc_err:
+    print(f"[LC Link Card] Warning: link cards are off: {type(lc_err).__name__}: {lc_err}")

@@ -3016,6 +3016,17 @@
       "filename_prefix": {
         "tooltip": "선택 사항인 결합 접두사(Easy Folder). filename이 기본값이고 이것이 연결된 경우에 사용됩니다."
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "그대로 내보내는 이미지."
+      },
+      "1": {
+        "tooltip": "저장된 파일 (output 폴더 기준 경로)."
+      },
+      "2": {
+        "tooltip": "이 이미지의 parameters 텍스트: 프롬프트, 설정, 각 LoRA의 이름, 가중치, 해시 (해시는 hash_resources를 켜야 합니다)."
+      }
     }
   },
   "LCSaveImageMetadata": {

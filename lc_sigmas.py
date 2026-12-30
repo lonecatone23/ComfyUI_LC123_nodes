@@ -195,15 +195,31 @@ def beta57(model_sampling, steps):
     return comfy.samplers.beta_scheduler(model_sampling, steps, alpha=0.5, beta=0.7)
 
 
+PIKA_KNOTS = (1.0, 0.75, 0.5, 0.25, 0.1, 0.04, 0.0)  # Pika H3 Flex manifest, before the model's shift (made for shift 12)
+
+
+def pika_flex(model_sampling, steps):
+    """Pika H3 Flex's own six-step schedule. Exact at 6 steps; any other count follows the same curve, so denoise still works."""
+    steps = max(1, int(steps))
+    knots = []
+    for i in range(steps + 1):
+        x = i * 6 / steps
+        k = min(int(x), 5)
+        knots.append(PIKA_KNOTS[k] + (PIKA_KNOTS[k + 1] - PIKA_KNOTS[k]) * (x - k))
+    shift = (model_shift(model_sampling) if _is_flow(model_sampling) else None) or 12.0
+    shares = [shift * t / (1 + (shift - 1) * t) for t in knots]
+    return torch.tensor([_from_share(model_sampling, f) for f in shares], dtype=torch.float32)
+
+
 def _register_shapes():
-    """Add beta57 / bong_tangent to Comfy's scheduler list when nobody has (RES4LYF adds the same names)."""
-    for name, fn in (("beta57", beta57), ("bong_tangent", bong_tangent)):
+    """Add beta57 / bong_tangent / pika_flex to Comfy's scheduler list when nobody has (RES4LYF adds the first two)."""
+    for name, fn in (("beta57", beta57), ("bong_tangent", bong_tangent), ("pika_flex", pika_flex)):
         if name not in comfy.samplers.SCHEDULER_HANDLERS:
             comfy.samplers.SCHEDULER_HANDLERS[name] = comfy.samplers.SchedulerHandler(handler=fn, use_ms=True)
             comfy.samplers.SCHEDULER_NAMES.append(name)
 
 
-_OURS = {"beta57": beta57, "bong_tangent": bong_tangent}
+_OURS = {"beta57": beta57, "bong_tangent": bong_tangent, "pika_flex": pika_flex}
 
 
 def _calc(ms, shape, steps):

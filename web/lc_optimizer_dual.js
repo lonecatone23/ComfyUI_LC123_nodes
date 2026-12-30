@@ -54,6 +54,56 @@ function showWidget(w) {
   w._lcHidden = false;
 }
 
+// ---------------------------------------------------------------- a wire on an on/off switch
+const PASS = ["Reroute", "Reroute (rgthree)"];
+// the true / false a wire carries, read through Invert, Reroute and Set/Get. undefined = only known when it runs
+function wireValue(graph, linkId, depth = 0) {
+  if (depth > 12 || linkId == null) return undefined;
+  const l = graph?.links?.get?.(linkId) ?? graph?.links?.[linkId];
+  const n = l && graph.getNodeById?.(l.origin_id);
+  if (!n || n.mode === 2 || n.mode === 4) return undefined;
+  if (n.type === "GetNode") {
+    const key = n.widgets?.[0]?.value;
+    const set = (graph._nodes || []).find((x) => x.type === "SetNode" && x.widgets?.[0]?.value === key);
+    return set ? wireValue(graph, set.inputs?.[0]?.link, depth + 1) : undefined;
+  }
+  if (PASS.includes(n.type)) return wireValue(graph, n.inputs?.[0]?.link, depth + 1);
+  if (n.type !== "PrimitiveBoolean" && n.type !== "LCInvertBoolean") return undefined;
+  const inp = (n.inputs || []).find((i) => i.name === "value");
+  const v = inp?.link != null ? wireValue(graph, inp.link, depth + 1) : n.widgets?.find((w) => w.name === "value")?.value;
+  if (typeof v !== "boolean") return undefined;
+  return n.type === "LCInvertBoolean" ? !v : v;
+}
+// {wired, on}: what the switch really is. on is undefined when a wire can't be read before a run
+function switchState(node, name) {
+  const inp = (node.inputs || []).find((i) => i.name === name);
+  if (inp?.link != null) return { wired: true, on: wireValue(node.graph, inp.link) };
+  return { wired: false, on: wByName(node, name)?.value !== false };
+}
+const switchKey = (node) => SLOTS.map((s) => { const x = switchState(node, s.on); return `${x.wired}:${x.on}`; }).join("|");
+
+// each switch's input dot sits beside its switch (ComfyUI places a dot by its widget's y)
+function placeDots(node) {
+  for (const s of SLOTS) {
+    const w = wByName(node, s.on);
+    if (!w || w._lcDot) continue;
+    w._lcDot = true;
+    let own = w.y ?? 0;
+    Object.defineProperty(w, "y", {
+      configurable: true,
+      enumerable: true,
+      get() {
+        const f = node._lcDualFace, row = f?.rows?.[s.on];
+        if (!row) return own;
+        const mids = (node._lcDotMid ||= {}); // kept while the node is off screen, where nothing can be measured
+        if (row.offsetHeight) mids[s.on] = row.offsetTop + row.offsetHeight / 2;
+        return mids[s.on] ? (f.dom.y || 0) + (f.dom.margin ?? 10) + mids[s.on] - 10 : own;
+      },
+      set(v) { own = v; },
+    });
+  }
+}
+
 // ---------------------------------------------------------------- the picker popup (same as LC Model Optimizer's)
 let openPop = null;
 function closePop() {
@@ -233,16 +283,23 @@ function pickerButton(node, w, role, slot, planFile, opts = {}) {
 
 // a small on / off switch like rgthree's Power Lora Loader toggles
 function toggleSwitch(node, w) {
-  const on = w.value !== false;
+  const st = switchState(node, w.name);
+  const on = st.on !== false;
   const t = document.createElement("button");
-  t.title = on ? "On: loads this model. Click to turn it off." : "Off: model and clip outputs are None. Click to turn it on.";
+  t.title = st.wired ? (st.on === undefined ? "The wire decides when it runs. Unplug it to use the switch." : `${on ? "On" : "Off"}: set by the wire. Unplug it to use the switch.`)
+    : on ? "On: loads this model. Click to turn it off." : "Off: model and clip outputs are None. Click to turn it on.";
   t.setAttribute("role", "switch");
   t.setAttribute("aria-checked", String(on));
   t.dataset.lcDualToggle = w.name;
   t.style.cssText = `flex:none;width:30px;height:16px;border-radius:8px;border:0;padding:0;position:relative;cursor:pointer;background:${on ? "#3f9d63" : "#4a525e"}`;
   t.innerHTML = `<span style="position:absolute;top:2px;${on ? "right:2px" : "left:2px"};width:12px;height:12px;border-radius:50%;background:#f2f4f7"></span>`;
+  if (st.wired) {
+    t.style.cursor = "default";
+    if (st.on === undefined) t.style.background = "#8a7a3a";
+  }
   t.onclick = (e) => {
     e.stopPropagation();
+    if (st.wired) return;
     w.value = !on;
     w.callback?.(w.value);
     renderFace(node);
@@ -257,24 +314,28 @@ function renderFace(node) {
   const pl = node._lcDualPlan;
   const labels = pl?.labels || ["Model 1", "Model 2"];
   f.pickers.innerHTML = "";
+  f.rows = {};
+  node._lcDualSwitches = switchKey(node);
   for (const s of SLOTS) {
     const onW = wByName(node, s.on), mW = wByName(node, s.model), tW = wByName(node, s.te);
     if (!onW || !mW || !tW) continue;
-    const off = onW.value === false;
+    const st = switchState(node, s.on);
+    const off = st.on === false;
     const sp = pl?.slots?.[s.slot - 1];
     const files = Object.fromEntries((sp?.files || []).map((x) => [x.role, x]));
     const r1 = document.createElement("div");
-    r1.style.cssText = "display:flex;align-items:center;gap:6px;margin:0 0 3px";
+    r1.style.cssText = "display:flex;align-items:center;gap:6px;margin:0 0 3px;padding-left:10px";
+    f.rows[s.on] = r1;
     r1.appendChild(toggleSwitch(node, onW));
     const lab = document.createElement("span");
     lab.style.cssText = `width:70px;flex:none;color:${off ? "#6b7480" : "#cfd6df"};font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`;
-    lab.textContent = labels[s.slot - 1];
-    lab.title = `Model ${s.slot}: ${labels[s.slot - 1]}`;
+    lab.textContent = `${st.wired ? "🔗 " : ""}${labels[s.slot - 1]}`;
+    lab.title = `Model ${s.slot}: ${labels[s.slot - 1]}${st.wired ? (st.on === undefined ? " (wired: known when it runs)" : " (set by the wire)") : ""}`;
     r1.appendChild(lab);
     r1.appendChild(pickerButton(node, mW, "model", s.slot, files.model, { off }));
     const r2 = document.createElement("div");
     r2.style.cssText = "display:flex;align-items:center;gap:6px;margin:0 0 7px";
-    r2.innerHTML = `<span style="width:106px;flex:none;color:${off ? "#6b7480" : "#9aa6b8"};text-align:right;padding-right:0">Text encoder</span>`;
+    r2.innerHTML = `<span style="width:116px;flex:none;color:${off ? "#6b7480" : "#9aa6b8"};text-align:right;padding-right:0">Text encoder</span>`;
     r2.appendChild(pickerButton(node, tW, "clip", s.slot, files.clip, { off }));
     f.pickers.append(r1, r2);
   }
@@ -284,7 +345,7 @@ function renderFace(node) {
     if (!w) continue;
     const r = document.createElement("div");
     r.style.cssText = "display:flex;align-items:center;gap:6px;margin:0 0 4px";
-    r.innerHTML = `<span style="width:106px;flex:none;color:#9aa6b8;text-align:right">${label}</span>`;
+    r.innerHTML = `<span style="width:116px;flex:none;color:#9aa6b8;text-align:right">${label}</span>`;
     const unused = pl?.roles && !pl.roles.includes(role) ? `not used by ${pl.base}` : null;
     r.appendChild(pickerButton(node, w, role, (pl?.anchor ?? 0) + 1, shared[role], { unused }));
     f.pickers.appendChild(r);
@@ -364,7 +425,7 @@ async function refreshPlan(node) {
   for (const n of HIDDEN) { const w = wByName(node, n); if (w && !n.endsWith("_on")) picks[n] = w.value; }
   const body = {
     base: wByName(node, "base_model")?.value, goal: wByName(node, "goal")?.value, speed_ups: wByName(node, "speed_ups")?.value,
-    picks, on: SLOTS.map((s) => wByName(node, s.on)?.value !== false),
+    picks, on: SLOTS.map((s) => switchState(node, s.on).on !== false),
     manual: Object.fromEntries(MANUAL.map((k) => [k, wByName(node, k)?.value])),
   };
   const seq = (node._lcDualSeq = (node._lcDualSeq || 0) + 1);
@@ -381,7 +442,7 @@ async function refreshPlan(node) {
   renderFace(node);
 }
 
-const pairKey = (node) => ["base_model", "model_file_1", "model_file_2", "model_1_on", "model_2_on"].map((n) => String(wByName(node, n)?.value)).join("|");
+const pairKey = (node) => ["base_model", "model_file_1", "model_file_2"].map((n) => String(wByName(node, n)?.value)).join("|") + "|" + switchKey(node);
 
 // a click on the family fills both slots with its recommended files (never on load: saved picks stay)
 async function fillDefaults(node) {
@@ -426,7 +487,8 @@ function setup(node) {
   const dom = node.addDOMWidget("lc_dual_optimizer_face", "LC_DUAL_OPTIMIZER_FACE", wrap, { serialize: false, getMinHeight: () => faceHeight(node), getMaxHeight: () => faceHeight(node) });
   dom.serializeValue = () => undefined;
   Object.defineProperty(dom, "width", { get: () => undefined, set: () => {}, configurable: true });
-  node._lcDualFace = { wrap, pickers, status, foot };
+  node._lcDualFace = { wrap, pickers, status, foot, dom, rows: {} };
+  placeDots(node);
 
   let timer = 0;
   node._lcDualRefresh = () => { clearTimeout(timer); timer = setTimeout(() => refreshPlan(node), 150); };
@@ -543,9 +605,24 @@ api.addEventListener("execution_start", () => {
   }
 });
 
+// a wired switch follows its button: ComfyUI has no event for "a value upstream changed", so look twice a second
+function watchSwitches() {
+  if (app._lcDualWatch) return;
+  app._lcDualWatch = setInterval(() => {
+    const root = app.rootGraph || app.graph;
+    for (const g of [root, ...(root?.subgraphs?.values?.() || [])]) {
+      for (const n of g?._nodes || []) {
+        if (n.comfyClass !== CLASS || !n._lcDualFace || n._lcDualSwitches === switchKey(n)) continue;
+        renderFace(n);
+        n._lcDualRefresh?.();
+      }
+    }
+  }, 500);
+}
+
 app.registerExtension({
   name: "LC123.DualOptimizerNode",
-  setup() { guardQueue(); },
+  setup() { guardQueue(); watchSwitches(); },
   async beforeRegisterNodeDef(nodeType, nodeData) {
     if (nodeData.name !== CLASS) return;
     const draw = nodeType.prototype.onDrawForeground;

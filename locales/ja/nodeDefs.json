@@ -3016,6 +3016,17 @@
       "filename_prefix": {
         "tooltip": "任意の結合済みプレフィックス（Easy Folder）。filename がデフォルトのままで、これが接続されている場合に使われます。"
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "画像をそのまま出力します。"
+      },
+      "1": {
+        "tooltip": "保存したファイル（output フォルダーからのパス）。"
+      },
+      "2": {
+        "tooltip": "この画像の parameters テキスト：プロンプト、設定、各 LoRA の名前、強度、ハッシュ（ハッシュは hash_resources をオンにした場合）。"
+      }
     }
   },
   "LCSaveImageMetadata": {

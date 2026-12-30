@@ -3016,6 +3016,17 @@
       "filename_prefix": {
         "tooltip": "可选的组合前缀（Easy Folder）。当 filename 保持默认且此项已接线时使用。"
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "原样输出的图像。"
+      },
+      "1": {
+        "tooltip": "保存的文件，相对于 output 文件夹。"
+      },
+      "2": {
+        "tooltip": "这张图像的 parameters 文本：提示词、设置，以及每个 LoRA 的名称、权重和哈希（哈希需要打开 hash_resources）。"
+      }
     }
   },
   "LCSaveImageMetadata": {

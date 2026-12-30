@@ -147,7 +147,29 @@ def _saved_size(meta: dict, pil) -> tuple:
     return w, h
 
 
-def _build_parameters(meta: dict, width: int, height: int, hash_bits=None) -> str:
+def _lora_weights(loras) -> list:
+    """The LoRAs the image used, written the way Lora hashes is, so anything that reads one reads the other:
+    Lora weights: "name: 0.8, other: 0.6". CLIP weights get their own field, only when one differs from the model
+    weight. The same LoRA loaded twice adds up. A weight that could not be read is left out, never guessed."""
+    model, clip = {}, {}
+    for r in loras or ():
+        m, c = r["strength_model"], r["strength_clip"]
+        if m is None:
+            continue
+        model[r["name"]] = model.get(r["name"], 0.0) + m
+        if c is not None:
+            clip[r["name"]] = clip.get(r["name"], 0.0) + c
+    # clip 0 = a model-only LoRA
+    clip = {k: v for k, v in clip.items() if v != 0.0 and v != model[k]}
+    out = []
+    for field, rows in (("Lora weights", model), ("Lora clip weights", clip)):
+        if rows:
+            inner = ", ".join(f"{name}: {round(value, 4):g}" for name, value in rows.items())
+            out.append(f'{field}: "{inner}"')
+    return out
+
+
+def _build_parameters(meta: dict, width: int, height: int, hash_bits=None, loras=None) -> str:
     positive = _txt(meta.get("positive"))
     negative = _txt(meta.get("negative"))
     steps = meta.get("steps")
@@ -203,6 +225,7 @@ def _build_parameters(meta: dict, width: int, height: int, hash_bits=None) -> st
             bits.append("Civitai resources: " + json.dumps(resources, separators=(",", ":")))
     if extra:
         bits.append(extra.lstrip(", "))
+    bits.extend(_lora_weights(loras))
     if hash_bits:
         for piece in hash_bits:
             if piece:
@@ -569,8 +592,11 @@ class LCSaveImage:
             },
         }
 
-    RETURN_TYPES = ("IMAGE", "STRING")
-    RETURN_NAMES = ("images", "saved_as")
+    RETURN_TYPES = ("IMAGE", "STRING", "STRING")
+    RETURN_NAMES = ("images", "saved_as", "metadata_info")
+    OUTPUT_TOOLTIPS = ("The images, unchanged.", "The saved file, from the output folder.",
+                       "The parameters text for this image (A1111 format): prompts, settings, and each LoRA's name, "
+                       "weight and hash. Hashes need hash_resources on.")
     FUNCTION = "save"
     CATEGORY = "LC123/io"
     OUTPUT_NODE = True
@@ -613,7 +639,7 @@ class LCSaveImage:
             batch = batch.detach().cpu()
         n = int(batch.shape[0]) if hasattr(batch, "shape") else len(batch)
         if n == 0:  # an empty batch (everything filtered upstream): nothing to save
-            return {"ui": {"images": []}, "result": (images, "")}
+            return {"ui": {"images": []}, "result": (images, "", "")}
         first = _tensor_to_pil(batch[0])
 
         # %width / %height in names follow the image being saved too (or the numbers typed on LC Save Metadata)
@@ -646,7 +672,7 @@ class LCSaveImage:
         buckets = None
         # Only what feeds this image: a LoRA or model on another branch, switched off or at strength 0 is not listed.
         scope, loras = None, {"loras": []}
-        if (hash_resources or embed_civitai) and isinstance(prompt, dict) and unique_id is not None:
+        if isinstance(prompt, dict) and unique_id is not None:
             try:
                 scope = image_ancestors(prompt, unique_id, execution_list)
                 loras = collect_lora_metadata(prompt, unique_id, execution_list)
@@ -664,12 +690,18 @@ class LCSaveImage:
                 buckets = None
                 hash_bits = None
 
+        used_loras = [{"name": r["name"], "file": r["filename"], "strength_model": r["strength_model"],
+                       "strength_clip": r["strength_clip"]}
+                      for r in loras["loras"] if r["active"] and r["upstream"] is not False]
+        # what the metadata_info socket sends: the text the file gets (also when embed_civitai is off)
+        metadata_info = _build_parameters(meta, *_saved_size(meta, first), hash_bits, used_loras)
+
         for i in range(n):
             pil = _tensor_to_pil(batch[i])
             width, height = _saved_size(meta, pil)
             params = ""
             if embed_civitai:
-                params = _build_parameters(meta, width, height, hash_bits)
+                params = _build_parameters(meta, width, height, hash_bits, used_loras)
 
             fname = f"{file_stem}_{counter:05d}.{ext}"
             dest = os.path.join(full_dir, fname)
@@ -705,9 +737,6 @@ class LCSaveImage:
                             info.add_text(k, t)
                 if params:
                     info.add_text("parameters", params)
-                used_loras = [{"name": r["name"], "file": r["filename"], "strength_model": r["strength_model"],
-                               "strength_clip": r["strength_clip"]}
-                              for r in loras["loras"] if r["active"] and r["upstream"] is not False]
                 if embed_civitai and used_loras:
                     # strengths for people and tools; a plain chunk, not a Civitai resources block (that one makes
                     # CivitAI label the image as made on its site)
@@ -751,7 +780,7 @@ class LCSaveImage:
 
         return {
             "ui": {"images": results},
-            "result": (images, rel.replace("\\", "/")),
+            "result": (images, rel.replace("\\", "/"), metadata_info),
         }
 
 

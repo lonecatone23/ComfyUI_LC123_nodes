@@ -3275,6 +3275,17 @@
       "filename_prefix": {
         "tooltip": "Prefixo combinado opcional (Easy Folder). Usado quando filename fica no padrão e isto está ligado."
       }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "As imagens, sem alterações."
+      },
+      "1": {
+        "tooltip": "O arquivo salvo, a partir da pasta output."
+      },
+      "2": {
+        "tooltip": "O texto de parameters desta imagem: prompts, configurações e o nome, o peso e o hash de cada LoRA (os hashes precisam de hash_resources ligado)."
+      }
     }
   },
   "LCSaveImageMetadata": {

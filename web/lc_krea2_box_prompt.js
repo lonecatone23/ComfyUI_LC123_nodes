@@ -172,7 +172,10 @@ function makeRow(node, box, index) {
   return line;
 }
 
-const height = (node) => PAD * 2 + (lorasOn(node) ? Math.max(1, node._lcPp?.boxes?.length || 0) * ROW_H : 0) + LINE_H;
+/** Rows shown. Right after a load the boxes are not known yet: the saved rows count, because the saved node size already
+ * has room for them (counting one row made the node taller on every load). */
+const rowCount = (node) => node._lcPp?.boxes?.length || getRows(node).length || 1;
+const height = (node) => PAD * 2 + (lorasOn(node) ? rowCount(node) * ROW_H : 0) + LINE_H;
 
 function render(node) {
   const st = node._lcPp;

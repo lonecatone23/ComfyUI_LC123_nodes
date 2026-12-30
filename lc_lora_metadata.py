@@ -147,9 +147,10 @@ def collect_lora_metadata(prompt, save_node_id=None, execution_list=None):
                 clip = row["strength"] if stack or inputs.get("clip") is not None else 0.0
                 if kind == "LCKrea2BoxPrompt":
                     clip = 0.0  # its clip only reads the prompt
-                    if not resolve(inputs.get("lora_per_box", False), nid):
-                        continue  # LoRA per box is off: the picks are kept but not used
-                slots.append((f"lora_rows[{index}]", row.get("lora"), bool(row.get("on")), model, clip))
+                on = bool(row.get("on"))
+                if kind == "LCKrea2BoxPrompt" and not resolve(inputs.get("lora_per_box", False), nid):
+                    on = False  # LoRA per box is off: the picks are kept but not used, so their hashes stay out too
+                slots.append((f"lora_rows[{index}]", row.get("lora"), on, model, clip))
         elif kind.startswith("LCOptimizer"):
             # the Model Optimizer applies its own LoRA pick at 0.5 (model only)
             pick = resolve(inputs.get("lora"), nid)

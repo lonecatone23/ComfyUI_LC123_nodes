@@ -51,10 +51,192 @@ function ids(boxes) {
   });
 }
 
+/** The canvas size, the way the node works it out in a run. Wired width / height count (their widgets keep an old number):
+ * read live through the wires when that is possible, otherwise what the last run used. */
 function gridSize(node) {
-  const custom = { w: Number(W(node, "width")?.value) || 1024, h: Number(W(node, "height")?.value) || 1024 };
-  if (W(node, "size")?.value === "custom") return custom; // width / height win; the picture is stretched to fit
-  return node._lcBb.size || custom;
+  const st = node._lcBb;
+  const side = (name, last) => {
+    const own = Number(W(node, name)?.value) || 1024;
+    if (!isWired(node, name)) return own;
+    return Number(wiredValue(node, name)) || last || own;
+  };
+  const custom = () => ({ w: side("width", st.ran?.w), h: side("height", st.ran?.h) });
+  if (W(node, "size")?.value === "custom") return custom(); // width / height win; the picture is stretched to fit
+  const src = isWired(node, "image") ? origin(node, "image") : null;
+  if (!src || inactive(src.node)) return custom();
+  return aspectSize(resizerOf(node)) || st.size || custom();
+}
+
+// ---------------------------------------------------------------- sizes through the wires
+const RESIZERS = ["LCAspectRatioPipeOut", "AspectRatioSimplifier"];
+const SAME_SIZE = /^(PreviewImage|LCGetImage|LCRemBG)$/; // the picture leaves these at the size it came in
+const isWired = (node, name) => node.inputs?.find((i) => i.name === name)?.link != null;
+
+/** { node, slot } that really feeds an input, through Reroutes, Get / Set nodes and bypassed nodes. */
+function origin(node, name, depth = 0) {
+  const at = node?.inputs?.findIndex((i) => i.name === name);
+  if (at == null || at < 0 || node.inputs[at].link == null || depth > 24) return null;
+  const src = node.getInputNode?.(at);
+  const link = node.getInputLink?.(at);
+  if (!src || !link) return null;
+  const t = src.type || "";
+  if (/Reroute/i.test(t)) return origin(src, src.inputs?.[0]?.name, depth + 1);
+  if (/GetNode/i.test(t)) {
+    const key = src.widgets?.[0]?.value;
+    const setter = (src.graph?._nodes || []).find((n) => /SetNode/i.test(n.type || "") && n.widgets?.[0]?.value === key);
+    return setter ? origin(setter, setter.inputs?.[0]?.name, depth + 1) : null;
+  }
+  if (src.mode === 4) { // bypassed: ComfyUI passes on the input of the same type
+    const type = src.outputs?.[link.origin_slot]?.type;
+    const pass = src.inputs?.find((i) => i.type === type && i.link != null);
+    return pass ? origin(src, pass.name, depth + 1) : null;
+  }
+  return { node: src, slot: link.origin_slot };
+}
+
+/** What a pipe carries under `key`: { node, slot } wired into a pipe edit, or the resizer that made the pipe. */
+function fromPipe(node, key, depth = 0) {
+  const src = depth > 16 ? null : origin(node, "pipe");
+  if (!src || src.node.mode === 2) return null;
+  if (isWired(src.node, key)) return RESIZERS.includes(src.node.type) ? { node: src.node, slot: -1 } : origin(src.node, key);
+  if (RESIZERS.includes(src.node.type)) return { node: src.node, slot: -1 };
+  return fromPipe(src.node, key, depth + 1);
+}
+
+/** The number or switch wired into an input, when it can be read without a run. undefined = not known. */
+function wiredValue(node, name, depth = 0) {
+  return depth > 16 ? undefined : valueOf(origin(node, name), name, depth);
+}
+
+function valueOf(src, name, depth) {
+  if (!src || src.node.mode === 2) return undefined;
+  const { node, slot } = src;
+  const out = String(node.outputs?.[slot]?.name || name).toLowerCase();
+  if (RESIZERS.includes(node.type)) {
+    const size = aspectSize(node);
+    if (!size) return undefined;
+    const key = slot < 0 ? name : out;
+    return key === "width" ? size.w : key === "height" ? size.h : key === "resolution" ? Math.max(size.w, size.h) : undefined;
+  }
+  if (node.type === "LCInvertBoolean") {
+    const v = isWired(node, "value") ? wiredValue(node, "value", depth + 1) : W(node, "value")?.value;
+    return v === undefined ? undefined : !v;
+  }
+  if (node.type === "LCControlPanel") return node.properties?.lc_rows?.[slot]?.value;
+  if (isWired(node, "pipe") && (out === "width" || out === "height")) return valueOf(fromPipe(node, out), out, depth + 1);
+  if (node.outputs?.length === 1 && !(node.inputs || []).some((i) => i.link != null)) {
+    const v = W(node, "value")?.value; // PrimitiveInt, a slider
+    return ["number", "boolean"].includes(typeof v) ? v : undefined;
+  }
+  return undefined;
+}
+
+/** The LC Aspect Ratio node that sets the size of the picture wired in here, or null. */
+function resizerOf(node) {
+  let src = origin(node, "image");
+  for (let hop = 0; src && hop < 16; hop++) {
+    if (src.node.mode === 2) return null;
+    if (RESIZERS.includes(src.node.type)) return src.node;
+    if (SAME_SIZE.test(src.node.type)) src = origin(src.node, src.node.inputs?.some((i) => i.name === "images") ? "images" : "image");
+    else if (isWired(src.node, "pipe") && src.node.outputs?.[src.slot]?.type === "IMAGE") src = fromPipe(src.node, "image");
+    else return null;
+  }
+  return null;
+}
+
+const pictureSizes = {}; // url -> { w, h }, null while it loads
+function pictureSize(url) {
+  if (!(url in pictureSizes)) {
+    pictureSizes[url] = null;
+    const img = new Image();
+    img.onload = () => {
+      pictureSizes[url] = { w: img.naturalWidth, h: img.naturalHeight };
+    };
+    img.src = url;
+  }
+  return pictureSizes[url];
+}
+
+const inputUrl = (name) => {
+  const clean = name.replace(/ \[(input|output|temp)\]$/, "");
+  const m = /^(.*?)[\\/]([^\\/]+)$/.exec(clean);
+  return viewUrl({ filename: m ? m[2] : clean, subfolder: m ? m[1] : "", type: "input" });
+};
+
+/** The size an LC Aspect Ratio node will make (the same steps as aspect_ratio.py). null = not known before a run. */
+function aspectSize(node) {
+  if (!node) return null;
+  const val = (name) => (isWired(node, name) ? wiredValue(node, name) : W(node, name)?.value);
+  const max = Number(val("max_resolution")), div = Math.max(1, Number(val("divisible_by")) || 1);
+  const custom = val("resolution_source");
+  if (!Number.isFinite(max)) return null;
+  const feed = isWired(node, "image") ? origin(node, "image") : null;
+  if (!feed && isWired(node, "mask") && origin(node, "mask")) return null; // sized by a mask: only a run knows
+  let pic = null;
+  if (feed) {
+    const found = findPicture(feed.node);
+    pic = found ? pictureSize(found.url || inputUrl(found.file)) : null;
+    if (!pic) return null;
+  }
+  const round = (v) => Math.max(div, Math.floor(v / div) * div);
+  let w, h;
+  if (pic && custom === undefined) return null;
+  if (pic && !custom) {
+    const s = max > 0 ? max / Math.max(pic.w, pic.h) : 1;
+    w = Math.max(1, Math.round(pic.w * s));
+    h = Math.max(1, Math.round(pic.h * s));
+  } else {
+    const preset = /(\d+)x(\d+)\s*$/.exec(String(val("aspect_ratio") || ""));
+    w = Number(preset ? preset[1] : val("custom_width"));
+    h = Number(preset ? preset[2] : val("custom_height"));
+    if (!w || !h) return null;
+    if (val("swap_dimensions") === "On") [w, h] = [h, w];
+    const s = max > 0 && Math.max(w, h) > max ? max / Math.max(w, h) : 1;
+    w = Math.max(1, Math.round(w * s));
+    h = Math.max(1, Math.round(h * s));
+  }
+  w = round(w);
+  h = round(h);
+  const how = val("proportion");
+  if (pic && how === "total_pixels") {
+    const area = w * h, a = pic.w / pic.h;
+    w = round(Math.floor(Math.sqrt(area * a)));
+    h = round(Math.floor(Math.sqrt(area / a)));
+  }
+  if (pic && (how === "resize" || how === "total_pixels")) {
+    const s = Math.min(w / pic.w, h / pic.h);
+    w = round(Math.round(pic.w * s));
+    h = round(Math.round(pic.h * s));
+  }
+  return { w, h };
+}
+
+/** Paint the picture into the canvas area. Before a run it is the raw picture, so crop or pad it the way the LC Aspect
+ * Ratio node will; anything else is stretched, like the node does. */
+function paintPicture(ctx, node, x, y, w, h) {
+  const img = node._lcBb.bg;
+  const by = node._lcBb.bgRaw ? resizerOf(node) : null;
+  const how = by ? W(by, "proportion")?.value : null;
+  if (how !== "crop" && how !== "pad") {
+    ctx.drawImage(img, x, y, w, h);
+    return;
+  }
+  // the resizer's own frame first, then (size on custom) that frame stretched to the canvas
+  const frame = aspectSize(by) || { w, h };
+  const s = (how === "crop" ? Math.max : Math.min)(frame.w / img.naturalWidth, frame.h / img.naturalHeight);
+  const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+  const at = W(by, "crop_location")?.value;
+  const ox = at === "left" ? 0 : at === "right" ? frame.w - iw : (frame.w - iw) / 2;
+  const oy = at === "top" ? 0 : at === "bottom" ? frame.h - ih : (frame.h - ih) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(x, y, w, h);
+  const kx = w / frame.w, ky = h / frame.h;
+  ctx.drawImage(img, x + ox * kx, y + oy * ky, iw * kx, ih * ky);
+  ctx.restore();
 }
 
 // ---------------------------------------------------------------- background picture
@@ -66,12 +248,14 @@ function viewUrl(meta) {
   return api.apiURL(`/view?${q.toString()}`);
 }
 
-function setBackground(node, url) {
+function setBackground(node, url, raw = false) {
   if (!url || node._lcBb.bgUrl === url) return;
   node._lcBb.bgUrl = url;
   const img = new Image();
   img.onload = () => {
+    if (node._lcBb.bgUrl !== url) return; // a newer picture came in while this one loaded
     node._lcBb.bg = img;
+    node._lcBb.bgRaw = raw;
     node._lcBb.size = { w: img.naturalWidth, h: img.naturalHeight };
     draw(node);
   };
@@ -141,9 +325,11 @@ function clearBackground(node) {
 function findPicture(src, depth = 0, seen = new Set()) {
   if (!src || src.mode === 2 || depth > 16 || seen.has(src.id)) return null;
   seen.add(src.id);
-  const shown = src.imgs?.[0]?.src;
+  const off = src.mode === 4; // bypassed: it only passes its input on
+  const shown = off ? null : src.imgs?.[0]?.src;
   if (shown) return { url: shown };
   if (/LoadImage/i.test(src.type || "")) {
+    if (off) return null;
     const v = (src.widgets || []).find((w) => w.name === "image")?.value;
     return typeof v === "string" && v ? { file: v } : null;
   }
@@ -166,11 +352,10 @@ function upstreamPicture(node) {
     return;
   }
   const found = findPicture(src);
-  if (found?.url) setBackground(node, found.url);
+  if (found?.url) setBackground(node, found.url, true);
   const name = found?.file;
   if (!name) return;
-  const m = /^(.*?)[\\/]([^\\/]+)$/.exec(name.replace(/ \[(input|output|temp)\]$/, ""));
-  setBackground(node, viewUrl({ filename: m ? m[2] : name.replace(/ \[(input|output|temp)\]$/, ""), subfolder: m ? m[1] : "", type: "input" }));
+  setBackground(node, inputUrl(name), true);
 }
 
 // ---------------------------------------------------------------- geometry
@@ -222,7 +407,7 @@ function draw(node) {
   ctx.fillRect(0, 0, cw, ch);
   const L = layout(node);
   if (st.bg) {
-    ctx.drawImage(st.bg, L.x, L.y, L.w, L.h);
+    paintPicture(ctx, node, L.x, L.y, L.w, L.h);
     ctx.fillStyle = "rgba(0,0,0,0.25)";
     ctx.fillRect(L.x, L.y, L.w, L.h);
   } else {
@@ -352,11 +537,12 @@ function toast(severity, summary, detail) {
 function pictureData(node) {
   const img = node._lcBb.bg;
   if (!img?.naturalWidth) return "";
-  const s = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+  const { w, h } = gridSize(node); // the canvas as shown, so the boxes land where the model saw things
+  const s = Math.min(1, 1024 / Math.max(w, h));
   const c = document.createElement("canvas");
-  c.width = Math.round(img.naturalWidth * s);
-  c.height = Math.round(img.naturalHeight * s);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  c.width = Math.max(1, Math.round(w * s));
+  c.height = Math.max(1, Math.round(h * s));
+  paintPicture(c.getContext("2d"), node, 0, 0, c.width, c.height);
   try {
     return c.toDataURL("image/jpeg", 0.9);
   } catch {
@@ -732,6 +918,35 @@ function attach(node) {
   });
 }
 
+// a size set further up (LC Aspect Ratio, a slider, a switch) changes without telling this node: look twice a second
+setInterval(() => {
+  if (document.hidden) return;
+  for (const n of bbNodes()) {
+    const st = n._lcBb;
+    if (!st?.cv?.isConnected) continue;
+    // another picture up the chain (a new file in Load Image, a source switched on): show it. After a run the canvas keeps
+    // the picture from that run until the source changes.
+    const src = isWired(n, "image") ? realSource(n, "image") : null;
+    const found = src && !inactive(src) ? findPicture(src) : null;
+    const pic = found ? found.url || found.file : "";
+    if (pic && st.picKey !== pic) upstreamPicture(n);
+    else if (!pic && st.picKey) { // the picture was switched off
+      clearBackground(n);
+      draw(n);
+    }
+    st.picKey = pic;
+    const { w, h } = gridSize(n);
+    const by = st.bgRaw ? resizerOf(n) : null;
+    const key = [w, h, by && W(by, "proportion")?.value, by && W(by, "crop_location")?.value].join();
+    // another size since the last run: go back to the picture before that run, which can be cropped to fit
+    const shape = `${w}x${h}`;
+    if (!st.bgRaw && st.bg && st.shape && st.shape !== shape && resizerOf(n)) upstreamPicture(n);
+    st.shape = shape;
+    if (st.sizeKey !== undefined && st.sizeKey !== key) draw(n);
+    st.sizeKey = key;
+  }
+}, 500);
+
 // reset_after_run: the boxes clear once the whole run has finished (like LC Outpaint's snap back)
 function bbNodes() {
   return (app.graph?._nodes || []).filter((n) => n?.comfyClass === TYPE || n?.type === TYPE);
@@ -825,13 +1040,12 @@ app.registerExtension({
       const st = this._lcBb;
       if (!st) return r;
       const sz = msg?.lc_size?.[0];
-      if (sz) st.size = { w: sz.width, h: sz.height };
+      st.ran = sz ? { w: sz.width, h: sz.height } : null;
       const bg = msg?.lc_background?.[0];
       if (bg) setBackground(this, viewUrl(bg));
       else {
         // no picture arrived (nothing wired, or the source is bypassed / muted): a plain canvas
-        st.bg = null;
-        st.bgUrl = null;
+        clearBackground(this);
       }
       this._lcBbResetAfter = !!msg?.lc_reset_after?.[0];
       // boxes from upstream are shown dimmed (and merged by the node), not copied in

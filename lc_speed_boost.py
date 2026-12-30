@@ -6,7 +6,7 @@ about 1.4x on SDXL, Pony and Illustrious, about 1.2x on Flux 3 Klein and 1.6x on
 
 Based on SPEED, "Spectral Progressive Diffusion for Efficient Image and Video Generation" (Xiao, Chao, Yariv and
 Wetzstein, 2026), and the MIT licensed ComfyUI-SPEED-SwarmNeo. This is LC's own version: it runs on the GPU, it always
-grows to full size before the last steps, and it steps aside where it can't help.
+grows to full size before the last steps, and it steps aside where it can't help (ControlNet: see _controlnet).
 
 How the grow works (flow models: x = (1 - t) * picture + t * noise): the noise is shrunk by keeping the low part of its
 cosine spectrum (still pure noise, same strength). At the grow point the small state is padded back to full size in the
@@ -181,6 +181,31 @@ AUTO_NOISE_FLUX3 = 0.94
 AUTO_NOISE_MOSS = 0.85
 
 
+def _controlnet(model):
+    """What kind of ControlNet steers this run, or None. A ControlNet's guide (depth map, skeleton, lines) is made for the
+    full size picture, and the half size steps are the ones that decide the layout. Tested 2026-12-30 on Krea 2 with the
+    depth ControlNet: its guide is squashed as a latent, 6 of the 7 ControlNet steps ran at half size, the person landed
+    beside the depth map with a ghost figure in it, and it saved no time. The other kinds were not tested: they sit out to
+    be safe. LC MOSS Control (wrapper "lc_moss_control") is left alone on purpose: it redraws its guide at half size."""
+    conds = getattr(getattr(model, "inner_model", None), "conds", None)
+    if isinstance(conds, dict):
+        for group in conds.values():
+            for c in group or []:
+                if isinstance(c, dict) and c.get("control") is not None:  # Apply ControlNet
+                    return "ControlNet"
+    p = _patcher(model)
+    opts = (getattr(p, "model_options", None) or {}).get("transformer_options", {})
+    if "krea2_control_latent" in opts:  # Krea2 Control Apply, and the Plus version
+        return "Krea 2 ControlNet"
+    patches = [x for group in (opts.get("patches") or {}).values() for x in group]
+    patches += [x for group in (opts.get("patches_replace") or {}).values() for x in group.values()]
+    for x in patches:  # ComfyUI's model patch ControlNets: Z-Image Fun, Qwen-Image DiffSynth / Fun, Wan Uni3C, Anima LLLite
+        name = type(x).__name__.lower()
+        if "control" in name or "cnet" in name or "lllite" in name:
+            return "ControlNet"
+    return None
+
+
 def _auto_target(model, kind, steps=0):
     """The noise level auto grows at for this model."""
     if kind != "flow":
@@ -306,6 +331,8 @@ def _sampler(model, x, sigmas, extra_args=None, callback=None, disable=None, *, 
         # Krea 2 / Flux 2 style: 5D with one frame is a picture; Wan video shrinks frame by frame
         why = "video and other multi-frame latents can't start at half size"
         model_says_no = True
+    elif _controlnet(model):
+        why = f"{_controlnet(model)} is on (its guide needs every step at full size)"
     kind = None if why else _kind(model, sigmas)
     if why:
         pass
@@ -425,7 +452,7 @@ class LCSpeedBoost:
                    "Speeds up passes that start from noise (denoise 0.9 and up). Upscale and image to image passes run as "
                    "normal: their layout comes from your image.\n"
                    "Works on Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, and SDXL / Pony / Illustrious (about 1.4x "
-                   "there). On Flux 3 Klein auto grows early (about 1.2x) so text and small faces stay clean. On MOSS Image it grows at noise 0.85 (about 1.6x, 2.4x with the 8-step LoRA). It does not work with SenseNova, HiDream-O1 or MiniMax H3 video: the node shows a ⚠️ under it and samples at full size. It switches itself off on inpaint masks and MOSS layout boxes (the console says why). On Qwen-Image 2.1 auto stays "
+                   "there). On Flux 3 Klein auto grows early (about 1.2x) so text and small faces stay clean. On MOSS Image it grows at noise 0.85 (about 1.6x, 2.4x with the 8-step LoRA). It does not work with SenseNova, HiDream-O1 or MiniMax H3 video: the node shows a ⚠️ under it and samples at full size. It switches itself off with a ControlNet, on inpaint masks and on MOSS layout boxes (the line under the node says why). On Qwen-Image 2.1 auto stays "
                    "off: line art, text and flat color break at its half size. Set grow_at_step by hand for photos.\n"
                    "Based on SPEED (Xiao, Chao, Yariv and Wetzstein, 2026).")
 
@@ -500,7 +527,7 @@ class LCSpeedBoostKSampler:
                    "ClownShark (RES4LYF) samplers are in the sampler list when RES4LYF is installed. Wire a ClownSampler "
                    "into sampler to use its own settings.\n"
                    "Works on Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, and SDXL / Pony / Illustrious (about 1.4x "
-                   "there). On Flux 3 Klein auto grows early (about 1.2x) so text and small faces stay clean. On MOSS Image it grows at noise 0.85 (about 1.6x, 2.4x with the 8-step LoRA). It does not work with SenseNova, HiDream-O1 or MiniMax H3 video: the node shows a ⚠️ under it and samples at full size. On image to image (denoise under 0.9), inpaint masks and MOSS layout boxes it samples like a plain KSampler. On "
+                   "there). On Flux 3 Klein auto grows early (about 1.2x) so text and small faces stay clean. On MOSS Image it grows at noise 0.85 (about 1.6x, 2.4x with the 8-step LoRA). It does not work with SenseNova, HiDream-O1 or MiniMax H3 video: the node shows a ⚠️ under it and samples at full size. With a ControlNet, on image to image (denoise under 0.9), inpaint masks and MOSS layout boxes it samples like a plain KSampler. On "
                    "Qwen-Image 2.1 auto stays off: line art, text and flat color break at its half size. Set grow_at_step "
                    "by hand for photos.\n"
                    "Based on SPEED (Xiao, Chao, Yariv and Wetzstein, 2026).")

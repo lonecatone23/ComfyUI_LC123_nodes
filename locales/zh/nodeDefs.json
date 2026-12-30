@@ -3528,7 +3528,7 @@
     }
   },
   "LCSpeedBoost": {
-    "description": "BETA。只接到高通道（high pass）采样器上。它让画面从一半尺寸开始，在中途放大到完整尺寸：速度约快 2 倍，画质不变。构图遵循模型的训练尺寸，所以开启后同一个 seed 的取景会不同。\n把 LC Detail Daemon 接到低通道（low pass）上，细节在最后几步生成。\n加速从噪声开始的通道（denoise 0.9 及以上）。放大和图生图通道照常运行：它们的构图来自你的图像。\n适用于 Krea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan，以及 SDXL / Pony / Illustrious（约 1.4 倍）。在 Flux 3 Klein 上 auto 会提前放大（约 1.2 倍），让文字和小脸保持干净。在 MOSS Image 上于噪声 0.85 处放大（约 1.6 倍，配合 8 步 LoRA 为 2.4 倍）。遇到局部重绘遮罩和 MOSS 布局框时会自动关闭（控制台会说明原因）。在 Qwen-Image 2.1 上 auto 保持关闭：线稿、文字和平涂色块在一半尺寸下会出问题。照片请手动设置 grow_at_step。\n基于 SPEED（Xiao、Chao、Yariv 和 Wetzstein，2026）。",
+    "description": "BETA。只接到高通道（high pass）采样器上。它让画面从一半尺寸开始，在中途放大到完整尺寸：速度约快 2 倍，画质不变。构图遵循模型的训练尺寸，所以开启后同一个 seed 的取景会不同。\n把 LC Detail Daemon 接到低通道（low pass）上，细节在最后几步生成。\n加速从噪声开始的通道（denoise 0.9 及以上）。放大和图生图通道照常运行：它们的构图来自你的图像。\n适用于 Krea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan，以及 SDXL / Pony / Illustrious（约 1.4 倍）。在 Flux 3 Klein 上 auto 会提前放大（约 1.2 倍），让文字和小脸保持干净。在 MOSS Image 上于噪声 0.85 处放大（约 1.6 倍，配合 8 步 LoRA 为 2.4 倍）。使用 ControlNet、局部重绘遮罩或 MOSS 布局框时会自动关闭（节点下方的一行会说明原因）。在 Qwen-Image 2.1 上 auto 保持关闭：线稿、文字和平涂色块在一半尺寸下会出问题。照片请手动设置 grow_at_step。\n基于 SPEED（Xiao、Chao、Yariv 和 Wetzstein，2026）。",
     "inputs": {
       "sampler": {
         "tooltip": "仅限 high pass 采样器。来自 LC Sigmas、KSamplerSelect 或 LC Detail Daemon。"
@@ -3542,7 +3542,7 @@
     }
   },
   "LCSpeedBoostKSampler": {
-    "description": "BETA。内置 LC Speed Boost 的 KSampler:处理时间约减半,VRAM 不变,细节不变。直接替换原来的 KSampler 即可。布局在较低分辨率下确定,因此开启后同一个 seed 的构图会稍微更紧凑。\nstart_at_step、end_at_step 和 return_with_leftover_noise 的用法与 KSampler (Advanced) 相同:提前停止并保留噪声,再交给常规或 ClownShark 采样器完成。\n安装 RES4LYF 后,采样器列表中会出现 ClownShark (RES4LYF) 采样器。把 ClownSampler 接到 sampler 可使用它自己的设置。\n适用于 Krea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan,以及 SDXL / Pony / Illustrious(这些约 1.4 倍)。在 Flux 3 Klein 上 auto 会提前放大(约 1.2 倍),让文字和小脸保持干净。在 MOSS Image 上于噪声 0.85 处放大(约 1.6 倍,配合 8-step LoRA 为 2.4 倍)。图生图(denoise 低于 0.9)、inpaint 蒙版和 MOSS layout boxes 时,其采样方式与普通 KSampler 相同。在 Qwen-Image 2.1 上 auto 保持关闭:线稿、文字和纯色块在其一半尺寸下会出问题。照片请手动设置 grow_at_step。\n基于 SPEED(Xiao、Chao、Yariv 和 Wetzstein,2026)。",
+    "description": "BETA。内置 LC Speed Boost 的 KSampler:处理时间约减半,VRAM 不变,细节不变。直接替换原来的 KSampler 即可。布局在较低分辨率下确定,因此开启后同一个 seed 的构图会稍微更紧凑。\nstart_at_step、end_at_step 和 return_with_leftover_noise 的用法与 KSampler (Advanced) 相同:提前停止并保留噪声,再交给常规或 ClownShark 采样器完成。\n安装 RES4LYF 后,采样器列表中会出现 ClownShark (RES4LYF) 采样器。把 ClownSampler 接到 sampler 可使用它自己的设置。\n适用于 Krea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan,以及 SDXL / Pony / Illustrious(这些约 1.4 倍)。在 Flux 3 Klein 上 auto 会提前放大(约 1.2 倍),让文字和小脸保持干净。在 MOSS Image 上于噪声 0.85 处放大(约 1.6 倍,配合 8-step LoRA 为 2.4 倍)。使用 ControlNet、图生图(denoise 低于 0.9)、inpaint 蒙版和 MOSS layout boxes 时,其采样方式与普通 KSampler 相同。在 Qwen-Image 2.1 上 auto 保持关闭:线稿、文字和纯色块在其一半尺寸下会出问题。照片请手动设置 grow_at_step。\n基于 SPEED(Xiao、Chao、Yariv 和 Wetzstein,2026)。",
     "inputs": {
       "model": {
         "tooltip": "用于对输入 latent 去噪的模型。"
@@ -4254,5 +4254,54 @@
   },
   "Krea2RegionalCanvasInline": {
     "display_name": "LC Krea2 Regional Inline Canvas"
+  },
+  "LCKrea2BoxPrompt": {
+    "description": "Krea 2 的方框提示词。在 LC Bounding Boxes 里画框并写描述，场景写在这里。打开 LoRA per box，每个框就能有自己的 LoRA：两个角色 LoRA 不再混成一张脸。",
+    "inputs": {
+      "model": {
+        "tooltip": "Krea 2 模型。用于整张图的 LoRA（风格、细节、turbo）先加在模型上，再接到这里。"
+      },
+      "clip": {
+        "tooltip": "Krea 2 的文本编码器。"
+      },
+      "elements": {
+        "tooltip": "来自 LC Bounding Boxes 的框。每个人画一个框，设为 character，并在那里写描述（包括触发词）。框重叠时，后画的在前面。"
+      },
+      "prompt": {
+        "tooltip": "场景、光线、风格，以及人物一起在做什么。每个框里是谁，写在框里。"
+      },
+      "follow": {
+        "tooltip": "bodies：SAM 3.1 在第二步后找到每个人，框会跟随身体的形状。首次使用时会把 SAM 3.1（1.7 GB）下载到 models/sam3，与 LC 细节修复节点使用同一个文件。boxes：保持画的框。"
+      },
+      "lora_per_box": {
+        "tooltip": "on：在下面为每个框选一个 LoRA，它只改变那个框。off：框只按描述工作。你的选择会保留。"
+      },
+      "lora_rows": {
+        "tooltip": "内部使用：每个框一行（开关 / LoRA / 强度），由节点界面管理。"
+      },
+      "width": {
+        "tooltip": "0 = 使用方框画布的宽度。"
+      },
+      "height": {
+        "tooltip": "0 = 使用方框画布的高度。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "每个框都留在自己位置的模型。接到采样器。"
+      },
+      "1": {
+        "tooltip": "编码后的场景和人物。接到采样器：这个模型需要这个提示词。"
+      },
+      "2": {
+        "tooltip": "图片宽度，给 latent 用。"
+      },
+      "3": {
+        "tooltip": "图片高度，给 latent 用。"
+      },
+      "4": {
+        "tooltip": "模型读到的完整提示词。"
+      }
+    }
   }
 }

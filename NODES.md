@@ -1,14 +1,18 @@
 # LC123 node inventory
 
-**164 Python nodes** + **7 JS-only** · version 1.58.31
+**165 Python nodes** + **7 JS-only** · version 1.58.32
 
-Registered class IDs: 167 (164 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
+Registered class IDs: 168 (165 nodes, LCChangeStepCount as a second name for LC Sigma Resample, and 2 deprecated nodes that still load in old workflows).
 
 ## LC123/Flux 3 (3)
 
 - `LCBoundingBoxes`: LC Bounding Boxes 🔲
 - `LCFlux3LayoutPrompt`: LC Flux 3 Layout Prompt 🗺️
 - `LCFlux3ReferenceLatent`: LC Flux 3 Reference Latent 🖼️
+
+## LC123/Krea 2 (1)
+
+- `LCKrea2BoxPrompt`: LC Krea2 Box Prompt 🔲
 
 ## LC123/Regional Canvas/Anima (1)
 

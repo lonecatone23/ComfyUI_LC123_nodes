@@ -3528,7 +3528,7 @@
     }
   },
   "LCSpeedBoost": {
-    "description": "BETA. high pass 샘플러에만 연결하세요. 이미지를 절반 크기로 시작해 중간에 원래 크기로 키웁니다: 품질은 같고 약 2배 빠릅니다. 레이아웃이 모델의 학습 크기를 따르므로 켜면 같은 seed도 구도가 다르게 잡힙니다.\nLC Detail Daemon은 low pass에 넣으세요. 디테일은 마지막 스텝에서 만들어집니다.\n노이즈에서 시작하는 패스(denoise 0.9 이상)를 빠르게 합니다. 업스케일과 image to image 패스는 평소대로 실행됩니다: 레이아웃이 이미지에서 나오기 때문입니다.\nKrea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, SDXL / Pony / Illustrious에서 작동합니다(SDXL 계열은 약 1.4배). Flux 3 Klein에서는 auto가 일찍 키워(약 1.2배) 글자와 작은 얼굴이 깨끗하게 유지됩니다. MOSS Image에서는 노이즈 0.85에서 키웁니다(약 1.6배, 8-step LoRA 사용 시 2.4배). 인페인트 마스크와 MOSS 레이아웃 박스에서는 자동으로 꺼집니다(콘솔에 이유가 표시됩니다). Qwen-Image 2.1에서는 auto가 꺼진 상태로 유지됩니다: 선화, 글자, 단색 영역이 절반 크기에서 깨집니다. 사진은 grow_at_step을 직접 설정하세요.\nSPEED(Xiao, Chao, Yariv, Wetzstein, 2026)를 기반으로 합니다.",
+    "description": "BETA. high pass 샘플러에만 연결하세요. 이미지를 절반 크기로 시작해 중간에 원래 크기로 키웁니다: 품질은 같고 약 2배 빠릅니다. 레이아웃이 모델의 학습 크기를 따르므로 켜면 같은 seed도 구도가 다르게 잡힙니다.\nLC Detail Daemon은 low pass에 넣으세요. 디테일은 마지막 스텝에서 만들어집니다.\n노이즈에서 시작하는 패스(denoise 0.9 이상)를 빠르게 합니다. 업스케일과 image to image 패스는 평소대로 실행됩니다: 레이아웃이 이미지에서 나오기 때문입니다.\nKrea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, SDXL / Pony / Illustrious에서 작동합니다(SDXL 계열은 약 1.4배). Flux 3 Klein에서는 auto가 일찍 키워(약 1.2배) 글자와 작은 얼굴이 깨끗하게 유지됩니다. MOSS Image에서는 노이즈 0.85에서 키웁니다(약 1.6배, 8-step LoRA 사용 시 2.4배). ControlNet을 쓸 때, 인페인트 마스크, MOSS 레이아웃 박스에서는 자동으로 꺼집니다(노드 아래에 이유가 표시됩니다). Qwen-Image 2.1에서는 auto가 꺼진 상태로 유지됩니다: 선화, 글자, 단색 영역이 절반 크기에서 깨집니다. 사진은 grow_at_step을 직접 설정하세요.\nSPEED(Xiao, Chao, Yariv, Wetzstein, 2026)를 기반으로 합니다.",
     "inputs": {
       "sampler": {
         "tooltip": "고패스 샘플러 전용. LC Sigmas, KSamplerSelect 또는 LC Detail Daemon에서."
@@ -3542,7 +3542,7 @@
     }
   },
   "LCSpeedBoostKSampler": {
-    "description": "BETA. LC Speed Boost가 내장된 KSampler입니다. 처리 시간은 약 절반, VRAM과 디테일은 그대로입니다. KSampler를 쓰던 자리에 그대로 넣으세요. 레이아웃은 더 낮은 해상도에서 잡히므로, 켜면 같은 seed라도 구도가 조금 더 타이트해집니다.\nstart_at_step, end_at_step, return_with_leftover_noise는 KSampler (Advanced)와 같게 동작합니다. 노이즈를 남긴 채 일찍 멈추고 일반 sampler나 ClownShark sampler로 마무리할 수 있습니다.\nRES4LYF가 설치되어 있으면 ClownShark (RES4LYF) sampler가 sampler 목록에 나타납니다. ClownSampler를 sampler에 연결하면 그 자체 설정을 사용합니다.\nKrea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, SDXL / Pony / Illustrious에서 작동합니다(SDXL 계열은 약 1.4배). Flux 3 Klein에서는 auto가 일찍 키우므로(약 1.2배) 글자와 작은 얼굴이 깨끗하게 유지됩니다. MOSS Image에서는 noise 0.85에서 키웁니다(약 1.6배, 8-step LoRA 사용 시 2.4배). image to image(denoise 0.9 미만), inpaint 마스크, MOSS layout boxes에서는 일반 KSampler처럼 샘플링합니다. Qwen-Image 2.1에서는 auto가 꺼진 상태로 유지됩니다. 절반 크기에서는 선화, 글자, 단색 영역이 깨지기 때문입니다. 사진에는 grow_at_step을 직접 지정하세요.\nSPEED(Xiao, Chao, Yariv, Wetzstein, 2026) 기반입니다.",
+    "description": "BETA. LC Speed Boost가 내장된 KSampler입니다. 처리 시간은 약 절반, VRAM과 디테일은 그대로입니다. KSampler를 쓰던 자리에 그대로 넣으세요. 레이아웃은 더 낮은 해상도에서 잡히므로, 켜면 같은 seed라도 구도가 조금 더 타이트해집니다.\nstart_at_step, end_at_step, return_with_leftover_noise는 KSampler (Advanced)와 같게 동작합니다. 노이즈를 남긴 채 일찍 멈추고 일반 sampler나 ClownShark sampler로 마무리할 수 있습니다.\nRES4LYF가 설치되어 있으면 ClownShark (RES4LYF) sampler가 sampler 목록에 나타납니다. ClownSampler를 sampler에 연결하면 그 자체 설정을 사용합니다.\nKrea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan, SDXL / Pony / Illustrious에서 작동합니다(SDXL 계열은 약 1.4배). Flux 3 Klein에서는 auto가 일찍 키우므로(약 1.2배) 글자와 작은 얼굴이 깨끗하게 유지됩니다. MOSS Image에서는 noise 0.85에서 키웁니다(약 1.6배, 8-step LoRA 사용 시 2.4배). ControlNet을 쓸 때, image to image(denoise 0.9 미만), inpaint 마스크, MOSS layout boxes에서는 일반 KSampler처럼 샘플링합니다. Qwen-Image 2.1에서는 auto가 꺼진 상태로 유지됩니다. 절반 크기에서는 선화, 글자, 단색 영역이 깨지기 때문입니다. 사진에는 grow_at_step을 직접 지정하세요.\nSPEED(Xiao, Chao, Yariv, Wetzstein, 2026) 기반입니다.",
     "inputs": {
       "model": {
         "tooltip": "입력 latent의 denoise에 사용되는 모델."
@@ -4254,5 +4254,54 @@
   },
   "Krea2RegionalCanvasInline": {
     "display_name": "LC Krea2 Regional Inline Canvas"
+  },
+  "LCKrea2BoxPrompt": {
+    "description": "Krea 2용 박스 프롬프트. LC Bounding Boxes에서 박스를 그리고 설명을 쓴 뒤, 장면은 여기에 씁니다. LoRA per box를 켜면 박스마다 LoRA를 고를 수 있어, 두 캐릭터 LoRA가 한 얼굴로 섞이지 않습니다.",
+    "inputs": {
+      "model": {
+        "tooltip": "Krea 2 모델. 그림 전체용 LoRA(스타일, 디테일, turbo)는 이 노드 앞에서 모델에 적용하세요."
+      },
+      "clip": {
+        "tooltip": "Krea 2의 텍스트 인코더."
+      },
+      "elements": {
+        "tooltip": "LC Bounding Boxes의 박스. 사람마다 박스를 그리고 character로 설정한 뒤, 트리거 단어까지 포함해 거기에 설명을 쓰세요. 박스가 겹치면 나중 박스가 앞에 옵니다."
+      },
+      "prompt": {
+        "tooltip": "장면, 빛, 스타일, 사람들이 함께 하는 일. 각 박스에 누가 있는지는 박스에 씁니다."
+      },
+      "follow": {
+        "tooltip": "bodies: 두 번째 스텝에서 SAM 3.1이 사람을 찾고 박스가 몸의 모양을 따라갑니다. 처음 사용할 때 SAM 3.1(1.7 GB)을 models/sam3에 다운로드하며, LC 디테일러와 같은 파일을 씁니다. boxes: 그린 박스 그대로입니다."
+      },
+      "lora_per_box": {
+        "tooltip": "on: 아래에서 박스마다 LoRA를 고르면 그 박스만 바뀝니다. off: 박스가 설명만으로 작동합니다. 고른 LoRA는 유지됩니다."
+      },
+      "lora_rows": {
+        "tooltip": "내부용: 박스마다 한 줄(켜기 / LoRA / 강도). 노드 화면이 관리합니다."
+      },
+      "width": {
+        "tooltip": "0 = 박스 캔버스의 너비."
+      },
+      "height": {
+        "tooltip": "0 = 박스 캔버스의 높이."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "각 박스가 제자리에 유지되는 모델. 샘플러에 연결하세요."
+      },
+      "1": {
+        "tooltip": "인코딩된 장면과 사람들. 샘플러에 연결하세요. 이 모델에는 이 프롬프트가 필요합니다."
+      },
+      "2": {
+        "tooltip": "그림 너비(latent용)."
+      },
+      "3": {
+        "tooltip": "그림 높이(latent용)."
+      },
+      "4": {
+        "tooltip": "모델이 읽는 전체 프롬프트."
+      }
+    }
   }
 }

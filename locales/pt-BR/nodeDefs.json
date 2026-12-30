@@ -3787,7 +3787,7 @@
     }
   },
   "LCSpeedBoost": {
-    "description": "BETA. Ligue só no sampler da passada high. Ele começa a imagem na metade do tamanho e cresce até o tamanho cheio no meio do caminho: cerca de 2x mais rápido, mesma qualidade. A composição segue o tamanho de treino do modelo, então uma seed enquadra diferente com ele ligado.\nColoque o LC Detail Daemon na passada low. O detalhe é feito nos últimos steps.\nAcelera passadas que começam do ruído (denoise 0.9 para cima). Passadas de upscale e image to image rodam normal: a composição delas vem da sua imagem.\nFunciona no Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan e SDXL / Pony / Illustrious (cerca de 1.4x ali). No Flux 3 Klein o auto cresce cedo (cerca de 1.2x) para texto e rostos pequenos ficarem limpos. No MOSS Image ele cresce no ruído 0.85 (cerca de 1.6x, 2.4x com a LoRA de 8 steps). Não funciona com SenseNova, HiDream-O1 nem vídeo MiniMax H3: o node mostra um ⚠️ embaixo e faz o sampling no tamanho cheio. Ele se desliga sozinho em máscaras de inpaint e caixas de layout do MOSS (o console diz por quê). No Qwen-Image 2.1 o auto fica desligado: line art, texto e cor chapada quebram na metade do tamanho. Defina grow_at_step na mão para fotos.\nBaseado no SPEED (Xiao, Chao, Yariv e Wetzstein, 2026).",
+    "description": "BETA. Ligue só no sampler da passada high. Ele começa a imagem na metade do tamanho e cresce até o tamanho cheio no meio do caminho: cerca de 2x mais rápido, mesma qualidade. A composição segue o tamanho de treino do modelo, então uma seed enquadra diferente com ele ligado.\nColoque o LC Detail Daemon na passada low. O detalhe é feito nos últimos steps.\nAcelera passadas que começam do ruído (denoise 0.9 para cima). Passadas de upscale e image to image rodam normal: a composição delas vem da sua imagem.\nFunciona no Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan e SDXL / Pony / Illustrious (cerca de 1.4x ali). No Flux 3 Klein o auto cresce cedo (cerca de 1.2x) para texto e rostos pequenos ficarem limpos. No MOSS Image ele cresce no ruído 0.85 (cerca de 1.6x, 2.4x com a LoRA de 8 steps). Não funciona com SenseNova, HiDream-O1 nem vídeo MiniMax H3: o node mostra um ⚠️ embaixo e faz o sampling no tamanho cheio. Ele se desliga sozinho com ControlNet, em máscaras de inpaint e em caixas de layout do MOSS (a linha embaixo do node diz por quê). No Qwen-Image 2.1 o auto fica desligado: line art, texto e cor chapada quebram na metade do tamanho. Defina grow_at_step na mão para fotos.\nBaseado no SPEED (Xiao, Chao, Yariv e Wetzstein, 2026).",
     "inputs": {
       "sampler": {
         "tooltip": "Só o sampler da passada high. Do LC Sigmas, KSamplerSelect ou LC Detail Daemon."
@@ -3801,7 +3801,7 @@
     }
   },
   "LCSpeedBoostKSampler": {
-    "description": "BETA. Um KSampler com o LC Speed Boost embutido: cerca de metade do tempo de processamento, mesma VRAM, mesmo detalhe. Coloque ele onde estava seu KSampler. A composição é definida numa resolução menor, então uma seed enquadra um pouco mais fechado com ele ligado.\nstart_at_step, end_at_step e return_with_leftover_noise funcionam como no KSampler (Advanced): pare cedo com o ruído restante e deixe um sampler comum ou ClownShark terminar.\nOs samplers ClownShark (RES4LYF) aparecem na lista de samplers quando o RES4LYF está instalado. Conecte um ClownSampler em sampler para usar as configurações dele.\nFunciona no Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan e SDXL / Pony / Illustrious (cerca de 1.4x ali). No Flux 3 Klein o auto cresce cedo (cerca de 1.2x) para texto e rostos pequenos ficarem limpos. No MOSS Image ele cresce no ruído 0.85 (cerca de 1.6x, 2.4x com a LoRA de 8 steps). Não funciona com SenseNova, HiDream-O1 nem vídeo MiniMax H3: o node mostra um ⚠️ embaixo e faz o sampling no tamanho cheio. Em image to image (denoise abaixo de 0.9), máscaras de inpaint e caixas de layout do MOSS ele faz o sampling como um KSampler comum. No Qwen-Image 2.1 o auto fica desligado: line art, texto e cor chapada quebram na metade do tamanho. Defina grow_at_step na mão para fotos.\nBaseado no SPEED (Xiao, Chao, Yariv e Wetzstein, 2026).",
+    "description": "BETA. Um KSampler com o LC Speed Boost embutido: cerca de metade do tempo de processamento, mesma VRAM, mesmo detalhe. Coloque ele onde estava seu KSampler. A composição é definida numa resolução menor, então uma seed enquadra um pouco mais fechado com ele ligado.\nstart_at_step, end_at_step e return_with_leftover_noise funcionam como no KSampler (Advanced): pare cedo com o ruído restante e deixe um sampler comum ou ClownShark terminar.\nOs samplers ClownShark (RES4LYF) aparecem na lista de samplers quando o RES4LYF está instalado. Conecte um ClownSampler em sampler para usar as configurações dele.\nFunciona no Krea 2, Z-Image, Flux.2 Klein, Qwen-Image, Wan e SDXL / Pony / Illustrious (cerca de 1.4x ali). No Flux 3 Klein o auto cresce cedo (cerca de 1.2x) para texto e rostos pequenos ficarem limpos. No MOSS Image ele cresce no ruído 0.85 (cerca de 1.6x, 2.4x com a LoRA de 8 steps). Não funciona com SenseNova, HiDream-O1 nem vídeo MiniMax H3: o node mostra um ⚠️ embaixo e faz o sampling no tamanho cheio. Com ControlNet, em image to image (denoise abaixo de 0.9), máscaras de inpaint e caixas de layout do MOSS ele faz o sampling como um KSampler comum. No Qwen-Image 2.1 o auto fica desligado: line art, texto e cor chapada quebram na metade do tamanho. Defina grow_at_step na mão para fotos.\nBaseado no SPEED (Xiao, Chao, Yariv e Wetzstein, 2026).",
     "inputs": {
       "model": {
         "tooltip": "O modelo usado para tirar o ruído do latent de entrada."
@@ -4244,5 +4244,54 @@
   },
   "Krea2RegionalCanvasInline": {
     "display_name": "LC Krea2 Regional Inline Canvas"
+  },
+  "LCKrea2BoxPrompt": {
+    "description": "Caixas para o Krea 2. Desenhe e descreva as caixas no LC Bounding Boxes e escreva a cena aqui. Ligue LoRA per box para dar a cada caixa o seu próprio LoRA: dois LoRAs de personagem não se misturam mais em um rosto só.",
+    "inputs": {
+      "model": {
+        "tooltip": "Um modelo Krea 2. Um LoRA para a imagem toda (estilo, detalhe, turbo) entra no modelo antes deste node."
+      },
+      "clip": {
+        "tooltip": "O text encoder do Krea 2."
+      },
+      "elements": {
+        "tooltip": "As caixas do LC Bounding Boxes. Dê uma caixa a cada pessoa, marque como character e descreva a pessoa ali, com as palavras de gatilho. Quando as caixas se sobrepõem, a última fica na frente."
+      },
+      "prompt": {
+        "tooltip": "A cena, a luz, o estilo e o que as pessoas fazem juntas. Quem está em cada caixa é escrito na caixa."
+      },
+      "follow": {
+        "tooltip": "bodies: o SAM 3.1 encontra cada pessoa no segundo passo e a caixa segue a forma do corpo. No primeiro uso, baixa o SAM 3.1 (1.7 GB) para models/sam3, o mesmo arquivo dos detailers LC. boxes: as caixas ficam como desenhadas."
+      },
+      "lora_per_box": {
+        "tooltip": "on: escolha abaixo um LoRA para cada caixa, e ele só muda aquela caixa. off: as caixas trabalham só com as descrições. Suas escolhas ficam guardadas."
+      },
+      "lora_rows": {
+        "tooltip": "Interno: uma linha por caixa (ligado / LoRA / força), mantida pela interface do node."
+      },
+      "width": {
+        "tooltip": "0 = a largura da tela das caixas."
+      },
+      "height": {
+        "tooltip": "0 = a altura da tela das caixas."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "O modelo com cada caixa mantida no seu lugar. Ligue no sampler."
+      },
+      "1": {
+        "tooltip": "A cena e as pessoas, codificadas. Ligue no sampler: este modelo precisa deste prompt."
+      },
+      "2": {
+        "tooltip": "Largura da imagem, para o latent."
+      },
+      "3": {
+        "tooltip": "Altura da imagem, para o latent."
+      },
+      "4": {
+        "tooltip": "O prompt completo que o modelo lê."
+      }
+    }
   }
 }

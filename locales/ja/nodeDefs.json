@@ -3528,7 +3528,7 @@
     }
   },
   "LCSpeedBoost": {
-    "description": "BETA。high pass サンプラーにだけ接続してください。画像を半分のサイズから始め、途中でフルサイズまで拡大します。約2倍高速で、品質は同じです。レイアウトはモデルが学習したサイズに従うため、オンにすると同じ seed でも構図が変わります。\nLC Detail Daemon は low pass に置いてください。ディテールは最後のステップで作られます。\nノイズから始まるパス(denoise 0.9 以上)を高速化します。アップスケールと image to image のパスは通常どおり動作します。レイアウトは入力画像から決まるためです。\nKrea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan、SDXL / Pony / Illustrious で動作します(SDXL系では約1.4倍)。Flux 3 Klein では auto が早めに拡大し(約1.2倍)、文字や小さな顔をきれいに保ちます。MOSS Image ではノイズ 0.85 で拡大します(約1.6倍、8ステップ LoRA 併用で2.4倍)。インペイントマスクと MOSS のレイアウトボックスでは自動的にオフになります(理由はコンソールに表示されます)。Qwen-Image 2.1 では auto はオフのままです。線画、文字、ベタ塗りは半分のサイズだと崩れるためです。写真では grow_at_step を手動で設定してください。\nSPEED(Xiao、Chao、Yariv、Wetzstein、2026)に基づいています。",
+    "description": "BETA。high pass サンプラーにだけ接続してください。画像を半分のサイズから始め、途中でフルサイズまで拡大します。約2倍高速で、品質は同じです。レイアウトはモデルが学習したサイズに従うため、オンにすると同じ seed でも構図が変わります。\nLC Detail Daemon は low pass に置いてください。ディテールは最後のステップで作られます。\nノイズから始まるパス(denoise 0.9 以上)を高速化します。アップスケールと image to image のパスは通常どおり動作します。レイアウトは入力画像から決まるためです。\nKrea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan、SDXL / Pony / Illustrious で動作します(SDXL系では約1.4倍)。Flux 3 Klein では auto が早めに拡大し(約1.2倍)、文字や小さな顔をきれいに保ちます。MOSS Image ではノイズ 0.85 で拡大します(約1.6倍、8ステップ LoRA 併用で2.4倍)。ControlNet 使用時、インペイントマスク、MOSS のレイアウトボックスでは自動的にオフになります(理由はノードの下に表示されます)。Qwen-Image 2.1 では auto はオフのままです。線画、文字、ベタ塗りは半分のサイズだと崩れるためです。写真では grow_at_step を手動で設定してください。\nSPEED(Xiao、Chao、Yariv、Wetzstein、2026)に基づいています。",
     "inputs": {
       "sampler": {
         "tooltip": "high pass サンプラーのみ。LC Sigmas、KSamplerSelect、または LC Detail Daemon から。"
@@ -3542,7 +3542,7 @@
     }
   },
   "LCSpeedBoostKSampler": {
-    "description": "BETA。LC Speed Boost を内蔵した KSampler です。処理時間は約半分、VRAM は同じ、ディテールも同じです。KSampler の代わりにそのまま置いてください。レイアウトは低い解像度で決まるため、オンにするとシードの構図が少し寄り気味になります。\nstart_at_step、end_at_step、return_with_leftover_noise は KSampler (Advanced) と同じ動作です。ノイズを残したまま途中で止めて、通常のサンプラーや ClownShark サンプラーに仕上げを任せられます。\nRES4LYF がインストールされていれば、ClownShark (RES4LYF) のサンプラーがサンプラー一覧に表示されます。ClownSampler を sampler につなぐと、その設定が使われます。\nKrea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan、SDXL / Pony / Illustrious に対応しています (SDXL 系では約1.4倍)。Flux 3 Klein では auto が早い段階で拡大し (約1.2倍)、文字や小さな顔をきれいに保ちます。MOSS Image ではノイズ 0.85 で拡大します (約1.6倍、8-step LoRA 併用で2.4倍)。image to image (denoise が 0.9 未満)、インペイントマスク、MOSS のレイアウトボックスでは通常の KSampler と同じようにサンプリングします。Qwen-Image 2.1 では auto はオフのままです。線画、文字、ベタ塗りは半分のサイズで崩れるためです。写真では grow_at_step を手動で設定してください。\nSPEED (Xiao, Chao, Yariv and Wetzstein, 2026) に基づいています。",
+    "description": "BETA。LC Speed Boost を内蔵した KSampler です。処理時間は約半分、VRAM は同じ、ディテールも同じです。KSampler の代わりにそのまま置いてください。レイアウトは低い解像度で決まるため、オンにするとシードの構図が少し寄り気味になります。\nstart_at_step、end_at_step、return_with_leftover_noise は KSampler (Advanced) と同じ動作です。ノイズを残したまま途中で止めて、通常のサンプラーや ClownShark サンプラーに仕上げを任せられます。\nRES4LYF がインストールされていれば、ClownShark (RES4LYF) のサンプラーがサンプラー一覧に表示されます。ClownSampler を sampler につなぐと、その設定が使われます。\nKrea 2、Z-Image、Flux.2 Klein、Qwen-Image、Wan、SDXL / Pony / Illustrious に対応しています (SDXL 系では約1.4倍)。Flux 3 Klein では auto が早い段階で拡大し (約1.2倍)、文字や小さな顔をきれいに保ちます。MOSS Image ではノイズ 0.85 で拡大します (約1.6倍、8-step LoRA 併用で2.4倍)。ControlNet 使用時、image to image (denoise が 0.9 未満)、インペイントマスク、MOSS のレイアウトボックスでは通常の KSampler と同じようにサンプリングします。Qwen-Image 2.1 では auto はオフのままです。線画、文字、ベタ塗りは半分のサイズで崩れるためです。写真では grow_at_step を手動で設定してください。\nSPEED (Xiao, Chao, Yariv and Wetzstein, 2026) に基づいています。",
     "inputs": {
       "model": {
         "tooltip": "入力 latent のデノイズに使うモデルです。"
@@ -4254,5 +4254,54 @@
   },
   "Krea2RegionalCanvasInline": {
     "display_name": "LC Krea2 Regional Inline Canvas"
+  },
+  "LCKrea2BoxPrompt": {
+    "description": "Krea 2 のボックスプロンプト。LC Bounding Boxes でボックスを描いて説明を書き、シーンはここに書きます。LoRA per box をオンにすると、ボックスごとに LoRA を選べます。2 つのキャラクター LoRA が 1 つの顔に混ざりません。",
+    "inputs": {
+      "model": {
+        "tooltip": "Krea 2 モデル。画像全体の LoRA（スタイル、ディテール、turbo）は、このノードの前でモデルに適用します。"
+      },
+      "clip": {
+        "tooltip": "Krea 2 のテキストエンコーダー。"
+      },
+      "elements": {
+        "tooltip": "LC Bounding Boxes のボックス。人物ごとにボックスを描き、character に設定して、トリガーワードも含めてそこに説明を書きます。重なる場合は後のボックスが手前です。"
+      },
+      "prompt": {
+        "tooltip": "シーン、光、スタイル、人物が一緒に何をしているか。各ボックスに誰がいるかはボックスに書きます。"
+      },
+      "follow": {
+        "tooltip": "bodies：2 ステップ目で SAM 3.1 が人物を見つけ、ボックスが体の形に沿います。初回使用時に SAM 3.1（1.7 GB）を models/sam3 にダウンロードします。LC の Detailer と同じファイルです。boxes：描いたボックスのままです。"
+      },
+      "lora_per_box": {
+        "tooltip": "on：下でボックスごとに LoRA を選びます。そのボックスだけが変わります。off：ボックスは説明だけで働きます。選んだ LoRA は残ります。"
+      },
+      "lora_rows": {
+        "tooltip": "内部用：ボックスごとに 1 行（オン / LoRA / 強度）。ノードの画面が管理します。"
+      },
+      "width": {
+        "tooltip": "0 = ボックスのキャンバスの幅。"
+      },
+      "height": {
+        "tooltip": "0 = ボックスのキャンバスの高さ。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "各ボックスがその場所に保たれるモデル。サンプラーにつなぎます。"
+      },
+      "1": {
+        "tooltip": "エンコードされたシーンと人物。サンプラーにつなぎます。このモデルにはこのプロンプトが必要です。"
+      },
+      "2": {
+        "tooltip": "画像の幅（latent 用）。"
+      },
+      "3": {
+        "tooltip": "画像の高さ（latent 用）。"
+      },
+      "4": {
+        "tooltip": "モデルが読むプロンプト全文。"
+      }
+    }
   }
 }

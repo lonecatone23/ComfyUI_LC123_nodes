@@ -140,11 +140,15 @@ def collect_lora_metadata(prompt, save_node_id=None, execution_list=None):
         kind = node.get("class_type", "")
         inputs = node.get("inputs", {})
         slots = []
-        if kind in ("LCLoraLoader", "LCLoraLoaderStack", "LCLoraLoaderSingle"):
+        if kind in ("LCLoraLoader", "LCLoraLoaderStack", "LCLoraLoaderSingle", "LCKrea2BoxPrompt"):
             stack = kind == "LCLoraLoaderStack"  # outputs a LORA_STACK: whatever applies it uses the row strength
             for index, row in enumerate(parse_lc_lora_rows(resolve(inputs.get("lora_rows", "[]"), nid))):
                 model = row["strength"] if stack or inputs.get("model") is not None else 0.0
                 clip = row["strength"] if stack or inputs.get("clip") is not None else 0.0
+                if kind == "LCKrea2BoxPrompt":
+                    clip = 0.0  # its clip only reads the prompt
+                    if not resolve(inputs.get("lora_per_box", False), nid):
+                        continue  # LoRA per box is off: the picks are kept but not used
                 slots.append((f"lora_rows[{index}]", row.get("lora"), bool(row.get("on")), model, clip))
         elif kind.startswith("LCOptimizer"):
             # the Model Optimizer applies its own LoRA pick at 0.5 (model only)

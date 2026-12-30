@@ -116,6 +116,17 @@ function upstreamBoxes(node, seen = new Set()) {
   return node._lcBb?.runIncoming || [];
 }
 
+/** The boxes that go into another node's `input`, in the order that node gets them (LC Krea2 Box Prompt lists them live).
+ * null when they don't come from a live LC Bounding Boxes. */
+export function boxesInto(node, input) {
+  const src = realSource(node, input);
+  if (!src || inactive(src) || (src.type !== TYPE && src.comfyClass !== TYPE)) return null;
+  const incoming = upstreamBoxes(src);
+  const near = (a, b) => ["x", "y", "w", "h"].every((k) => Math.abs(Number(a[k]) - Number(b[k])) < 0.004);
+  const own = (src._lcBb ? src._lcBb.boxes : load(src)).filter((b) => !incoming.some((i) => near(b, i)));
+  return [...incoming, ...own].filter((b) => Number(b.w) && Number(b.h)); // as the node itself counts them
+}
+
 function clearBackground(node) {
   const st = node._lcBb;
   if (!st) return;
@@ -680,7 +691,7 @@ function attach(node) {
       const L = layout(node);
       if (Math.abs(r.w) * L.w > 6 && Math.abs(r.h) * L.h > 6) {
         const kind = st.lastKind === "move" ? "new" : st.lastKind;
-        st.boxes.push({ x: Math.min(r.x, r.x + r.w), y: Math.min(r.y, r.y + r.h), w: Math.abs(r.w), h: Math.abs(r.h), name: "object", kind, type: "obj", desc: "", text: "", to: null });
+        st.boxes.push({ x: Math.min(r.x, r.x + r.w), y: Math.min(r.y, r.y + r.h), w: Math.abs(r.w), h: Math.abs(r.h), name: "person", kind, type: "character", desc: "", text: "", to: null });
         st.sel = st.boxes.length - 1;
         setTimeout(() => st.ed?.name?.select?.(), 0);
       } else {

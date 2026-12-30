@@ -154,6 +154,8 @@ def _attn_patch(offsets: list, strength: float, min_len: int, state: dict):
         if not state.get("told"):
             state["told"] = True
             print(f"[LC Weighted Prompt] weights acting in the sampler (text length {txt})")
+        # LC Krea2 Box Prompt writes the boxes after this prompt: the words sit that much further from the end
+        words_end = txt - int(opts.get("lc_added_tokens") or 0)
         batch = q.shape[0]
         cu = opts.get("cond_or_uncond") or [0]
         per = max(1, batch // max(1, len(cu)))
@@ -164,14 +166,14 @@ def _attn_patch(offsets: list, strength: float, min_len: int, state: dict):
         if val_off:
             v = v.clone()
             for d, f in val_off:
-                if 0 <= txt - d < v.shape[2]:
-                    v[rows, :, txt - d] = v[rows, :, txt - d] * f
+                if 0 <= words_end - d < v.shape[2]:
+                    v[rows, :, words_end - d] = v[rows, :, words_end - d] * f
             out["v"] = v
         if bias_off:
             bias = torch.zeros(batch, 1, 1, k.shape[2], device=q.device, dtype=q.dtype)
             for d, b in bias_off:
-                if 0 <= txt - d < k.shape[2]:
-                    bias[rows, 0, 0, txt - d] = b
+                if 0 <= words_end - d < k.shape[2]:
+                    bias[rows, 0, 0, words_end - d] = b
             if attn_mask is not None:
                 bias = bias + attn_mask
             out["attn_mask"] = bias

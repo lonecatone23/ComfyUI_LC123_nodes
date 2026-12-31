@@ -51,6 +51,11 @@ function resolveBoolean(graph, input, depth = 0) {
   if (!link) return null;
   const origin = graph.getNodeById?.(link.origin_id);
   if (!origin) return null;
+  // a node with several value outputs (LC Control Panel) says what the wired output holds
+  if (typeof origin.lcOutputValue === "function") {
+    const v = coerceBool(origin.lcOutputValue(link.origin_slot));
+    if (v !== null) return isInvertNode(origin) ? !v : v;
+  }
 
   const invert = isInvertNode(origin);
 
